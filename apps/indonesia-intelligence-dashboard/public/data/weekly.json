@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T07:00:41+07:00",
+  "generatedAt": "2026-11-29T11:00:56+07:00",
   "period": {
     "start": "2026-11-23",
     "end": "2026-11-29",
@@ -28,20 +28,20 @@
       {
         "kind": "support",
         "topic": "Automotive & EV",
-        "score": 0.08
+        "score": 0.053
       }
     ],
     "caveat": "Data bidang kritis belum lengkap: Economy & Jobs, Governance, Health & Family, Public Safety. Status ini adalah sinyal risiko berita berbasis judul dan sumber, bukan penilaian keselamatan pribadi atau rekomendasi pindah negara."
   },
   "metrics": {
-    "articles": 14,
-    "sources": 12,
+    "articles": 16,
+    "sources": 14,
     "categoriesCovered": 6,
     "categoriesTracked": 13,
     "positive": 4,
-    "neutral": 10,
+    "neutral": 12,
     "negative": 0,
-    "averageScore": 0.043,
+    "averageScore": 0.037,
     "criticalNegativeSignals": 0
   },
   "dailyTrend": [
@@ -52,8 +52,8 @@
     },
     {
       "date": "2026-11-24",
-      "score": null,
-      "articles": 0
+      "score": 0.0,
+      "articles": 2
     },
     {
       "date": "2026-11-25",
@@ -62,7 +62,7 @@
     },
     {
       "date": "2026-11-26",
-      "score": 0.034,
+      "score": 0.035,
       "articles": 4
     },
     {
@@ -133,7 +133,7 @@
       "highlightId": null
     },
     {
-      "topic": "Education & Talent",
+      "topic": "Energy",
       "count": 0,
       "score": 0,
       "sentiment": "No coverage",
@@ -163,22 +163,22 @@
       "highlightId": "2026-11-28-910bdb273d"
     },
     {
-      "topic": "Energy",
+      "topic": "Education & Talent",
       "count": 1,
       "score": 0.0,
       "sentiment": "Neutral",
       "positive": 0,
       "neutral": 1,
       "negative": 0,
-      "highlightId": "2026-11-26-4ed2dee6cc27"
+      "highlightId": "2026-11-26-5ab026224026"
     },
     {
       "topic": "Climate & Disaster",
-      "count": 2,
+      "count": 3,
       "score": 0.0,
       "sentiment": "Neutral",
       "positive": 0,
-      "neutral": 2,
+      "neutral": 3,
       "negative": 0,
       "highlightId": "2026-11-27-0428276446c9"
     },
@@ -194,11 +194,11 @@
     },
     {
       "topic": "Automotive & EV",
-      "count": 2,
-      "score": 0.08,
+      "count": 3,
+      "score": 0.053,
       "sentiment": "Neutral",
       "positive": 1,
-      "neutral": 1,
+      "neutral": 2,
       "negative": 0,
       "highlightId": "2026-11-25-c9136b8c1a97"
     },
@@ -259,12 +259,12 @@
       "confidence": 0.68
     },
     {
-      "id": "2026-11-26-4ed2dee6cc27",
+      "id": "2026-11-26-5ab026224026",
       "date": "2026-11-26",
-      "topic": "Energy",
-      "title": "Pompa Produksi Sumur Minyak Tua, Pertamina Bakal Sedot Listrik PLN",
-      "source": "CNBC Indonesia",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPY2MtV1BLbUtWOTlGMTBlNnROeDlZZVVvbUM0WW9ZZGFEbzZWV053TVBPajdlRGdxMEZUSGtTblR1Ti0yaGhNY1VReU5naTdEVzB0cmtXTE1ROG1XdHR5Umw1c3NHU01SLUJRLWRrVnp4eWJsSWpnMUNaWlkzbklaNmwwdktrNzU1SXk0N1F4XzN5YWt6QlNVYnBBT2FRdnRuSHpXOWwxUVFQTWtiS1hRR0VBRWlmUzZoTTRqaHFPQVRsQdIBxwFBVV95cUxOX2JGQjdoZzRlS3VBZDlfU05fLWZxeEhtbHhpNEY5ZlpNRExHMmxCTXE2RTVDNDB1THJGXzU5bUdqeVdIS2FldER3SUN3eTlPNzRuVFhlYmd5NWJyWElteDNXaEczaTVrb1RjZFFUM2VQSFlTSkRqMHFoX2N3dFIxRENFWnVpOEcxbTVzd2FoZ2stVl9LeDlHNHlSdG9YUWdLRkxCbzFiLWNkVlJjakhYb3pISk5DNGRlQXEtSW44V2stTG9sbkhB?oc=5",
+      "topic": "Education & Talent",
+      "title": "Pemerintah Siapkan Beasiswa Perguruan Tinggi bagi Amil Zakat",
+      "source": "Media Indonesia",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOOUR1cXg4Q29tNDF2LW1JYnB3M0dhV0RYQWN6WGF1WUNnRTBvNXVldzM5bU4tREVxUmozQS1USDhORXJwa3o3ZkhBZDBQdnBkUFR0eFNnMUctQlJ1Zi1xZXV4dnUxM3R2STRRUVB4dE4tN253aFVjN2hOMXJWU3AwZlE5bWxnaXhnLTY4NGh0X2ZNSlpOUE50TER1U01XdGdURGZFeTNCcw?oc=5",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.68
@@ -303,12 +303,23 @@
       "confidence": 0.68
     },
     {
+      "id": "2026-11-24-ca153a2fa65b",
+      "date": "2026-11-24",
+      "topic": "Climate & Disaster",
+      "title": "BMKG Bekali Siswa Al-Wildan Islamic School 15 Bekasi Pemahaman Cuaca, Iklim, dan Mitigasi Gempa Bumi",
+      "source": "BMKG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNeU4xa1pSYWlGRWpOWklFUGwweTZTSWJXMzdIb1hhZG1DZDJCeGhDWEFCMHlkWkh5djd5REZLejJxTzQ0YjM2TGloSUQ1dFc0cnVpNUJsM3VoU0VleVpZZmFnNWVYRlNndF9FWW1DUHU0NUJ5d1UxR1djWVBSSVBSaTNhRHJvc0V1VFgyQ0k0UEgxVElnQ0VvdktreXNjQkdKUUNGdkJSZmpKRW54b1pVRnIyWi03dkdjYnBZV0NYdVZBamZHeXl3?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
       "id": "2026-11-26-bd531780d007",
       "date": "2026-11-26",
       "topic": "Business & Investment",
       "title": "Pendanaan Film Indonesia Tertinggal dari Korea Selatan, Ini Strategi Pemerintah",
       "source": "Katadata.co.id",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQcnVVQWRyTi0zdjduMmQyS1NxN0dYVnRBWHFIS05FM3dDYU5aVGRKSmdMN2lVcXNYcDVtNWVUV1BBODdBMDF1M3E1QnVJYzljdjIwaXhPcF9mUUVJSVRTb2hpbE1wZ1VJQldRZDR6X3NjWF9pbDhtR3Z6YnpOQWpOZkNxQ2NwUlNLa0h5TTRLWmdSdF9QcGRVSlJVREdJbnBaelJlVVlkYU05a1lsenRHZDE0WUpzYW52TVFjajM3eTR3ODAyemxUTmNObWtNWE1V0gHQAUFVX3lxTFBydVVBZHJOLTN2N24yZDJLU3E3R1hWdEFYcUhLTkUzd0NhTlpUZEpKZ0w3aVVxc1hwNW01ZVRXUEE4N0EwMXUzcTVCdUljOWN2MjBpeE9wX2ZRRUlJVFNvaGlsTXBnVUlCV1FkNHpfc2NYX2lsOG1Hdnpiek5Bak5mQ3FDY3BSU0trSHlNNEtaZ1J0X1BwZFVKUlVER0lucFp6UmVVWWRhTTlrWWx6dEdkMTRZSnNhbnZNUWNqMzd5NHc4MDJ6bFROY05ta01YTVU?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQdWhnS3Z2SzZoSTdVY1RUd1pNN0w0WWMtNlNZNW1xbGNQbkdIUnRmNDhPdlpoNTZvNDBVODlaeWhXbUFpV09OQkx0ZGFEc2c2R2h3SF9XZlhYdy1UZWt1Mm9ndEVNRzM4SkdUN3BDYmRLaExnYTJtT2NVYjI3bW4tU0VJa0daTTNHYkU4UzFTUnFBaVE1UndDemd3RUlqY2szS3N1S0dTOWVqemVQRWZidERWbm9ZOXRGMHJ6bmNaNVBMS1E0WWlqX3NfUdIB0AFBVV95cUxQcnVVQWRyTi0zdjduMmQyS1NxN0dYVnRBWHFIS05FM3dDYU5aVGRKSmdMN2lVcXNYcDVtNWVUV1BBODdBMDF1M3E1QnVJYzljdjIwaXhPcF9mUUVJSVRTb2hpbE1wZ1VJQldRZDR6X3NjWF9pbDhtR3Z6YnpOQWpOZkNxQ2NwUlNLa0h5TTRLWmdSdF9QcGRVSlJVREdJbnBaelJlVVlkYU05a1lsenRHZDE0WUpzYW52TVFjajM3eTR3ODAyemxUTmNObWtNWE1V?oc=5",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.68
@@ -331,17 +342,6 @@
       "title": "IHSG Awali Perdagangan Jumat (27/11) di Zona Hijau, Tembus Level 5.262",
       "source": "Infobanknews",
       "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQdXBNcnNYeGxUdHVTMzcwZkZZSnRXUXUzOV9hd05aTW9EbzlVX2wxc0lmUXNIdXh0aTN6Ym9NRVRWT0lVN3h0UTdyNi1fTEJWdGJzRUtkUEU2NWhVVjhhVWptNmdabzJWOGpidkhrYTlONk1PV3pyWmZsTXpuQlcyVXBRMmJwc1U0bTBFUDdBaml1ZTBhWjRn?oc=5",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.68
-    },
-    {
-      "id": "2026-11-23-6f43ac9a25ee",
-      "date": "2026-11-23",
-      "topic": "Markets",
-      "title": "IHSG dan Rupiah Menguat, Risiko Rambatan \"Sell-off\" AI Membayangi hingga 2027",
-      "source": "Kompas.id",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSGV4a3ByX3hCbWdjZjdUM2NycVQ5cDY3VDlFR1VBdTU4VWR5N2pXMWZmbU5qaEtqdFpaaFBoZ3M2NV90VTNGUFduWUVxTWl4MjBLU1BwSEZla2JKM1ZURDdMRm9iS3c1aE9wa05nam9CbzFyTFY0TGRhYi1IcEp2eGRfNDkwdUx4WG9IVWUyQ0tROGFmWGJPRzFXSTI3d0pQRWF3djNWRFBaWktX?oc=5",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.68

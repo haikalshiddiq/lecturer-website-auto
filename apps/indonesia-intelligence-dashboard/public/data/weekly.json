@@ -1,105 +1,96 @@
 {
-  "generatedAt": "2026-11-22T10:35:33+07:00",
+  "generatedAt": "2026-11-29T07:00:41+07:00",
   "period": {
-    "start": "2026-11-16",
-    "end": "2026-11-22",
-    "label": "16 Nov - 22 Nov 2026"
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "label": "23 Nov - 29 Nov 2026"
   },
   "status": {
     "level": "monitor",
     "label": "Pantau",
-    "conditionIndex": 48,
+    "conditionIndex": 52,
     "confidence": "Low",
     "dataSufficiency": "Insufficient",
     "dataQualifier": "Data belum cukup",
     "missingCriticalTopics": [
       "Economy & Jobs",
+      "Governance",
       "Health & Family",
       "Public Safety"
     ],
     "summary": "Cakupan bidang kritis belum memadai untuk memberi kesimpulan kondisi nasional. Periksa sumber tambahan dan gunakan laporan ini hanya sebagai daftar hal yang perlu dipantau.",
     "drivers": [
       {
-        "kind": "pressure",
-        "topic": "Governance",
-        "score": -0.08
+        "kind": "support",
+        "topic": "Business & Investment",
+        "score": 0.107
       },
       {
         "kind": "support",
-        "topic": "Business & Investment",
-        "score": 0.053
+        "topic": "Automotive & EV",
+        "score": 0.08
       }
     ],
-    "caveat": "Data bidang kritis belum lengkap: Economy & Jobs, Health & Family, Public Safety. Status ini adalah sinyal risiko berita berbasis judul dan sumber, bukan penilaian keselamatan pribadi atau rekomendasi pindah negara."
+    "caveat": "Data bidang kritis belum lengkap: Economy & Jobs, Governance, Health & Family, Public Safety. Status ini adalah sinyal risiko berita berbasis judul dan sumber, bukan penilaian keselamatan pribadi atau rekomendasi pindah negara."
   },
   "metrics": {
-    "articles": 17,
+    "articles": 14,
     "sources": 12,
-    "categoriesCovered": 5,
+    "categoriesCovered": 6,
     "categoriesTracked": 13,
-    "positive": 2,
-    "neutral": 13,
-    "negative": 2,
-    "averageScore": -0.006,
-    "criticalNegativeSignals": 2
+    "positive": 4,
+    "neutral": 10,
+    "negative": 0,
+    "averageScore": 0.043,
+    "criticalNegativeSignals": 0
   },
   "dailyTrend": [
     {
-      "date": "2026-11-16",
+      "date": "2026-11-23",
+      "score": 0.0,
+      "articles": 2
+    },
+    {
+      "date": "2026-11-24",
       "score": null,
       "articles": 0
     },
     {
-      "date": "2026-11-17",
-      "score": 0.0,
+      "date": "2026-11-25",
+      "score": 0.16,
       "articles": 2
     },
     {
-      "date": "2026-11-18",
-      "score": 0.042,
+      "date": "2026-11-26",
+      "score": 0.034,
       "articles": 4
     },
     {
-      "date": "2026-11-19",
+      "date": "2026-11-27",
       "score": 0.0,
-      "articles": 2
+      "articles": 4
     },
     {
-      "date": "2026-11-20",
-      "score": -0.016,
-      "articles": 3
-    },
-    {
-      "date": "2026-11-21",
-      "score": -0.052,
-      "articles": 3
-    },
-    {
-      "date": "2026-11-22",
+      "date": "2026-11-28",
       "score": 0.0,
-      "articles": 3
+      "articles": 1
+    },
+    {
+      "date": "2026-11-29",
+      "score": 0.16,
+      "articles": 1
     }
   ],
   "topicScores": [
     {
       "topic": "Governance",
-      "count": 2,
-      "score": -0.08,
-      "sentiment": "Neutral",
+      "count": 0,
+      "score": 0,
+      "sentiment": "No coverage",
       "positive": 0,
-      "neutral": 1,
-      "negative": 1,
-      "highlightId": "2026-11-21-a7cbd365ba"
-    },
-    {
-      "topic": "Climate & Disaster",
-      "count": 4,
-      "score": -0.04,
-      "sentiment": "Neutral",
-      "positive": 0,
-      "neutral": 3,
-      "negative": 1,
-      "highlightId": "2026-11-20-203e46754a61"
+      "neutral": 0,
+      "negative": 0,
+      "highlightId": null
     },
     {
       "topic": "Public Safety",
@@ -113,16 +104,6 @@
     },
     {
       "topic": "Economy & Jobs",
-      "count": 0,
-      "score": 0,
-      "sentiment": "No coverage",
-      "positive": 0,
-      "neutral": 0,
-      "negative": 0,
-      "highlightId": null
-    },
-    {
-      "topic": "Tech & AI",
       "count": 0,
       "score": 0,
       "sentiment": "No coverage",
@@ -152,16 +133,6 @@
       "highlightId": null
     },
     {
-      "topic": "Energy",
-      "count": 0,
-      "score": 0,
-      "sentiment": "No coverage",
-      "positive": 0,
-      "neutral": 0,
-      "negative": 0,
-      "highlightId": null
-    },
-    {
       "topic": "Education & Talent",
       "count": 0,
       "score": 0,
@@ -182,14 +153,34 @@
       "highlightId": null
     },
     {
-      "topic": "Automotive & EV",
-      "count": 3,
+      "topic": "Tech & AI",
+      "count": 1,
       "score": 0.0,
       "sentiment": "Neutral",
       "positive": 0,
-      "neutral": 3,
+      "neutral": 1,
       "negative": 0,
-      "highlightId": "2026-11-22-fd387159cc"
+      "highlightId": "2026-11-28-910bdb273d"
+    },
+    {
+      "topic": "Energy",
+      "count": 1,
+      "score": 0.0,
+      "sentiment": "Neutral",
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "highlightId": "2026-11-26-4ed2dee6cc27"
+    },
+    {
+      "topic": "Climate & Disaster",
+      "count": 2,
+      "score": 0.0,
+      "sentiment": "Neutral",
+      "positive": 0,
+      "neutral": 2,
+      "negative": 0,
+      "highlightId": "2026-11-27-0428276446c9"
     },
     {
       "topic": "Markets",
@@ -199,148 +190,158 @@
       "positive": 1,
       "neutral": 4,
       "negative": 0,
-      "highlightId": "2026-11-18-a73c4e90f37b"
+      "highlightId": "2026-11-26-61a33cd1bb88"
+    },
+    {
+      "topic": "Automotive & EV",
+      "count": 2,
+      "score": 0.08,
+      "sentiment": "Neutral",
+      "positive": 1,
+      "neutral": 1,
+      "negative": 0,
+      "highlightId": "2026-11-25-c9136b8c1a97"
     },
     {
       "topic": "Business & Investment",
       "count": 3,
-      "score": 0.053,
+      "score": 0.107,
       "sentiment": "Neutral",
-      "positive": 1,
-      "neutral": 2,
+      "positive": 2,
+      "neutral": 1,
       "negative": 0,
-      "highlightId": "2026-11-20-63a978bbdc0a"
+      "highlightId": "2026-11-29-735b55e79a"
     }
   ],
   "highlights": [
     {
-      "id": "2026-11-20-203e46754a61",
-      "date": "2026-11-20",
+      "id": "2026-11-29-735b55e79a",
+      "date": "2026-11-29",
+      "topic": "Business & Investment",
+      "title": "BI harap PEIF tingkatkan investasi dan hilirisasi di Tanah Papua",
+      "source": "ANTARA News Papua",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOSWROU2dGRThqMnU0NDZPSDhZempweEx1TExzVHlDQWUtamE0TG9JdHJqamNoSmNDa3JURGpydkNPRHFkdUxYX2daYTF5Zkp5eXpmT0xEYXhac05fVlB5SjQzanBGdHZxZDhlTUEtRHhnRnVqZm1XSHdjSHV1V29vaEZ0ZHdiQ2Z3VURVRXNPbVBERUZnY3BTSG13SlNsOW9NSENyYjVWRGNlY2M?oc=5",
+      "sentiment": "Positive",
+      "score": 0.16,
+      "confidence": 0.35
+    },
+    {
+      "id": "2026-11-27-0428276446c9",
+      "date": "2026-11-27",
       "topic": "Climate & Disaster",
-      "title": "BNPB: 2.397 bencana sepanjang 2026 didominasi karhutla dan banjir",
+      "title": "BMKG dan Finlandia Tingkatkan Kapasitas Layanan Cuaca Serta Peringatan Dini di Kawasan Pasifik melalui PACIDFIN - Berita Utama",
+      "source": "BMKG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxORnJLeUx2Znk1bXQ2ZGs3QmRlTlJaajU1Qmp2cHZYQXlSWnp3d0MxREJ3ODFGcGdybGpuMnZiTHQ1dUFXc0NiVjIwRjVZYjRGRDFrVl93RlZiM0F1VVhaOEZCenJTRlRVbkNYNVdiUzRfeWZ4V3FLTENBNGd6UUdobmwydnVEUVJFcUtWZWFWQzhZRFZWc2V5VFFtOXZ6VE9JMGRtMU1qcDIzNkxqQ2Rhb1E2d1YyU0M0QWxrUXc3cnljTl9KMzRnaWswWkxhMS05VEkxY25qd19RZE5wTHByTA?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-11-26-61a33cd1bb88",
+      "date": "2026-11-26",
+      "topic": "Markets",
+      "title": "IHSG ditutup menguat seiring optimisme \"window dressing\" akhir tahun",
       "source": "ANTARA News Jambi",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbGVJZkQzUGl0OTM4QlJsbHdySU1yWk5HYWxGcTZkWVZhZEc1OG0yTnJwaXJUMWlnMkhxYjR0Uy1Id3A5aUZVQjdEdHIxMy1BWnhGV2tYakswNFNqM2NIeHA5enpwWlEtU3MyYzFCVF9FdmxXQXBMTU5JWGlBaFI2TzZwanh6dm1LaGtNLU13NlJ2cTR5ejlqOV9hd1JYakdlTEl4NzY3dVdqOGR4bEEw0gGvAUFVX3lxTFBsZUlmRDNQaXQ5MzhCUmxsd3JJTXJaTkdhbEZxNmRZVmFkRzU4bTJOcnBpclQxaWcySHFiNHRTLUh3cDlpRlVCN0R0cjEzLUFaeEZXa1hqSzA0U2ozY0h4cDl6enBaUS1TczJjMUJUX0V2bFdBcExNTklYaUFoUjZPNnBqeHp2bUtoa00tTXc2UnZxNHl6OWo5X2F3UlhqR2VMSXg3Njd1V2o4ZHhsQTA?oc=5",
-      "sentiment": "Negative",
-      "score": -0.16,
-      "confidence": 0.68
-    },
-    {
-      "id": "2026-11-21-a7cbd365ba",
-      "date": "2026-11-21",
-      "topic": "Governance",
-      "title": "Lakukan pelanggaran, Pemerintah cabut izin pemanfaatan hutan PT RAPP seluas 338.536 ha",
-      "source": "ANTARA News Makassar",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQQ2FSOVBnbGhocnJzQ1N3TTd4c2pDcXY3amZUc3BMZUNtbFhaS0pkMEdBbE5ZWFprNHMwYWxTRUtULXZybUI2M1JRX0R2azVHdFkwWjlQNl9XcnFzeDYxcUlUcDBsMnVzQXhhZF94dmtJYXJGUTZuTXdLNlhONHNBVXpkMklOTWRJSUNmRElWb0oxWG5vQWdKbVJaakpGUG1JZ3VHWW9PdkVTaFp5VUV4YVpKMC1QRzNrbEZIdnlDek12UzJ1Q2J4eVNB?oc=5",
-      "sentiment": "Negative",
-      "score": -0.16,
-      "confidence": 0.35
-    },
-    {
-      "id": "2026-11-20-63a978bbdc0a",
-      "date": "2026-11-20",
-      "topic": "Business & Investment",
-      "title": "Ekspansi Bisnis Indonesia ke Pasar Australia Hadapi Sejumlah Tantangan",
-      "source": "kontan.co.id",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOM0t6al9MWG4zbmZmc044UlNLay1RSFFtVXBuWFBXUTdpUjkwZ283dHlub3dBRVo2MTVRcW9vcEZhSGJmOU1ZVHBodkdKTjRjWGxjWksxTGd3VkoyaTNkMnM5cE4wYXZvYTRiZmhPU2NLZ0tENjk1cm9rRTI4OW5YbVJJMXM5Rjg4QVFsdXBKbzhLQ24xZm4tTU4wN25uLWMzYWhSUnE4ZDUzbUUwMGhqNkUxQ3Utd3lQbC1McWlUZHFfSkXSAaIBQVVfeXFMTi1ncXJya0p3aWdIVUFubDRBVTJtdFkyMmR2Yks5TU9PWFZhS2lrb0dKc29rbE5CVTBTLXZXSGYzVndRakJwVk54UHpvaEFnUEttemRaaWgyNzRuTFpFYi1OdXJWOVNDeGN5VDFaUVBUME9TMzFReXp6ck91ekxOV1ZzN3RmcjJ3TzVqaUpwN3gwTUo2MmxGeDQ5VWFBNlBtS3Rn?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQT0VEWEFtUGZGQ0JQc1ZPR2pLLVVUSE44NVJmX2huRVVJdWFSUzJ5YmpkTUltc2lMeEJvaUlCaTlLWlJKUUNFeC1nNHJGOXFFTG42SlVQdHV2YVU2S3VQOFVmUDJBRjhGaVJUOWR5MlVNRzlBbHNCdk5qa3dQN1FKdXZsYU5Sd1VuN0prVGNiaFdaXzFIb2NFcEJKaFFZX25mMUNuY01oMkc2WjAyTDVWanhCdw?oc=5",
       "sentiment": "Positive",
       "score": 0.16,
       "confidence": 0.68
     },
     {
-      "id": "2026-11-18-a73c4e90f37b",
-      "date": "2026-11-18",
-      "topic": "Markets",
-      "title": "BI Rate Naik Jadi 6%, Pelaku Pasar Ungkap Efeknya ke Saham-Reksa Dana",
-      "source": "CNBC Indonesia",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPV1FXLWlnS0t6a3VIWmFBSVNTbWdMdlBraFVxUjhTZ2dlckdFeUJxTjZYcGpTbkFiRGowVldLa0lfdjJBTmhaSnlRZ3dqUm5ScHBacVpZR2tqV3FJbE1VVUJhMlI2TVNaOHNsNTF0UHpSS05QMEFsd1VhQTAtSFhZalBLcjBBWHhuLVpSU1BDeXROYVhxNDVoT0E4OFpScFlva29ybWpUbXNtLWFQUXpSeTUydHJ4UU1NMWNldUFnLVNDQUNodUk4cdIBzgFBVV95cUxQVF85OElkNml5WTRmZVlSVlJZbko2cUVocVFja2xlNHBJazNXUHZJd1ZQeEUwUmhjRnE5UXltOFktdFJJVGpzZVdreDNFNXY1dkh5M0ZMdjJZd0hRa0hIdzYxM2x4c0Y5ZE5XTnIyMFkxTGhQVjhseUxRSzE3VklXYS1MX0dzcXdWT0EycGpUSXdNQllYOExkeUhyck5YTmw4WEpoREFlQWc2SVFrZ19kQ3NsYVRpOXV4UXpYMGI3OHdfaTlCa2s1SGV4c19Wdw?oc=5",
-      "sentiment": "Positive",
-      "score": 0.16,
-      "confidence": 0.68
-    },
-    {
-      "id": "2026-11-22-fd387159cc",
-      "date": "2026-11-22",
+      "id": "2026-11-25-c9136b8c1a97",
+      "date": "2026-11-25",
       "topic": "Automotive & EV",
-      "title": "Mobil Listrik Melaju Lebih Kencang dari Stasiun Pengisian",
-      "source": "KONTAN",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQdlR4M2RVTVZhbkE0R0QyTlZ6dDNlaXlfOUFRdERUNHNCSkZvS0M2dnJoREIycDFER1NhalppOEtRZ1E4UFRZYVM2Zk44YlRMMXZKNHJDSGJncG1MckVHWGY0ZVQ2MEVVNk5VWjhHUDZwd3Bkc0pjdnFoc0o1WHVscmNPWlhrV0htNzBQUllMNl9xeEl3cWc?oc=5",
+      "title": "Denso Indonesia Berpeluang Pasok Komponen EV untuk Pabrikan Cina - Bisnis.com",
+      "source": "Bisnis.com - Otomotif",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPYUdhQzlkZldyWWFqaWRiOTAyUnhlTkxXejVwTnk5LXJ6ejJRUVBOcXBjTHJtWWJ2bzl6a3UyU3YtUkx1eTE0QjQ4R21uYkotdm5vN3plNDU2dzJCbGFfbldoakNvU0Zya1hiYXNRZ3ZRTVVRSFUzRzBhcWZIQlA5TXV4VWYxeV90cHJETS01ZnhjLXJMUWlOVkhianBobzJaR0JTZXFzb0hLRG5aLWNMOGJjNTcyd0dtbUE?oc=5",
+      "sentiment": "Positive",
+      "score": 0.16,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-11-26-4ed2dee6cc27",
+      "date": "2026-11-26",
+      "topic": "Energy",
+      "title": "Pompa Produksi Sumur Minyak Tua, Pertamina Bakal Sedot Listrik PLN",
+      "source": "CNBC Indonesia",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPY2MtV1BLbUtWOTlGMTBlNnROeDlZZVVvbUM0WW9ZZGFEbzZWV053TVBPajdlRGdxMEZUSGtTblR1Ti0yaGhNY1VReU5naTdEVzB0cmtXTE1ROG1XdHR5Umw1c3NHU01SLUJRLWRrVnp4eWJsSWpnMUNaWlkzbklaNmwwdktrNzU1SXk0N1F4XzN5YWt6QlNVYnBBT2FRdnRuSHpXOWwxUVFQTWtiS1hRR0VBRWlmUzZoTTRqaHFPQVRsQdIBxwFBVV95cUxOX2JGQjdoZzRlS3VBZDlfU05fLWZxeEhtbHhpNEY5ZlpNRExHMmxCTXE2RTVDNDB1THJGXzU5bUdqeVdIS2FldER3SUN3eTlPNzRuVFhlYmd5NWJyWElteDNXaEczaTVrb1RjZFFUM2VQSFlTSkRqMHFoX2N3dFIxRENFWnVpOEcxbTVzd2FoZ2stVl9LeDlHNHlSdG9YUWdLRkxCbzFiLWNkVlJjakhYb3pISk5DNGRlQXEtSW44V2stTG9sbkhB?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-11-28-910bdb273d",
+      "date": "2026-11-28",
+      "topic": "Tech & AI",
+      "title": "Kementerian Komunikasi dan Digital",
+      "source": "Kementerian Komunikasi dan Digital",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPMVY4MEFHc2djN2JGdVJMOUlkYUIxQWJEdDk3a1NHaU1Ob3ZrVmlVZ1JrS2sxZjZiaEFXZXJ0dEJSMG0wcG8tQ3pvMEtDd3k5ckQtT0IwWjdSRVFuX3hkaTZsWjJHeUdGNUtGVmlQRG50NGZFXzZVdGRJUHkxc0x1N2F6Z0RxOE1YWFhVMlk1SDFVOGtrWS1NLUJtY3VieE5uNG5EWXZwdlVnWUlObnhwN3VOaGNpcGpoVEhXQS1KOA?oc=5",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.35
     },
     {
-      "id": "2026-11-21-7b71365cd5ca",
-      "date": "2026-11-21",
-      "topic": "Climate & Disaster",
-      "title": "Jelang dan Selama Musim Hujan, BMKG Ajak Masyarakat Tingkatkan Kesiapsiagaan Bencana Hidrometeorologi",
-      "source": "BMKG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNVkJsai0xM1ZjbFdUQXJTaGRVZ2ZVb29uX01CNlBNMDgwVXhBS1hoYVpGSExCOWljc3hORDB3NXpmcGlTQzZvUGp3dUppMDZjYTU2dWNiUk5fd1dsYmtPUXhaQnRzSUNBUVFEVk9RaEdjM1I3WjJsWWhId3NRa3V6R0ZEZ3RzWWM2bkw4b1pLcWVGNVdjY2N4R3F4ZUY3WW5haXNTdjR6cm9BSU9yT29DOTVnUkhLdm50RjZyNTY5SmtJNVhZQm5PUkJGM3VOemha?oc=5",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.68
-    },
-    {
-      "id": "2026-11-21-c01843aed7ca",
-      "date": "2026-11-21",
-      "topic": "Climate & Disaster",
-      "title": "Prakiraan Cuaca Indonesia Sepekan Periode 17 – 23 November 2026: Aktivitas Atmosfer Masih Dinamis, Meningkatkan Potensi Hujan di Sejumlah Wilayah Indonesia",
-      "source": "BMKG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxNbGRjcE9hYkt1UVdCRlhoWkZWWUV2eEJzOHZ6bGJ6REZrNElERWppVEFYSS1yOXR5bWJ6WmJWMUdIY0hIM3J2dThzRFJkQkI1b0VvQkxTYnpEamdlcTRUUXdJQVAyZEZRaUtaZ2ZyTUkyRmVCYWhGWHNUMHZvb1UzWGFoVU9tWWpNLVBSX1M1bXBXMExWRUd3R3QwX3RkRmwtbVZRS3piSXowdVpSQXhxdG9scy14Z3Z2aTJfcG5odjhVRVhaZi1LZzNFdmxKNnZnQ1pDWnlxRklBWnFRd0lMd2puN21iRGlpSFVJb2hsaThMQk5oU19ITVFka1hKQy1jMXV6WWU3NUFRWlRTYUliZmk0bnBOMlpDcmxXTjlNTjZ6UG9mamhfeThn?oc=5",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.68
-    },
-    {
-      "id": "2026-11-19-09865dba3541",
-      "date": "2026-11-19",
-      "topic": "Climate & Disaster",
-      "title": "BMKG Tekankan Peran Informasi MKG dalam Membangun Ketangguhan Bencana dan Pembangunan Berkelanjutan",
-      "source": "BMKG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdW1KdGtaODktcGp1N2VTVHZVOF9FV09sbnVTcWhIY1ZFdUIxYjQyY1I0YTlTUGtkTlRJd2xlazE5ZUtRQUVMYUZWektMSXV6Vzc0NklLankzLTk0UlZWVmgyTWhjMjlaMHE4OG54UDlDNVBEU0VWdTdCWnZMdE1xV0xVUmczSWl0SUFqVGRxNlZCUkk4QTBIc1pOR3FaSVc0akRudVdQU0NYcnR5S2x6RFg3dnpGMTZLUWdwa2pIUlpZaEd2dzlITWtIUUd5OC1s?oc=5",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.68
-    },
-    {
-      "id": "2026-11-19-96cad34a4ef3",
-      "date": "2026-11-19",
-      "topic": "Governance",
-      "title": "Ini ruang lingkup pidana dalam RUU Perampasan Aset yang disetujui DPR",
-      "source": "ANTARA News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOX2E4Sl9JanRjNm9mb0xzNlZrTnNkQWt5R3lkTVY2OHAydkU0YWtvRUFxYklfdlljU0xsaXVIbnVkQUQ3TUJjYnYxMnhtZDByQTBmUjM0NTVxZmg1eGpTTmk4WUE5NERKdDc1XzJqeGVVYmxMVVVpV3BYb0JrcGtXYmtmZUNCSzFTdjlwQkFHU2VqcUZjOVhoVmg4LTNjVkhwQ1l5QlBKVXBERVcy?oc=5",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.68
-    },
-    {
-      "id": "2026-11-22-5e43fdb4b5",
-      "date": "2026-11-22",
+      "id": "2026-11-25-72a37ea8c046",
+      "date": "2026-11-25",
       "topic": "Business & Investment",
-      "title": "Jawa-Bali Jadi Penggerak Ekonomi RI, Akselerasi Industri Diperkuat",
-      "source": "CNN Indonesia",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPM3B5ZUtTWU92TzFvaWhtTm43dTloRkY2d2Q0YnduRnZTaThIVzVucWJrTlQ2MXZkM3h3cDFqQnNlQnp2cmc5NDRsX2k2cXpnQnlfZGU1S0Vjd2RsUW5aZm5Yc1p0OFVJeDZKNDJhTXhsOERONXQxR19RVGdhR1M4MlU3TWlCNmpMOGxDVUczTjhNSVhFc2p4Q0xCdjJMUlMyQi1QNThiTVRscm9rNGRZakZjRFFEd0xpZjN2MHprbDJnOU5DWjJrM9IBzgFBVV95cUxORDd3bm5sTDJ1UklxNkR5UzRmXzJ1RzYxbGxmcElZTnpRSHFHalVYSDNyVnREcjlMdDByd0hzQ1BreDBYNlliWGc2N1hlWlA4ejBZTl9IU0g4TlVuOUhzWTRzTG9KMTlQTGFTRWdyTzlEOEJEZmpiOUZsS19ncl9pZ081U0sxVU1GRkhzRWxqNzl6Vks5MVh2VVpYTjhyNHprZHpWMWtkWm82bUllNHVWLXdWaHlZREoySWJwWjJoYVJybVBXYWZxYi1WRDdsZw?oc=5",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35
+      "title": "Pemerintah Luncurkan Climate Technopreneurship Programme, Buka Akses Investasi Global",
+      "source": "Kementerian Ekonomi Kreatif/Badan Ekonomi Kreatif Republik Indonesia",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZmNvSWJMbDJZbThpS0tIdm4tcHVtR3didkxxZGQyNGdjQVFXRF94eTVROTlLQVZycTNBRDdoVnFRVnNqakhjQXphR0lmWHlQMnBLaU4xMS01QnJtTzZ2UUotRkJ6NktfOWN0bG1hVUw5anRzWG9GMW40SVplbjhISnpMZV9mcXhrc1prSDFraGNlaDlseXlLWXJJODF3T2FxM29VMDdqOA?oc=5",
+      "sentiment": "Positive",
+      "score": 0.16,
+      "confidence": 0.68
     },
     {
-      "id": "2026-11-22-54e93b4a09",
-      "date": "2026-11-22",
+      "id": "2026-11-26-3a1ae813d8e6",
+      "date": "2026-11-26",
+      "topic": "Climate & Disaster",
+      "title": "Prakiraan Cuaca Indonesia Sepekan Periode 20–26 November 2026: Dinamika Atmosfer Masih Aktif, Potensi Hujan Lebat Berlanjut di Sejumlah Wilayah Indonesia",
+      "source": "BMKG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPRXlTYTBUQ1dPM2JFUVhiR0pEeEtYVVdEN3EzN0VULURhWWRCMXRXYl9oYUFsYUNIUk5EVXRGYXpxeXlqcDl5VHJ3d2JCb3VKNF9La3pTdWtRdGZZMDljTDBDWGo1UHFiWDJZcm1nbzFqSll3VGtKNUZ6REM5ZEM5akpxb2t5Zm1RTDhvZ1lHWlpXVXQ4bDFTZzdoYW1TYXlNWVdOaFd4Vlo3allyei16RGs1eWRZZVpKdUZzZWNhS2dKWGU5RGY2dFh1YzV5NkVmcl96QTdzS1oxQmdyY08yZkV1Tl90UVBxQmVmOF9lMy1TZWs1ZWdqSXNsMkNheHBnYmNYR2stSjZDMnp2X1lQUjNWb1dFdGRVTUtScW9qbHdkeWhtMUljaHJB?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-11-26-bd531780d007",
+      "date": "2026-11-26",
       "topic": "Business & Investment",
-      "title": "Indonesia-Uni Eropa tandatangani IEU-CEPA perkuat kerja sama dagang",
-      "source": "ANTARA News Yogyakarta",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOUTFfMGZYOWoxSXU1eUIwUHJnb0Q1Wkt6VEQxZUl2Unlrbjc3cFZSaFJGb1lOREhNZ25vMUtHNm1wWUZXa1p4YjFfckdEWTFOYjJzVVpIdWNPT0xqSEowckF4Y1dQSG5CNURUdUJYSmdGM0RVc1dkYWZROFVJQWZIZ0o2R3E3aU5PRzhYdUYyRnVMNFlhcS1yWVA3bkVVZkw1clVrb0FxY0ZYZFZ6VlBR?oc=5",
+      "title": "Pendanaan Film Indonesia Tertinggal dari Korea Selatan, Ini Strategi Pemerintah",
+      "source": "Katadata.co.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQcnVVQWRyTi0zdjduMmQyS1NxN0dYVnRBWHFIS05FM3dDYU5aVGRKSmdMN2lVcXNYcDVtNWVUV1BBODdBMDF1M3E1QnVJYzljdjIwaXhPcF9mUUVJSVRTb2hpbE1wZ1VJQldRZDR6X3NjWF9pbDhtR3Z6YnpOQWpOZkNxQ2NwUlNLa0h5TTRLWmdSdF9QcGRVSlJVREdJbnBaelJlVVlkYU05a1lsenRHZDE0WUpzYW52TVFjajM3eTR3ODAyemxUTmNObWtNWE1V0gHQAUFVX3lxTFBydVVBZHJOLTN2N24yZDJLU3E3R1hWdEFYcUhLTkUzd0NhTlpUZEpKZ0w3aVVxc1hwNW01ZVRXUEE4N0EwMXUzcTVCdUljOWN2MjBpeE9wX2ZRRUlJVFNvaGlsTXBnVUlCV1FkNHpfc2NYX2lsOG1Hdnpiek5Bak5mQ3FDY3BSU0trSHlNNEtaZ1J0X1BwZFVKUlVER0lucFp6UmVVWWRhTTlrWWx6dEdkMTRZSnNhbnZNUWNqMzd5NHc4MDJ6bFROY05ta01YTVU?oc=5",
       "sentiment": "Neutral",
       "score": 0.0,
-      "confidence": 0.35
+      "confidence": 0.68
     },
     {
-      "id": "2026-11-20-7b8595de5115",
-      "date": "2026-11-20",
+      "id": "2026-11-27-85f7d10b06fb",
+      "date": "2026-11-27",
       "topic": "Markets",
-      "title": "Ujian Rupiah Hari Ini: Dolar Perkasa, Bursa Saham Merana - Market",
-      "source": "Bloomberg Technoz",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPeE1YZ3JiaEo5Y3h6M2h1Y2toN0lxYjhsTFY4aWxud1Z6TWVIZEJlVlFMY0cyNi1pdVhNMkx0MjNPNTZCLWdnM1djX1RJZEtqdlRqa3doUHpCMUxsWGV1LUVQXzVJRG82c1JLUk56WWhoY2Ftc3hMNy1yVmZMaS1VQU1acTZDdFBiNVhTR0xnX0VrdG1Zc29jTXZWMVFKRHdWNW1mRHVHcXpQRE0t?oc=5",
+      "title": "IHSG Diprediksi ke 5.500 pada 2027, Ini Delapan Saham Pilihan Mirae Asset",
+      "source": "kontan.co.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxORkdCUUFBVlNPd1RCYUZGc1QyUV80QWk3WExHY1NlYWJYODVZRWphenBZcWFUNmFUM25hVFBDUnRteHZtdmdTNGRjcDdXUUl2cjN5V0FXMFo2SjhRMTNVT2JUOGdDUzR2WTdIQ3F5eW5MOFgydklGUlhNQVR3OXVNMWR0QXlKR0gtbDlrQ28ydnFBWFhMc19kMEtJb2VtMTJsOXZqZFhLYlpqSEnSAaMBQVVfeXFMT0dIODBzYzJhN1ZqMEdOZVVwbjZadkJMMVJ6d3RDWkZMbndVMjhQN3BZQ2hvRnNEYnl1Z0JGRXI4dHR3MnF4d2ZsWWZtWnpnMEQ0dVJ2cWd0V0dsUzh0ZDE3dFNPU1RydkpaQVdZbVRjOW16U2ZyR2JNTXA4YmlMdHhsUkVBNWk5QVMtNGNJbzE3RVNZSmhGLU1FbFZMOFBMNlVEdw?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-11-27-0de4e8726a5e",
+      "date": "2026-11-27",
+      "topic": "Markets",
+      "title": "IHSG Awali Perdagangan Jumat (27/11) di Zona Hijau, Tembus Level 5.262",
+      "source": "Infobanknews",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQdXBNcnNYeGxUdHVTMzcwZkZZSnRXUXUzOV9hd05aTW9EbzlVX2wxc0lmUXNIdXh0aTN6Ym9NRVRWT0lVN3h0UTdyNi1fTEJWdGJzRUtkUEU2NWhVVjhhVWptNmdabzJWOGpidkhrYTlONk1PV3pyWmZsTXpuQlcyVXBRMmJwc1U0bTBFUDdBaml1ZTBhWjRn?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-11-23-6f43ac9a25ee",
+      "date": "2026-11-23",
+      "topic": "Markets",
+      "title": "IHSG dan Rupiah Menguat, Risiko Rambatan \"Sell-off\" AI Membayangi hingga 2027",
+      "source": "Kompas.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSGV4a3ByX3hCbWdjZjdUM2NycVQ5cDY3VDlFR1VBdTU4VWR5N2pXMWZmbU5qaEtqdFpaaFBoZ3M2NV90VTNGUFduWUVxTWl4MjBLU1BwSEZla2JKM1ZURDdMRm9iS3c1aE9wa05nam9CbzFyTFY0TGRhYi1IcEp2eGRfNDkwdUx4WG9IVWUyQ0tROGFmWGJPRzFXSTI3d0pQRWF3djNWRFBaWktX?oc=5",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.68

@@ -1,0 +1,404 @@
+{
+  "generatedAt": "2026-11-29T07:00:41+07:00",
+  "period": {
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "label": "23 Nov - 29 Nov 2026"
+  },
+  "status": {
+    "level": "monitor",
+    "label": "Pantau",
+    "conditionIndex": 52,
+    "confidence": "Low",
+    "dataSufficiency": "Insufficient",
+    "dataQualifier": "Data belum cukup",
+    "missingCriticalTopics": [
+      "Economy & Jobs",
+      "Governance",
+      "Health & Family",
+      "Public Safety"
+    ],
+    "summary": "Cakupan bidang kritis belum memadai untuk memberi kesimpulan kondisi nasional. Periksa sumber tambahan dan gunakan laporan ini hanya sebagai daftar hal yang perlu dipantau.",
+    "drivers": [
+      {
+        "kind": "support",
+        "topic": "Business & Investment",
+        "score": 0.107
+      },
+      {
+        "kind": "support",
+        "topic": "Automotive & EV",
+        "score": 0.08
+      }
+    ],
+    "caveat": "Data bidang kritis belum lengkap: Economy & Jobs, Governance, Health & Family, Public Safety. Status ini adalah sinyal risiko berita berbasis judul dan sumber, bukan penilaian keselamatan pribadi atau rekomendasi pindah negara."
+  },
+  "metrics": {
+    "articles": 14,
+    "sources": 12,
+    "categoriesCovered": 6,
+    "categoriesTracked": 13,
+    "positive": 4,
+    "neutral": 10,
+    "negative": 0,
+    "averageScore": 0.043,
+    "criticalNegativeSignals": 0
+  },
+  "dailyTrend": [
+    {
+      "date": "2026-11-23",
+      "score": 0.0,
+      "articles": 2
+    },
+    {
+      "date": "2026-11-24",
+      "score": null,
+      "articles": 0
+    },
+    {
+      "date": "2026-11-25",
+      "score": 0.16,
+      "articles": 2
+    },
+    {
+      "date": "2026-11-26",
+      "score": 0.034,
+      "articles": 4
+    },
+    {
+      "date": "2026-11-27",
+      "score": 0.0,
+      "articles": 4
+    },
+    {
+      "date": "2026-11-28",
+      "score": 0.0,
+      "articles": 1
+    },
+    {
+      "date": "2026-11-29",
+      "score": 0.16,
+      "articles": 1
+    }
+  ],
+  "topicScores": [
+    {
+      "topic": "Governance",
+      "count": 0,
+      "score": 0,
+      "sentiment": "No coverage",
+      "positive": 0,
+      "neutral": 0,
+      "negative": 0,
+      "highlightId": null
+    },
+    {
+      "topic": "Public Safety",
+      "count": 0,
+      "score": 0,
+      "sentiment": "No coverage",
+      "positive": 0,
+      "neutral": 0,
+      "negative": 0,
+      "highlightId": null
+    },
+    {
+      "topic": "Economy & Jobs",
+      "count": 0,
+      "score": 0,
+      "sentiment": "No coverage",
+      "positive": 0,
+      "neutral": 0,
+      "negative": 0,
+      "highlightId": null
+    },
+    {
+      "topic": "Health & Family",
+      "count": 0,
+      "score": 0,
+      "sentiment": "No coverage",
+      "positive": 0,
+      "neutral": 0,
+      "negative": 0,
+      "highlightId": null
+    },
+    {
+      "topic": "Infrastructure",
+      "count": 0,
+      "score": 0,
+      "sentiment": "No coverage",
+      "positive": 0,
+      "neutral": 0,
+      "negative": 0,
+      "highlightId": null
+    },
+    {
+      "topic": "Education & Talent",
+      "count": 0,
+      "score": 0,
+      "sentiment": "No coverage",
+      "positive": 0,
+      "neutral": 0,
+      "negative": 0,
+      "highlightId": null
+    },
+    {
+      "topic": "Telecom",
+      "count": 0,
+      "score": 0,
+      "sentiment": "No coverage",
+      "positive": 0,
+      "neutral": 0,
+      "negative": 0,
+      "highlightId": null
+    },
+    {
+      "topic": "Tech & AI",
+      "count": 1,
+      "score": 0.0,
+      "sentiment": "Neutral",
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "highlightId": "2026-11-28-910bdb273d"
+    },
+    {
+      "topic": "Energy",
+      "count": 1,
+      "score": 0.0,
+      "sentiment": "Neutral",
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "highlightId": "2026-11-26-4ed2dee6cc27"
+    },
+    {
+      "topic": "Climate & Disaster",
+      "count": 2,
+      "score": 0.0,
+      "sentiment": "Neutral",
+      "positive": 0,
+      "neutral": 2,
+      "negative": 0,
+      "highlightId": "2026-11-27-0428276446c9"
+    },
+    {
+      "topic": "Markets",
+      "count": 5,
+      "score": 0.032,
+      "sentiment": "Neutral",
+      "positive": 1,
+      "neutral": 4,
+      "negative": 0,
+      "highlightId": "2026-11-26-61a33cd1bb88"
+    },
+    {
+      "topic": "Automotive & EV",
+      "count": 2,
+      "score": 0.08,
+      "sentiment": "Neutral",
+      "positive": 1,
+      "neutral": 1,
+      "negative": 0,
+      "highlightId": "2026-11-25-c9136b8c1a97"
+    },
+    {
+      "topic": "Business & Investment",
+      "count": 3,
+      "score": 0.107,
+      "sentiment": "Neutral",
+      "positive": 2,
+      "neutral": 1,
+      "negative": 0,
+      "highlightId": "2026-11-29-735b55e79a"
+    }
+  ],
+  "highlights": [
+    {
+      "id": "2026-11-29-735b55e79a",
+      "date": "2026-11-29",
+      "topic": "Business & Investment",
+      "title": "BI harap PEIF tingkatkan investasi dan hilirisasi di Tanah Papua",
+      "source": "ANTARA News Papua",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOSWROU2dGRThqMnU0NDZPSDhZempweEx1TExzVHlDQWUtamE0TG9JdHJqamNoSmNDa3JURGpydkNPRHFkdUxYX2daYTF5Zkp5eXpmT0xEYXhac05fVlB5SjQzanBGdHZxZDhlTUEtRHhnRnVqZm1XSHdjSHV1V29vaEZ0ZHdiQ2Z3VURVRXNPbVBERUZnY3BTSG13SlNsOW9NSENyYjVWRGNlY2M?oc=5",
+      "sentiment": "Positive",
+      "score": 0.16,
+      "confidence": 0.35
+    },
+    {
+      "id": "2026-11-27-0428276446c9",
+      "date": "2026-11-27",
+      "topic": "Climate & Disaster",
+      "title": "BMKG dan Finlandia Tingkatkan Kapasitas Layanan Cuaca Serta Peringatan Dini di Kawasan Pasifik melalui PACIDFIN - Berita Utama",
+      "source": "BMKG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxORnJLeUx2Znk1bXQ2ZGs3QmRlTlJaajU1Qmp2cHZYQXlSWnp3d0MxREJ3ODFGcGdybGpuMnZiTHQ1dUFXc0NiVjIwRjVZYjRGRDFrVl93RlZiM0F1VVhaOEZCenJTRlRVbkNYNVdiUzRfeWZ4V3FLTENBNGd6UUdobmwydnVEUVJFcUtWZWFWQzhZRFZWc2V5VFFtOXZ6VE9JMGRtMU1qcDIzNkxqQ2Rhb1E2d1YyU0M0QWxrUXc3cnljTl9KMzRnaWswWkxhMS05VEkxY25qd19RZE5wTHByTA?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-11-26-61a33cd1bb88",
+      "date": "2026-11-26",
+      "topic": "Markets",
+      "title": "IHSG ditutup menguat seiring optimisme \"window dressing\" akhir tahun",
+      "source": "ANTARA News Jambi",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQT0VEWEFtUGZGQ0JQc1ZPR2pLLVVUSE44NVJmX2huRVVJdWFSUzJ5YmpkTUltc2lMeEJvaUlCaTlLWlJKUUNFeC1nNHJGOXFFTG42SlVQdHV2YVU2S3VQOFVmUDJBRjhGaVJUOWR5MlVNRzlBbHNCdk5qa3dQN1FKdXZsYU5Sd1VuN0prVGNiaFdaXzFIb2NFcEJKaFFZX25mMUNuY01oMkc2WjAyTDVWanhCdw?oc=5",
+      "sentiment": "Positive",
+      "score": 0.16,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-11-25-c9136b8c1a97",
+      "date": "2026-11-25",
+      "topic": "Automotive & EV",
+      "title": "Denso Indonesia Berpeluang Pasok Komponen EV untuk Pabrikan Cina - Bisnis.com",
+      "source": "Bisnis.com - Otomotif",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPYUdhQzlkZldyWWFqaWRiOTAyUnhlTkxXejVwTnk5LXJ6ejJRUVBOcXBjTHJtWWJ2bzl6a3UyU3YtUkx1eTE0QjQ4R21uYkotdm5vN3plNDU2dzJCbGFfbldoakNvU0Zya1hiYXNRZ3ZRTVVRSFUzRzBhcWZIQlA5TXV4VWYxeV90cHJETS01ZnhjLXJMUWlOVkhianBobzJaR0JTZXFzb0hLRG5aLWNMOGJjNTcyd0dtbUE?oc=5",
+      "sentiment": "Positive",
+      "score": 0.16,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-11-26-4ed2dee6cc27",
+      "date": "2026-11-26",
+      "topic": "Energy",
+      "title": "Pompa Produksi Sumur Minyak Tua, Pertamina Bakal Sedot Listrik PLN",
+      "source": "CNBC Indonesia",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPY2MtV1BLbUtWOTlGMTBlNnROeDlZZVVvbUM0WW9ZZGFEbzZWV053TVBPajdlRGdxMEZUSGtTblR1Ti0yaGhNY1VReU5naTdEVzB0cmtXTE1ROG1XdHR5Umw1c3NHU01SLUJRLWRrVnp4eWJsSWpnMUNaWlkzbklaNmwwdktrNzU1SXk0N1F4XzN5YWt6QlNVYnBBT2FRdnRuSHpXOWwxUVFQTWtiS1hRR0VBRWlmUzZoTTRqaHFPQVRsQdIBxwFBVV95cUxOX2JGQjdoZzRlS3VBZDlfU05fLWZxeEhtbHhpNEY5ZlpNRExHMmxCTXE2RTVDNDB1THJGXzU5bUdqeVdIS2FldER3SUN3eTlPNzRuVFhlYmd5NWJyWElteDNXaEczaTVrb1RjZFFUM2VQSFlTSkRqMHFoX2N3dFIxRENFWnVpOEcxbTVzd2FoZ2stVl9LeDlHNHlSdG9YUWdLRkxCbzFiLWNkVlJjakhYb3pISk5DNGRlQXEtSW44V2stTG9sbkhB?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-11-28-910bdb273d",
+      "date": "2026-11-28",
+      "topic": "Tech & AI",
+      "title": "Kementerian Komunikasi dan Digital",
+      "source": "Kementerian Komunikasi dan Digital",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPMVY4MEFHc2djN2JGdVJMOUlkYUIxQWJEdDk3a1NHaU1Ob3ZrVmlVZ1JrS2sxZjZiaEFXZXJ0dEJSMG0wcG8tQ3pvMEtDd3k5ckQtT0IwWjdSRVFuX3hkaTZsWjJHeUdGNUtGVmlQRG50NGZFXzZVdGRJUHkxc0x1N2F6Z0RxOE1YWFhVMlk1SDFVOGtrWS1NLUJtY3VieE5uNG5EWXZwdlVnWUlObnhwN3VOaGNpcGpoVEhXQS1KOA?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35
+    },
+    {
+      "id": "2026-11-25-72a37ea8c046",
+      "date": "2026-11-25",
+      "topic": "Business & Investment",
+      "title": "Pemerintah Luncurkan Climate Technopreneurship Programme, Buka Akses Investasi Global",
+      "source": "Kementerian Ekonomi Kreatif/Badan Ekonomi Kreatif Republik Indonesia",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZmNvSWJMbDJZbThpS0tIdm4tcHVtR3didkxxZGQyNGdjQVFXRF94eTVROTlLQVZycTNBRDdoVnFRVnNqakhjQXphR0lmWHlQMnBLaU4xMS01QnJtTzZ2UUotRkJ6NktfOWN0bG1hVUw5anRzWG9GMW40SVplbjhISnpMZV9mcXhrc1prSDFraGNlaDlseXlLWXJJODF3T2FxM29VMDdqOA?oc=5",
+      "sentiment": "Positive",
+      "score": 0.16,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-11-26-3a1ae813d8e6",
+      "date": "2026-11-26",
+      "topic": "Climate & Disaster",
+      "title": "Prakiraan Cuaca Indonesia Sepekan Periode 20–26 November 2026: Dinamika Atmosfer Masih Aktif, Potensi Hujan Lebat Berlanjut di Sejumlah Wilayah Indonesia",
+      "source": "BMKG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPRXlTYTBUQ1dPM2JFUVhiR0pEeEtYVVdEN3EzN0VULURhWWRCMXRXYl9oYUFsYUNIUk5EVXRGYXpxeXlqcDl5VHJ3d2JCb3VKNF9La3pTdWtRdGZZMDljTDBDWGo1UHFiWDJZcm1nbzFqSll3VGtKNUZ6REM5ZEM5akpxb2t5Zm1RTDhvZ1lHWlpXVXQ4bDFTZzdoYW1TYXlNWVdOaFd4Vlo3allyei16RGs1eWRZZVpKdUZzZWNhS2dKWGU5RGY2dFh1YzV5NkVmcl96QTdzS1oxQmdyY08yZkV1Tl90UVBxQmVmOF9lMy1TZWs1ZWdqSXNsMkNheHBnYmNYR2stSjZDMnp2X1lQUjNWb1dFdGRVTUtScW9qbHdkeWhtMUljaHJB?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-11-26-bd531780d007",
+      "date": "2026-11-26",
+      "topic": "Business & Investment",
+      "title": "Pendanaan Film Indonesia Tertinggal dari Korea Selatan, Ini Strategi Pemerintah",
+      "source": "Katadata.co.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQcnVVQWRyTi0zdjduMmQyS1NxN0dYVnRBWHFIS05FM3dDYU5aVGRKSmdMN2lVcXNYcDVtNWVUV1BBODdBMDF1M3E1QnVJYzljdjIwaXhPcF9mUUVJSVRTb2hpbE1wZ1VJQldRZDR6X3NjWF9pbDhtR3Z6YnpOQWpOZkNxQ2NwUlNLa0h5TTRLWmdSdF9QcGRVSlJVREdJbnBaelJlVVlkYU05a1lsenRHZDE0WUpzYW52TVFjajM3eTR3ODAyemxUTmNObWtNWE1V0gHQAUFVX3lxTFBydVVBZHJOLTN2N24yZDJLU3E3R1hWdEFYcUhLTkUzd0NhTlpUZEpKZ0w3aVVxc1hwNW01ZVRXUEE4N0EwMXUzcTVCdUljOWN2MjBpeE9wX2ZRRUlJVFNvaGlsTXBnVUlCV1FkNHpfc2NYX2lsOG1Hdnpiek5Bak5mQ3FDY3BSU0trSHlNNEtaZ1J0X1BwZFVKUlVER0lucFp6UmVVWWRhTTlrWWx6dEdkMTRZSnNhbnZNUWNqMzd5NHc4MDJ6bFROY05ta01YTVU?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-11-27-85f7d10b06fb",
+      "date": "2026-11-27",
+      "topic": "Markets",
+      "title": "IHSG Diprediksi ke 5.500 pada 2027, Ini Delapan Saham Pilihan Mirae Asset",
+      "source": "kontan.co.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxORkdCUUFBVlNPd1RCYUZGc1QyUV80QWk3WExHY1NlYWJYODVZRWphenBZcWFUNmFUM25hVFBDUnRteHZtdmdTNGRjcDdXUUl2cjN5V0FXMFo2SjhRMTNVT2JUOGdDUzR2WTdIQ3F5eW5MOFgydklGUlhNQVR3OXVNMWR0QXlKR0gtbDlrQ28ydnFBWFhMc19kMEtJb2VtMTJsOXZqZFhLYlpqSEnSAaMBQVVfeXFMT0dIODBzYzJhN1ZqMEdOZVVwbjZadkJMMVJ6d3RDWkZMbndVMjhQN3BZQ2hvRnNEYnl1Z0JGRXI4dHR3MnF4d2ZsWWZtWnpnMEQ0dVJ2cWd0V0dsUzh0ZDE3dFNPU1RydkpaQVdZbVRjOW16U2ZyR2JNTXA4YmlMdHhsUkVBNWk5QVMtNGNJbzE3RVNZSmhGLU1FbFZMOFBMNlVEdw?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-11-27-0de4e8726a5e",
+      "date": "2026-11-27",
+      "topic": "Markets",
+      "title": "IHSG Awali Perdagangan Jumat (27/11) di Zona Hijau, Tembus Level 5.262",
+      "source": "Infobanknews",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQdXBNcnNYeGxUdHVTMzcwZkZZSnRXUXUzOV9hd05aTW9EbzlVX2wxc0lmUXNIdXh0aTN6Ym9NRVRWT0lVN3h0UTdyNi1fTEJWdGJzRUtkUEU2NWhVVjhhVWptNmdabzJWOGpidkhrYTlONk1PV3pyWmZsTXpuQlcyVXBRMmJwc1U0bTBFUDdBaml1ZTBhWjRn?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-11-23-6f43ac9a25ee",
+      "date": "2026-11-23",
+      "topic": "Markets",
+      "title": "IHSG dan Rupiah Menguat, Risiko Rambatan \"Sell-off\" AI Membayangi hingga 2027",
+      "source": "Kompas.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSGV4a3ByX3hCbWdjZjdUM2NycVQ5cDY3VDlFR1VBdTU4VWR5N2pXMWZmbU5qaEtqdFpaaFBoZ3M2NV90VTNGUFduWUVxTWl4MjBLU1BwSEZla2JKM1ZURDdMRm9iS3c1aE9wa05nam9CbzFyTFY0TGRhYi1IcEp2eGRfNDkwdUx4WG9IVWUyQ0tROGFmWGJPRzFXSTI3d0pQRWF3djNWRFBaWktX?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    }
+  ],
+  "decisionTriggers": [
+    {
+      "title": "Karier dan pendapatan",
+      "state": "Unknown",
+      "instruction": "Periksa tren PHK, lowongan bidang Anda, daya beli, dan cadangan dana keluarga. Jangan bertindak dari sentimen pasar saja."
+    },
+    {
+      "title": "Keamanan dan tata kelola",
+      "state": "Unknown",
+      "instruction": "Cari konfirmasi dari sumber resmi dan beberapa media untuk gangguan keamanan, perubahan hukum, atau pembatasan yang berdampak langsung."
+    },
+    {
+      "title": "Kesehatan ibu dan anak",
+      "state": "Unknown",
+      "instruction": "Pisahkan sinyal nasional dari kondisi lokal. Verifikasi fasilitas persalinan, BPJS atau asuransi, dokter, dan dukungan keluarga secara langsung."
+    },
+    {
+      "title": "Pemicu keputusan keluarga",
+      "state": "Plan",
+      "instruction": "Tetapkan pemicu tertulis, misalnya kehilangan pendapatan, gangguan keamanan lokal berulang, atau akses kesehatan yang tidak memadai, lalu tinjau bersama pasangan."
+    }
+  ],
+  "relocationRadar": [
+    {
+      "country": "Malaysia",
+      "careerSignal": "Peluang regional di pendidikan, teknologi, dan jasa dengan jarak budaya serta perjalanan yang relatif dekat dari Indonesia.",
+      "familySignal": "Kedekatan geografis dapat memudahkan kunjungan keluarga dan masa transisi.",
+      "planningFocus": "Pastikan jalur kerja bersponsor, kelayakan tanggungan, layanan kesehatan, dan biaya hidup kota tujuan.",
+      "officialLabel": "Malaysia Expatriate Services Division",
+      "officialUrl": "https://esd.imi.gov.my/portal/"
+    },
+    {
+      "country": "Taiwan",
+      "careerSignal": "Ekosistem teknologi, semikonduktor, AI, dan universitas kuat; kecocokan peran sangat bergantung pada spesialisasi.",
+      "familySignal": "Layanan kesehatan dan status tanggungan harus diperiksa sesuai izin kerja dan jalur tinggal yang dipilih.",
+      "planningFocus": "Validasi sponsor pemberi kerja, kebutuhan bahasa Mandarin, izin tinggal tanggungan, dan akses penitipan anak.",
+      "officialLabel": "EZ Work Taiwan",
+      "officialUrl": "https://ezworktaiwan.wda.gov.tw/"
+    },
+    {
+      "country": "Japan",
+      "careerSignal": "Pasar riset, AI, teknik, dan pendidikan tinggi besar dengan kategori status tinggal yang spesifik terhadap pekerjaan.",
+      "familySignal": "Kecocokan jangka panjang bergantung pada bahasa, hunian, penitipan anak, dan cakupan tanggungan pada status yang dipilih.",
+      "planningFocus": "Cocokkan kualifikasi dengan status kerja, periksa kebutuhan bahasa Jepang, dan siapkan anggaran enam bulan pertama.",
+      "officialLabel": "Ministry of Foreign Affairs of Japan visa guidance",
+      "officialUrl": "https://www.mofa.go.jp/j_info/visit/visa/index.html"
+    }
+  ],
+  "methodology": {
+    "sentiment": "Penilaian kata kunci pada judul berbahasa Indonesia dari -1 sampai +1. Netral berarti tidak ada kata yang memberi arah kuat.",
+    "status": "Indeks kondisi berjalan dari 0 (tekanan negatif lebih kuat) sampai 100 (judul lebih suportif). Perhitungan menggabungkan sentimen berbobot dan porsi sinyal negatif. Level tertinggi juga memerlukan konfirmasi lintas bidang kritis dan sumber independen.",
+    "limitations": "Pemilihan berita, ketersediaan penerbit, pembingkaian berulang, dan bahasa judul dapat menimbulkan bias. Keamanan lokal, akses kesehatan, keuangan, kelayakan visa, dan pilihan keluarga harus diverifikasi terpisah.",
+    "queryErrors": []
+  }
+}

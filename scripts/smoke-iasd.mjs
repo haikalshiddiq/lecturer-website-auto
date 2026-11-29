@@ -545,8 +545,14 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
       case 10:
         await check('snapshot', false); await feedback('Nilai lama ikut harga baru');
         await page.locator('[data-iasd-price-contract] summary').press('Enter');
+        await page.locator('[data-iasd-s10-probe] summary').press('Enter');
         for (const price of [50, 100, 150, 300]) for (const snapshot of [false, true]) for (const discount of ['locked', 'live']) for (const parent of ['exists', 'missing']) {
           await range('price', price); await check('snapshot', snapshot); await select('s10Discount', discount); await select('s10Parent', parent);
+          const totalNow = 2 * ((snapshot ? 100 : price) - (discount === 'locked' ? 10 : 20));
+          const probePrice = price === 300 ? 290 : price + 10;
+          const totalProbe = 2 * ((snapshot ? 100 : probePrice) - (discount === 'locked' ? 10 : 20));
+          assert.ok(await page.locator('[data-iasd-s10-probe]').evaluate(el => el.open), 'Probe must stay open after input changes');
+          assert.deepEqual(await page.locator('[data-iasd-s10-probe] tbody tr td:last-child').allTextContents(), ['180', String(totalNow), String(totalProbe), totalNow === 180 ? 'Ya' : 'Tidak', totalProbe === totalNow ? 'Ya' : 'Tidak', snapshot && discount === 'locked' ? 'Ya' : 'Tidak']);
           for (const history of ['yes', 'no']) for (const row of ['allow', 'reject']) {
             await select('s10History', history); await select('s10Row', row); await page.locator('[data-simact="s10review"]').press('Enter');
             const correct = history === (snapshot && discount === 'locked' ? 'yes' : 'no') && row === (parent === 'exists' ? 'allow' : 'reject');
@@ -554,6 +560,7 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
             const total = 2 * ((snapshot ? 100 : price) - (discount === 'locked' ? 10 : 20));
             assert.ok((await page.locator('[data-iasd-s10-ledger]').innerText()).includes(String(total)), 'Discount arithmetic must match the snapshot');
             await feedback(parent === 'missing' ? 'Order O-10 tidak ditemukan' : 'Order O-10 dan Product P-10 ada');
+            await feedback(snapshot && discount === 'live' ? 'Stabil bukan berarti benar' : !snapshot ? 'Cocok sekali bukan jaminan histori' : 'Keduanya dikunci');
           }
         }
         await check('snapshot', true); await select('s10Discount', 'locked'); await select('s10Parent', 'missing'); await select('s10History', 'yes'); await select('s10Row', 'reject'); await action('s10review');
@@ -565,12 +572,17 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
         await page.reload({ waitUntil: 'networkidle' }); await feedback('Dua alasan tepat.');
         await page.locator('[data-iasd-supplement="10"] summary').press('Enter');
         assert.ok((await page.locator('[data-iasd-supplement="10"]').innerText()).includes('OI-10'));
+        assert.match(await page.locator('[data-iasd-supplement="10"]').innerText(), /Uji pembeda E/);
         await page.keyboard.press('Escape'); assert.equal(await page.locator('[data-iasd-supplement="10"]').getAttribute('open'), null);
         await tab('reflect'); assert.ok((await page.locator('[data-iasd-transfer="10"]').innerText()).includes('pemesanan buku'));
+        assert.match(await page.locator('[data-iasd-transfer="10"]').innerText(), /transfer P/);
         await page.locator('[data-note="2"]').fill('Transfer pemesanan buku: harga dan diskon dikunci, FK diperiksa terpisah, draft bukan submitted.');
         await page.reload({ waitUntil: 'networkidle' }); await tab('reflect'); assert.ok((await page.locator('[data-note="2"]').inputValue()).includes('Transfer pemesanan buku'));
         await tab('teach'); await page.locator('[data-iasd-facilitation="10"] summary').press('Enter'); assert.ok((await page.locator('[data-iasd-facilitation="10"]').innerText()).includes('Rubrik diagnostik'));
+        assert.match(await page.locator('[data-iasd-facilitation="10"]').innerText(), /35 menit/);
         await tab('concept'); await page.locator('[data-iasd-supplement="10"] summary').press('Enter');
+        await page.locator('[data-iasd-s10-probe] summary').press('Enter');
+        assert.ok(await page.locator('[data-iasd-s10-probe]').evaluate(el => el.open));
         for (const dark of [false,true]) {
           if ((await page.locator('html').evaluate(el => el.classList.contains('dark'))) !== dark) await page.locator('[data-act="theme"]').click();
           for (const field of ['price','snapshot','s10Discount','s10Parent','s10History','s10Row']) {
@@ -580,7 +592,7 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
           await checkOverflow('S10 expanded both themes');
           assert.deepEqual(await page.evaluate(() => {
             const rgb=c=>(c.match(/[\d.]+/g)||[]).map(Number),lum=c=>rgb(c).slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
-            return [...document.querySelectorAll('[data-iasd-supplement="10"] *, [data-iasd-price-contract] *, [data-iasd-s10-feedback] *, [data-iasd-s10-ledger] *')].filter(el=>el.checkVisibility()&&el.tagName!=='OPTION'&&[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).flatMap(el=>{
+            return [...document.querySelectorAll('[data-iasd-supplement="10"] *, [data-iasd-price-contract] *, [data-iasd-s10-feedback] *, [data-iasd-s10-ledger] *, [data-iasd-s10-probe] *')].filter(el=>el.checkVisibility()&&el.tagName!=='OPTION'&&[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).flatMap(el=>{
               const st=getComputedStyle(el);let a=el,bg='rgb(255,255,255)';while(a){const c=getComputedStyle(a).backgroundColor;if(rgb(c)[3]!==0){bg=c;break;}a=a.parentElement;}
               const x=lum(st.color),y=lum(bg),ratio=(Math.max(x,y)+.05)/(Math.min(x,y)+.05),large=parseFloat(st.fontSize)>=24||(parseFloat(st.fontSize)>=18.66&&Number(st.fontWeight)>=700);
               return ratio<(large?3:4.5)?[{text:el.textContent.slice(0,40),ratio}]:[];

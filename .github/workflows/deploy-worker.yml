@@ -5,95 +5,144 @@ on:
     workflows: [CI]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      force_deploy:
+        description: Redeploy even when the exact Worker build is already healthy
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 */6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lecturer-materials-worker-production
+  cancel-in-progress: false
 
 jobs:
   deploy-worker:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository) }}
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: worker/contact-form
+    timeout-minutes: 12
     steps:
-      - name: Checkout
+      - name: Checkout verified source
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
-          fetch-depth: 2
+          fetch-depth: 1
 
-      - name: Detect Worker changes
-        id: changes
+      - name: Refuse a superseded queued revision
+        id: freshness
         shell: bash
         run: |
           set -euo pipefail
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "worker=true" >> "$GITHUB_OUTPUT"
-            echo "Manual run requested; Worker deployment is enabled."
-            exit 0
+          git fetch origin main --depth=1
+          if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'current=false' >> "$GITHUB_OUTPUT"
+            echo 'Superseded source: no older Worker code will overwrite the latest branch.' >> "$GITHUB_STEP_SUMMARY"
           fi
 
-          target_sha="${{ github.event.workflow_run.head_sha }}"
-          if git diff --name-only "${target_sha}^" "$target_sha" | grep -q '^worker/contact-form/'; then
-            echo "worker=true" >> "$GITHUB_OUTPUT"
-            echo "Worker files changed; deployment is enabled."
-          else
-            echo "worker=false" >> "$GITHUB_OUTPUT"
-            echo "Worker files did not change; preserving the healthy live Worker without redeploying it."
-          fi
+      - name: Setup Python
+        if: steps.freshness.outputs.current == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test health and recovery contracts
+        if: steps.freshness.outputs.current == 'true'
+        run: python3 scripts/test-worker-health.py
+
+      - name: Probe all production labs and source build
+        if: steps.freshness.outputs.current == 'true'
+        id: probe
+        env:
+          FORCE_DEPLOY: ${{ github.event_name == 'workflow_dispatch' && inputs.force_deploy || false }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ "$FORCE_DEPLOY" = 'true' ]; then args+=(--force); fi
+          python3 scripts/worker-health.py --attempts 2 --delay 2 --output artifacts/worker-preflight.json --github-output "$GITHUB_OUTPUT" "${args[@]}"
+
+      - name: Diagnose Cloudflare Worker access before recovery
+        if: steps.probe.outputs.needs_deploy == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKER_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 scripts/worker-cloudflare-access.py
 
       - name: Setup Node
-        if: steps.changes.outputs.worker == 'true'
+        if: steps.probe.outputs.needs_deploy == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: worker/contact-form/package-lock.json
 
-      - name: Install worker dependencies
-        if: steps.changes.outputs.worker == 'true'
+      - name: Install locked Worker dependencies
+        if: steps.probe.outputs.needs_deploy == 'true'
+        working-directory: worker/contact-form
         run: npm ci
 
-      - name: Diagnose Cloudflare Worker access
-        if: steps.changes.outputs.worker == 'true'
-        working-directory: ${{ github.workspace }}
+      - name: Validate complete Worker bundle
+        if: steps.probe.outputs.needs_deploy == 'true'
+        working-directory: worker/contact-form
+        run: npx --no-install wrangler deploy --dry-run
+
+      - name: Deploy once to restore missing or outdated Worker
+        if: steps.probe.outputs.needs_deploy == 'true'
+        working-directory: worker/contact-form
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKER_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: python3 scripts/worker-cloudflare-access.py
+          WORKER_BUILD_ID: ${{ steps.probe.outputs.build }}
+        run: npx --no-install wrangler deploy --var "WORKER_BUILD_ID:$WORKER_BUILD_ID"
 
-      - name: Validate Worker bundle
-        if: steps.changes.outputs.worker == 'true'
-        run: npx wrangler deploy --dry-run
-
+      # The Worker must exist before optional secrets can be synchronized safely.
       - name: Sync optional contact delivery secrets
-        if: steps.changes.outputs.worker == 'true'
+        if: steps.probe.outputs.needs_deploy == 'true'
+        working-directory: worker/contact-form
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKER_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CONTACT_WEBHOOK_URL: ${{ secrets.CONTACT_WEBHOOK_URL }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
         run: |
-          if [ -n "$CONTACT_WEBHOOK_URL" ]; then
-            printf '%s' "$CONTACT_WEBHOOK_URL" | npx wrangler secret put CONTACT_WEBHOOK_URL
-          fi
-
-          if [ -n "$RESEND_API_KEY" ]; then
-            printf '%s' "$RESEND_API_KEY" | npx wrangler secret put RESEND_API_KEY
-          fi
-
-      - name: Deploy worker
-        if: steps.changes.outputs.worker == 'true'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler deploy
-
-      - name: Verify existing live Worker when deployment is skipped
-        if: steps.changes.outputs.worker != 'true'
-        working-directory: ${{ github.workspace }}
-        run: |
           set -euo pipefail
-          endpoint='https://lecturer-materials.hicall.workers.dev/api/labs/ism/start'
-          body="$(curl --fail-with-body --silent --show-error --max-time 30 "$endpoint")"
-          printf '%s' "$body" | grep -q '"ok":true'
-          printf '%s' "$body" | grep -q '"runtime":"cloudflare-worker"'
-          echo "Worker source is unchanged and the existing production endpoint is healthy."
+          if [ -n "$CONTACT_WEBHOOK_URL" ]; then
+            printf '%s' "$CONTACT_WEBHOOK_URL" | npx --no-install wrangler secret put CONTACT_WEBHOOK_URL
+          fi
+          if [ -n "$RESEND_API_KEY" ]; then
+            printf '%s' "$RESEND_API_KEY" | npx --no-install wrangler secret put RESEND_API_KEY
+          fi
+
+      - name: Verify actual production contract and exact build
+        if: steps.freshness.outputs.current == 'true'
+        run: python3 scripts/worker-health.py --verify --attempts 10 --delay 2 --output artifacts/worker-readback.json
+
+      - name: Record recovery result
+        if: always() && steps.freshness.outputs.current == 'true'
+        env:
+          JOB_STATUS: ${{ job.status }}
+          NEEDS_DEPLOY: ${{ steps.probe.outputs.needs_deploy }}
+        run: |
+          {
+            echo '## Lecturer Worker health/recovery'
+            echo "Result: $JOB_STATUS"
+            echo "Recovery required: $NEEDS_DEPLOY"
+            echo 'Target: lecturer-materials.hicall.workers.dev'
+            echo 'One deployment maximum per run; authorization failures are not retried or ignored.'
+            echo 'A green CI/Pages run is not proof this Worker is live. Three lab APIs and the source build must match.'
+            echo 'If Cloudflare returns 403, repair Account-level Workers Scripts Edit/Write access on the intended account. Never paste token values into logs or chat.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retain sanitized health evidence
+        if: always() && steps.freshness.outputs.current == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: worker-health-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/worker-*.json
+          if-no-files-found: warn
+          retention-days: 14

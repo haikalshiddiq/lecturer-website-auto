@@ -317,10 +317,11 @@ function labRuntimeBase(request) {
   return `${url.origin}/api/labs`;
 }
 
-function labHealth(request, lab) {
+function labHealth(request, lab, env) {
   return {
     ok: true,
     runtime: 'cloudflare-worker',
+    buildId: env.WORKER_BUILD_ID || null,
     note: 'Cloudflare Workers cannot execute CPython processes. This endpoint runs the browser-accessible Worker version of the same native Python lab API so students can test immediately online; downloadable Python remains available for local/native execution.',
     lab: lab.id,
     title: lab.title,
@@ -367,7 +368,7 @@ async function readJsonBody(request) {
   return JSON.parse(raw);
 }
 
-async function handleLabRuntime(request) {
+async function handleLabRuntime(request, env) {
   const url = new URL(request.url);
   const parts = url.pathname.split('/').filter(Boolean);
   const labId = parts[2];
@@ -384,7 +385,7 @@ async function handleLabRuntime(request) {
   }
 
   if (action === 'start' || action === 'health') {
-    return json(labHealth(request, lab));
+    return json(labHealth(request, lab, env));
   }
 
   if (labId === 'ism') {
@@ -476,7 +477,7 @@ export default {
 
     if (url.pathname.startsWith('/api/labs/')) {
       try {
-        return await handleLabRuntime(request);
+        return await handleLabRuntime(request, env);
       } catch (error) {
         return json(
           {

@@ -14,6 +14,7 @@ def main():
         return 1
     root = f'https://api.cloudflare.com/client/v4/accounts/{account}/workers/scripts'
     permitted = False
+    target_access = False
     for operation, url in [('list-workers', root), ('target-settings', root + '/lecturer-materials/settings')]:
         request = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + token, 'User-Agent': 'lecturer-worker-recovery'})
         try:
@@ -28,9 +29,11 @@ def main():
         if operation == 'list-workers':
             permitted = status == 200 and data.get('success') is True
             summary['targetPresent'] = any(item.get('id') == 'lecturer-materials' for item in result) if isinstance(result, list) else None
+        if operation == 'target-settings':
+            target_access = status in (200, 404)
         print(json.dumps(summary))
-    if not permitted:
-        print('Worker script listing is not authorized. Check account ownership and a scoped Workers Scripts token; do not retry authentication blindly.')
+    if not permitted or not target_access:
+        print('Cloudflare Worker access is blocked. Check the intended account and Account-level Workers Scripts Edit/Write permissions. Do not retry authentication blindly or remove the health gate.')
         return 1
     return 0
 

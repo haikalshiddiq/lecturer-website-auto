@@ -852,13 +852,13 @@
       },
       "concept": [
         "Kesalahan kredit tidak selalu memiliki konsekuensi setara. FP dapat berarti waktu petugas terbuang dan beban tambahan bagi pemohon Good. FN dapat berarti kasus Bad tidak ditinjau. Praktikum membuat skenario biaya agar perbedaan konsekuensi terlihat, bukan mengestimasi kerugian bank sebenarnya.",
-        "Biaya skenario dihitung sebagai FN dikali biaya FN ditambah FP dikali biaya FP. Nilai rupiah yang dipakai adalah asumsi hipotetis kelompok, terpisah dari amount sumber asing. Jangan mengubah jumlah kredit menjadi kerugian atau menyatakan kelas Bad sama dengan kerugian pokok penuh.",
+        "Biaya skenario dihitung sebagai FN dikali biaya FN ditambah FP dikali biaya FP. Kontrol menormalkan FP=1 unit asumsi dan FN=c unit, tanpa mata uang. Jika tugas individu memakai FP=2 dan FN=d, rasio sebanding adalah d/2; total unit sebelum normalisasi berbeda. Jangan mengubah amount menjadi kerugian atau menyatakan kelas Bad sama dengan kerugian pokok penuh.",
         "Tabel sensitivitas membandingkan beberapa rasio biaya pada skor dan label yang sama. Skenario dengan biaya rendah tetap perlu mempertimbangkan antrean review, dampak kelompok, label yang tidak teramati, dan mutu keputusan manusia. Hasil eksplorasi pada test tidak boleh disebut ambang produksi terbaik."
       ],
-      "assumptions": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi. Biaya review dan kasus terlewat adalah rupiah hipotetis untuk latihan; rasio biaya pada kontrol bukan biaya bisnis yang diverifikasi.",
-      "worked": "Kelompok menulis asumsi biaya FP dan FN pada kertas, lengkap dengan alasan. Ambil hitungan FN/FP hasil browser, hitung total skenario, lalu ubah rasio biaya. Tabel menunjukkan apakah urutan pilihan berubah. Tidak ada total biaya yang ditetapkan di teks sebelum hitungan data dijalankan.",
-      "practice": "Buat tabel ambang, FP, FN, jumlah alarm, asumsi biaya per jenis kesalahan, dan biaya total. Di rumah ulangi perhitungan dalam notebook untuk dua rasio biaya. Serahkan memo penggunaan terbatas yang membedakan rupiah skenario dari amount sumber.",
-      "misconception": "Biaya terkecil pada skenario yang diasumsikan tidak membuktikan keuntungan atau fairness. Data tidak mencakup hasil yang pasti bagi semua pemohon ditolak.",
+      "assumptions": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi. Biaya kesalahan adalah unit asumsi tanpa mata uang, bukan biaya bisnis teramati. Contoh A–D dan transfer E–H sintetis, terpisah dari holdout UCI browser.",
+      "worked": "Suplemen sintetis terpisah dari UCI: A good skor 0,35; B good 0,45; C bad 0,40; D bad 0,80. Aturan skor ≥ ambang masuk review. Pada 0,3: TP=2, FP=2, FN=0, antrean=4. Pada 0,5: TP=1, FP=0, FN=1, antrean=1. Asumsikan FP=1 unit dan FN=c unit. Biaya 0,3 = 0×c+2 = 2; biaya 0,5 = 1×c+0 = c. c=1 memilih 0,5 (1 lawan 2); c=2 seri (2 lawan 2); c=5 memilih 0,3 (2 lawan 5). Selisih 0,3 terhadap 0,5 = 2−c, bukan perubahan jumlah Bad. Antrean dan label tetap pada setiap ambang. Ini bukan rupiah, probabilitas terkalibrasi, biaya semua review atau kebijakan bank. Kontrol browser memakai seluruh holdout UCI, bukan empat baris contoh ini.",
+      "practice": "Buat tabel ambang, FP, FN, jumlah alarm, asumsi biaya per jenis kesalahan, dan biaya total. Kerjakan transfer E–H secara individu dengan biaya FP=2. Di rumah ulangi bagian notebook untuk dua rasio biaya. Serahkan memo yang membedakan unit skenario dari amount sumber, melaporkan seri dan menolak klaim ambang produksi dari test.",
+      "misconception": "Menaikkan biaya FN tidak menambah FN; hanya bobot perkalian berubah. FP bukan seluruh antrean review: antrean=TP+FP. Minimum hanya berlaku pada kandidat dan asumsi yang dibandingkan; laporkan semua kandidat seri. Hasil holdout yang dieksplorasi tidak boleh dipromosikan menjadi ambang produksi atau bukti keuntungan/fairness.",
       "quiz": {
         "question": "Bagaimana menghitung biaya skenario review?",
         "options": [
@@ -874,28 +874,28 @@
         ]
       },
       "teacher": {
-        "flow": "7 menit: Tulis dua jenis biaya dan pihak yang menanggungnya. 9 menit: Ambil FP/FN dari skenario browser dan hitung total di kertas. 11 menit: Ubah rasio biaya serta bandingkan antrean review. 8 menit: Dosen menantang kesimpulan keuntungan lalu kelompok menulis memo. Tugas rumah: jalankan ulang bagian notebook terkait dan jelaskan hasilnya dengan kalimat keuangan, bukan salinan angka.",
+        "flow": "35 menit. 7: prediksi c=1/2/5 pada empat baris sintetis sebelum membuka audit. 9: telusuri FN×c dan FP×1 di browser; pastikan hitungan tetap pada c=1/5/10 dan jelaskan selisih terhadap 0,5. 11: transfer individu E–H tanpa menyalin hasil contoh. 8: bandingkan alasan, semua kandidat seri dan batas penggunaan. Kunci transfer: ambang 0,4 TP=2 FP=1 FN=0 antrean=3; 0,7 TP=1 FP=0 FN=1 antrean=1. Dengan FP=2, total rendah=2 dan tinggi=d; d=1 memilih tinggi, d=2 seri, d=4 memilih rendah. Selisih rendah−tinggi=2−d. Rasio browser setara c=d/2, bukan d; browser hanya menyediakan c integer 1–10. Tugas rumah notebook tetap terpisah, tidak mengubah model atau nilai resmi.",
         "rubric": [
-          "Biaya hipotetis dan satuan dibedakan dari amount (25)",
-          "Perhitungan FP/FN dan total konsisten (30)",
-          "Sensitivitas serta kapasitas dibahas (25)",
-          "Bias seleksi dan larangan keputusan nyata dinyatakan (20)"
+          "Biaya FP/FN adalah asumsi; normalisasi d/2 dibedakan dari total unit (25)",
+          "Dua matriks, antrean TP+FP dan total per skenario dapat dihitung ulang (30)",
+          "Selisih 2−d, semua kandidat seri dan perubahan urutan dijelaskan (25)",
+          "Tidak menyamakan minimum holdout dengan keuntungan, fairness atau ambang produksi (20)"
         ],
-        "probe": "Jika biaya FN dinaikkan, apakah kerugian bank nyata berubah? Bedakan mengganti asumsi perhitungan dengan mengamati biaya dunia nyata yang baru."
+        "probe": "Mahasiswa berkata biaya FN dua kali lebih mahal berarti FN dua kali lebih banyak. Minta ia tunjukkan dua kolom hitungan tetap, dua kontribusi biaya dan kandidat seri. Jika FP=2, mengapa nilai d tidak langsung menjadi rasio kontrol?"
       },
       "financeLab": {
         "caseTitle": "Biaya review versus kasus Bad yang terlewat",
         "financeQuestion": "Bagaimana asumsi biaya mengubah pilihan antrean review tanpa berpura-pura mengetahui kerugian nyata?",
         "decision": "Sajikan sensitivitas biaya dan kapasitas sebagai diskusi, bukan rekomendasi penyaluran kredit.",
         "excelBridge": [
-          "Padankan SUMPRODUCT hitungan FP/FN dan biaya per kasus dengan rumus Python; tulis mata uang hanya pada kolom biaya hipotetis.",
+          "Padankan SUMPRODUCT hitungan FN/FP dan biaya per kesalahan dengan total unit skenario; pisahkan kolom hitungan tetap dari harga asumsi.",
           "Buat tabel dua arah ambang dan rasio biaya seperti What-If Analysis Excel, dengan skor model tetap."
         ],
         "glossary": [
           {
             "term": "Biaya skenario",
             "meaning": "Nilai asumsi untuk membandingkan konsekuensi, bukan biaya teramati.",
-            "financeExample": "Rupiah hipotetis waktu review per alarm palsu."
+            "financeExample": "FP=1 unit dan FN=c unit asumsi; tidak sama dengan biaya semua review."
           },
           {
             "term": "Sensitivitas",
@@ -918,19 +918,19 @@
           {
             "action": "Tulis dua jenis biaya dan pihak yang menanggungnya",
             "why": "Memperjelas konsekuensi bagi bank dan pemohon",
-            "expectedEvidence": "Kartu biaya rupiah berlabel hipotetis",
+            "expectedEvidence": "Prediksi sintetis c=1/2/5: 0,5 menang, seri, lalu 0,3 menang; semua unit asumsi",
             "minutes": 7
           },
           {
             "action": "Ambil FP/FN dari skenario browser dan hitung total di kertas",
             "why": "Memisahkan data kesalahan dari asumsi biaya",
-            "expectedEvidence": "Satu baris hitungan yang dapat diperiksa",
+            "expectedEvidence": "Audit browser c=1/5/10: FN/FP tetap, kontribusi serta Δbiaya berubah; tulis denominator holdout",
             "minutes": 9
           },
           {
-            "action": "Ubah rasio biaya serta bandingkan antrean review",
+            "action": "Kerjakan transfer E–H secara individu, termasuk biaya FP yang berbeda",
             "why": "Melihat sensitivitas alih-alih satu jawaban terbaik",
-            "expectedEvidence": "Tabel dua rasio biaya dan beberapa ambang",
+            "expectedEvidence": "Dua matriks pada 0,4/0,7; biaya FP=2, FN=d untuk d=1/2/4; laporkan seri dan rasio d/2",
             "minutes": 11
           },
           {
@@ -947,14 +947,14 @@
             "s07-memo-review.md"
           ],
           "rubric": [
-            "Biaya hipotetis dan satuan dibedakan dari amount (25)",
-            "Perhitungan FP/FN dan total konsisten (30)",
-            "Sensitivitas serta kapasitas dibahas (25)",
-            "Bias seleksi dan larangan keputusan nyata dinyatakan (20)"
+            "Biaya FP/FN adalah asumsi; normalisasi d/2 dibedakan dari total unit (25)",
+            "Dua matriks, antrean TP+FP dan total per skenario dapat dihitung ulang (30)",
+            "Selisih 2−d, semua kandidat seri dan perubahan urutan dijelaskan (25)",
+            "Tidak menyamakan minimum holdout dengan keuntungan, fairness atau ambang produksi (20)"
           ]
         },
         "notebookSection": "Sesi 07: credit scoring dan sensitivitas biaya",
-        "coreTask": "Gabungkan confusion matrix dan asumsi biaya dengan satuan yang tidak tercampur.",
+        "coreTask": "Transfer individu sintetis, bukan UCI: E good skor 0,25; F good 0,55; G bad 0,60; H bad 0,90. Gunakan skor ≥ ambang pada 0,4 dan 0,7. Tulis TP/FP/TN/FN, antrean TP+FP, biaya jika FP=2 unit dan FN=d unit untuk d=1/2/4, semua minimum termasuk seri, serta selisih biaya rendah−tinggi. Mengapa rasio browser yang sebanding adalah d/2 dan tidak semua kasus dapat dipilih di slider integer? Simpan alasan dan batas dalam s07-memo-review.md. Contoh dan transfer tidak mengubah dataset atau menjalankan Python di browser.",
         "extension": "Tambahkan skenario waktu review per alarm dan hitung kebutuhan petugas sebagai asumsi, bukan data operasional.",
         "dataUse": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi. Tabel biaya sumber UCI menjelaskan penalti relatif 5 versus 1; nilai itu bukan estimasi rupiah bank.",
         "limitations": "Tidak ada data loss-given-default, pengembalian dana, bunga, atau biaya layanan nyata. Kebijakan optimal tidak dapat ditetapkan dari latihan ini."

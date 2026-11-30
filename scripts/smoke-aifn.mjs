@@ -121,6 +121,18 @@ export async function runAifnSmoke(browser,baseUrl,profile={name:'desktop',viewp
      await page.locator('#af-setting').evaluate(el=>el.dispatchEvent(new Event('input',{bubbles:true})));
      assert.ok(await page.locator('#af-viz [data-aifn-queue-audit]').evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
     }
+    if(l.kind==='credit'){
+     const ratio=Number(value),ts=[.3,.5,.7],ms=ts.map(t=>metricsAt(expected.classification.scores,t)),cost=ms.map(m=>m.FN*ratio+m.FP),minimum=Math.min(...cost);
+     const trace=await page.locator('#af-viz [data-aifn-cost-trace]').evaluate(el=>({...el.dataset}));
+     assert.equal(Number(trace.ratio),ratio);assert.equal(Number(trace.count),expected.classification.scores.length);assert.equal(Number(trace.minimum),minimum);assert.equal(trace.winners,ts.filter((t,i)=>cost[i]===minimum).join(','));
+     assert.deepEqual(await page.locator('#af-viz [data-course-visual] rect').evaluateAll(xs=>xs.map(x=>Number(x.getAttribute('width')))),cost.map(x=>x/Math.max(1,...cost)*250));
+     const audit=page.locator('#af-viz [data-aifn-cost-audit]');if(!await audit.evaluate(el=>el.open))await audit.locator('summary').click();
+     const parts=ms.flatMap(m=>[m.FN*ratio,m.FP]);assert.deepEqual(await audit.locator('[data-aifn-cost-bars] rect').evaluateAll(xs=>xs.map(x=>Number(x.getAttribute('width')))),parts.map(x=>x/Math.max(1,...parts)*250));
+     assert.deepEqual(await audit.locator('tbody tr').evaluateAll(xs=>xs.map(row=>[...row.querySelectorAll('td')].slice(1).map(x=>Number(x.textContent)))),ms.map((m,i)=>[m.FN-ms[1].FN,m.FP-ms[1].FP,cost[i]-cost[1]]));
+     assert.ok(feedback[cost[1]===minimum?0:1].startsWith('Alasan pilihan tepat.'));assert.match(feedback[0],/tidak mengubah FN\/FP, skor, label atau AUC/);
+     await page.locator('#af-setting').evaluate(el=>el.dispatchEvent(new Event('input',{bubbles:true})));
+     assert.ok(await page.locator('#af-viz [data-aifn-cost-audit]').evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
+    }
     if(l.kind==='explain'){const trace=await page.locator('#af-viz [data-aifn-logit]').evaluate(el=>({score:Number(el.dataset.aifnScore),reconstructed:Number(el.dataset.aifnReconstructed),logit:Number(el.dataset.aifnLogit)}));const i=Math.min(expected.classification.scores.length-1,Math.floor(Number(value)*(expected.classification.scores.length-1)));assert.ok(Number.isFinite(trace.logit));assert.ok(Math.abs(trace.score-expected.classification.scores[i].score)<1e-12);assert.ok(Math.abs(trace.reconstructed-trace.score)<1e-12);}
     if(['classification','evaluation'].includes(l.kind)){const m=metricsAt(expected.classification.scores,Number(value));for(const name of ['TP','FP','TN','FN'])assert.ok(text.includes(`${name} ${m[name]}`));assert.ok(text.includes(expected.classification.auc.toLocaleString('id-ID',{maximumFractionDigits:3})));}
    }

@@ -603,11 +603,22 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
       case 11:
         await action('event', 'submit'); await action('event', 'timeout'); await action('event', 'pay'); await feedback('ditolak dari Cancelled');
         await page.locator('[data-iasd-lifecycle-contract] summary').press('Enter');
-        for (const trace of ['normal','late','duplicate','unverified']) for (const state of ['Draft','AwaitingPayment','Paid','Cancelled']) for (const follow of ['record','reconcile','verify']) {
+        await page.locator('[data-iasd-s11-audit] summary').press('Enter');
+        const s11Rows={
+          normal:[['Draft','submit [item valid]','AwaitingPayment','Belum mencatat pembayaran'],['AwaitingPayment','payment_verified [P-AR11 cocok]','Paid','Catat efek pembayaran satu kali']],
+          late:[['Draft','submit [item valid]','AwaitingPayment','Belum mencatat pembayaran'],['AwaitingPayment','timeout [masih menunggu]','Cancelled','Catat pembatalan Order'],['Cancelled','payment_verified [P-AR11 cocok]','Cancelled','Tolak transisi; buka rekonsiliasi, bukan refund selesai']],
+          duplicate:[['Draft','submit [item valid]','AwaitingPayment','Belum mencatat pembayaran'],['AwaitingPayment','payment_verified [P-AR11 cocok]','Paid','Catat efek pembayaran satu kali'],['Paid','payment_verified [P-AR11 sama]','Paid','Catat duplikat; nol efek pembayaran tambahan']],
+          unverified:[['Draft','submit [item valid]','AwaitingPayment','Belum mencatat pembayaran'],['AwaitingPayment','notifikasi [belum terverifikasi]','AwaitingPayment','Tahan keputusan; verifikasi bukti']],
+          paidTimeout:[['Draft','submit [item valid]','AwaitingPayment','Belum mencatat pembayaran'],['AwaitingPayment','payment_verified [P-AR11 cocok]','Paid','Catat efek pembayaran satu kali'],['Paid','timeout [bukan lagi menunggu]','Paid','Tolak timeout; nol efek pembayaran tambahan']]
+        };
+        for (const trace of ['normal','late','duplicate','unverified','paidTimeout']) for (const state of ['Draft','AwaitingPayment','Paid','Cancelled']) for (const follow of ['record','reconcile','verify']) {
           await select('s11Trace',trace); await select('s11State',state); await select('s11Follow',follow);
+          assert.ok(await page.locator('[data-iasd-s11-audit]').evaluate(el=>el.open),'S11 audit must stay open after each input');
+          assert.deepEqual(await page.locator('[data-iasd-s11-audit] tbody tr').evaluateAll(rows=>rows.map(row=>[...row.querySelectorAll('td')].map(cell=>cell.textContent))),s11Rows[trace],'S11 complete transition/effect rows');
           await page.locator('[data-simact="s11review"]').press('Enter');
-          const correct=state===({normal:'Paid',late:'Cancelled',duplicate:'Paid',unverified:'AwaitingPayment'}[trace])&&follow===({normal:'record',late:'reconcile',duplicate:'record',unverified:'verify'}[trace]);
+          const correct=state===({normal:'Paid',late:'Cancelled',duplicate:'Paid',unverified:'AwaitingPayment',paidTimeout:'Paid'}[trace])&&follow===({normal:'record',late:'reconcile',duplicate:'record',unverified:'verify',paidTimeout:'record'}[trace]);
           await feedback(correct?'Lifecycle dan tindak lanjut tepat.':'Pisahkan state dan dampak pembayaran.');
+          if(trace==='paidTimeout') await feedback('aturan timeout hanya berlaku saat AwaitingPayment');
           assert.equal(await page.locator('#sim-viz .big-number').innerText(),'Cancelled','Snapshot must not mutate basic lifecycle');
         }
         await select('s11Trace','late'); await select('s11State','Cancelled'); await select('s11Follow','reconcile'); await action('s11review');
@@ -616,13 +627,15 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
         }
         await page.reload({waitUntil:'networkidle'}); await feedback('Lifecycle dan tindak lanjut tepat.');
         await page.locator('[data-iasd-supplement="11"] summary').press('Enter');
-        assert.ok((await page.locator('[data-iasd-supplement="11"]').innerText()).includes('O-AR11'));
+        for(const text of ['O-AR11','Jejak E','Contoh lawan F','AC-URUTAN','Actual backend belum diuji']) assert.ok((await page.locator('[data-iasd-supplement="11"]').innerText()).includes(text),`S11 example lacks ${text}`);
         await page.keyboard.press('Escape'); assert.equal(await page.locator('[data-iasd-supplement="11"]').getAttribute('open'),null);
-        await tab('reflect'); assert.ok((await page.locator('[data-iasd-transfer="11"]').innerText()).includes('tiket lokakarya'));
+        await tab('reflect'); for(const text of ['tiket lokakarya','P-TIK','P/Q/R','AC-URUTAN']) assert.ok((await page.locator('[data-iasd-transfer="11"]').innerText()).includes(text),`S11 transfer lacks ${text}`);
         await page.locator('[data-note="2"]').fill('Transfer tiket lokakarya: Cancelled tetap, bukti uang direkonsiliasi, duplikat tidak mengulang efek.');
         await page.reload({waitUntil:'networkidle'}); await tab('reflect'); assert.ok((await page.locator('[data-note="2"]').inputValue()).includes('Transfer tiket lokakarya'));
         await tab('teach'); await page.locator('[data-iasd-facilitation="11"] summary').press('Enter'); assert.ok((await page.locator('[data-iasd-facilitation="11"]').innerText()).includes('Rubrik diagnostik'));
+        assert.ok((await page.locator('[data-iasd-facilitation="11"]').innerText()).includes('Total 35 menit'));
         await tab('concept'); await page.locator('[data-iasd-supplement="11"] summary').press('Enter');
+        await page.locator('[data-iasd-s11-audit] summary').press('Enter');
         for (const dark of [false,true]) {
           if ((await page.locator('html').evaluate(el=>el.classList.contains('dark')))!==dark) await page.locator('[data-act="theme"]').click();
           for (const field of ['s11Trace','s11State','s11Follow']) {
@@ -632,13 +645,15 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
           await checkOverflow('S11 expanded both themes');
           assert.deepEqual(await page.evaluate(()=>{
             const rgb=c=>(c.match(/[\d.]+/g)||[]).map(Number),lum=c=>rgb(c).slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
-            return [...document.querySelectorAll('[data-iasd-supplement="11"] *, [data-iasd-lifecycle-contract] *, [data-iasd-s11-feedback] *')].filter(el=>el.checkVisibility()&&el.tagName!=='OPTION'&&[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).flatMap(el=>{
+            return [...document.querySelectorAll('[data-iasd-supplement="11"] *, [data-iasd-lifecycle-contract] *, [data-iasd-s11-feedback] *, [data-iasd-s11-audit] *')].filter(el=>el.checkVisibility()&&el.tagName!=='OPTION'&&[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).flatMap(el=>{
               const st=getComputedStyle(el);let a=el,bg='rgb(255,255,255)';while(a){const c=getComputedStyle(a).backgroundColor;if(rgb(c)[3]!==0){bg=c;break;}a=a.parentElement;}
               const x=lum(st.color),y=lum(bg),ratio=(Math.max(x,y)+.05)/(Math.min(x,y)+.05),large=parseFloat(st.fontSize)>=24||(parseFloat(st.fontSize)>=18.66&&Number(st.fontWeight)>=700);
               return ratio<(large?3:4.5)?[{text:el.textContent.slice(0,40),ratio}]:[];
             });
           }),[],'S11 scanned text AA');
         }
+        await page.locator('[data-iasd-s11-audit] summary').press('Enter');
+        assert.equal(await page.locator('[data-iasd-s11-audit]').evaluate(el=>el.open),false,'S11 audit closes by keyboard');
         break;
       case 12:
         await select('owner','UI'); await feedback('tidak boleh');
@@ -1038,6 +1053,9 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
     await page.screenshot({ path: `output/playwright/iasd-s09-${profile.name}.png`, fullPage: true });
     await session(11); await page.locator('[data-iasd-lifecycle-contract]').evaluate(el=>{el.open=true;});
     await select('s11Trace','late'); await select('s11State','Cancelled'); await select('s11Follow','reconcile'); await action('s11review'); await feedback('Lifecycle dan tindak lanjut tepat.');
+    await page.locator('[data-iasd-s11-audit] summary').press('Enter');
+    await select('s11Trace','paidTimeout'); await select('s11State','Paid'); await select('s11Follow','record'); await action('s11review'); await feedback('aturan timeout hanya berlaku saat AwaitingPayment');
+    assert.equal(await page.locator('[data-iasd-s11-audit] tbody tr:last-child td:nth-child(3)').innerText(),'Paid','Offline E retains Paid after timeout');
     await page.locator('[data-iasd-supplement="11"] summary').press('Enter');
     assert.ok((await page.locator('[data-iasd-supplement="11"]').innerText()).includes('O-AR11'));
     await page.screenshot({path:`output/playwright/iasd-s11-${profile.name}.png`,fullPage:true});

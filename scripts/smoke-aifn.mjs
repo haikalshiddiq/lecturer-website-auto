@@ -133,6 +133,17 @@ export async function runAifnSmoke(browser,baseUrl,profile={name:'desktop',viewp
      await page.locator('#af-setting').evaluate(el=>el.dispatchEvent(new Event('input',{bubbles:true})));
      assert.ok(await page.locator('#af-viz [data-aifn-cost-audit]').evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
     }
+    if(l.kind==='exam'){
+     const m=metricsAt(expected.classification.scores,.5),missing=value==='missing',leaked=value==='leak',count=expected.classification.scores.length;
+     const trace=await page.locator('#af-viz [data-aifn-exam-trace]').evaluate(el=>({...el.dataset}));
+     assert.equal(trace.package,value);assert.equal(Number(trace.count),count);assert.equal(Number(trace.total),count-(missing?m.FN:0));assert.equal(Number(trace.reportedFn),missing?0:m.FN);assert.equal(Number(trace.actualFn),m.FN);assert.equal(Number(trace.leaked),Number(leaked));
+     assert.deepEqual(await page.locator('#af-viz [data-course-visual] rect').evaluateAll(xs=>xs.map(x=>Number(x.getAttribute('width')))),[missing?0:250,leaked?0:250,250]);
+     assert.deepEqual(await page.locator('#af-viz > div > .af-table-wrap tbody tr').evaluateAll(xs=>xs.map(r=>[...r.querySelectorAll('td')].map(x=>x.textContent))),['TP','FP','TN','FN'].map(k=>[k,String(missing&&k==='FN'?0:m[k]),String(m[k])]));
+     const audit=page.locator('#af-viz [data-aifn-exam-audit]');if(!await audit.evaluate(el=>el.open))await audit.locator('summary').click();
+     assert.match(await audit.innerText(),new RegExp('Satu residual: baris '+expected.split.testRows[0]));
+     assert.ok(feedback[value==='honest'?0:1].startsWith('Alasan pilihan tepat.'));
+     await page.locator('#af-setting').dispatchEvent('input');assert.ok(await audit.evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
+    }
     if(l.kind==='explain'){const trace=await page.locator('#af-viz [data-aifn-logit]').evaluate(el=>({score:Number(el.dataset.aifnScore),reconstructed:Number(el.dataset.aifnReconstructed),logit:Number(el.dataset.aifnLogit)}));const i=Math.min(expected.classification.scores.length-1,Math.floor(Number(value)*(expected.classification.scores.length-1)));assert.ok(Number.isFinite(trace.logit));assert.ok(Math.abs(trace.score-expected.classification.scores[i].score)<1e-12);assert.ok(Math.abs(trace.reconstructed-trace.score)<1e-12);}
     if(['classification','evaluation'].includes(l.kind)){const m=metricsAt(expected.classification.scores,Number(value));for(const name of ['TP','FP','TN','FN'])assert.ok(text.includes(`${name} ${m[name]}`));assert.ok(text.includes(expected.classification.auc.toLocaleString('id-ID',{maximumFractionDigits:3})));}
    }

@@ -982,6 +982,10 @@
           [
             "leak",
             "Fitur hasil penagihan membocorkan target"
+          ],
+          [
+            "missing",
+            "Laporan sengaja menghilangkan FN dari matriks"
           ]
         ]
       },
@@ -991,9 +995,9 @@
         "Rencana analisis yang dapat dipertanggungjawabkan memakai split acak berstrata karena tidak ada tanggal, praproses train-only, dan fitur tanpa jawaban bocor. Audit harus menolak klaim horizon 90 hari, rupiah pada amount, atau validasi masa depan yang tidak didukung arsip."
       ],
       "assumptions": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi. Paket audit berasal dari keluaran notebook mahasiswa, bukan rencana bulan Januari–Oktober atau delapan skor sintetis.",
-      "worked": "Kartu audit memuat klaim sengaja keliru untuk dibahas: amount adalah rupiah, risk adalah default 90 hari, dan amount boleh memprediksi dirinya sendiri. Mahasiswa mencoret klaim, menunjuk kamus atau daftar fitur yang relevan, lalu menghitung ulang satu residual dan satu baris matriks dari output sebenarnya. Klaim keliru bukan definisi data.",
+      "worked": "Suplemen contoh sintetis, bukan baris UCI: A good skor 0,20; B bad 0,50; C good 0,70; D bad 0,40. Aturan skor ≥ 0,5 masuk review memberi TP=1, FP=1, TN=1, FN=1; total 4. Kartu yang menghapus FN menjadi total 3, bukan bukti semua Bad tertangkap. Kartu lain menulis TP=2, FP=0, TN=2, FN=0: total tetap 4 tetapi isi salah. Telusuri tiap ID, jangan hanya memeriksa SUM. Di browser, gunakan matriks holdout asli dan satu residual pada jejak; contoh empat baris ini tidak menggantikan model atau denominator UCI. amount bukan rupiah, Bad bukan default 90 hari, dan amount tidak boleh memprediksi dirinya sendiri.",
       "practice": "Latihan terbimbing 35 menit: susun kontrak data, periksa satu residual, rekonstruksi confusion matrix, dan tulis diagnosis kebocoran. Di rumah selesaikan notebook sesi 1–7 dari awal serta memo perbaikan satu halaman. Tidak ada pengumpulan nilai UTS resmi melalui halaman publik ini.",
-      "misconception": "Rancangan tanpa tanggal tidak dapat dibuat temporal hanya dengan mengganti judul kolom. Latihan publik menilai alasan dan jejak perhitungan, bukan menghafal angka keluaran.",
+      "misconception": "SUM empat sel = N hanya syarat perlu, bukan bukti matriks benar atau tidak bocor. Isi salah dapat tetap berjumlah N; periksa ID, label, ambang dan asal fitur. Tidak ada tanggal berarti tidak boleh mengklaim validasi waktu. Batang 1/0 bukan nilai UTS atau sertifikat kesiapan kredit.",
       "quiz": {
         "question": "Paket UTS menyebut split temporal meski data tidak bertanggal. Respons terbaik?",
         "options": [
@@ -1009,14 +1013,14 @@
         ]
       },
       "teacher": {
-        "flow": "4 menit: Dosen menjelaskan status latihan publik dan membagikan kartu klaim. 9 menit: Audit kamus dan fitur target secara mandiri di kertas. 13 menit: Buka hasil browser dan periksa residual serta matriks. 9 menit: Lakukan peer review singkat dan tulis rencana remediasi notebook. Tugas rumah: jalankan ulang bagian notebook terkait dan jelaskan hasilnya dengan kalimat keuangan, bukan salinan angka.",
+        "flow": "35 menit: 4 menit prediksi tiga kartu tanpa melihat jejak; 9 menit telusuri SUM, target/fitur dan satu sourceRow residual; 13 menit transfer individu P–S dengan ledger ID dan diagnosis laporan yang totalnya tetap 4; 9 menit peer review alasan serta memo koreksi. Kunci transfer: P FP, Q FN, R TN, S TP; matriks 1/1/1/1. Laporan 2/0/1/1 salah TP dan FP meski SUM cocok. Jangan menyimpulkan skor model bocor dari acuan model jujur. Tugas rumah terpisah: jalankan notebook sesi 1–7 dari awal. Latihan publik, bukan pengumpulan atau nilai UTS resmi.",
         "rubric": [
           "Kontrak data, satuan, dan label tepat (30)",
           "Residual dan matriks dapat diperiksa (30)",
           "Diagnosis kebocoran dengan perbaikan nyata (25)",
           "Asal bukti dan batas latihan publik jelas (15)"
         ],
-        "probe": "Jika dua mahasiswa memperoleh angka berbeda, bukti mana diperiksa lebih dahulu? Minta mereka membandingkan data, split, fitur, dan urutan sel sebelum berdebat tentang angka."
+        "probe": "Jika SUM cocok tetapi TP/FP salah, bukti mana membantah laporan? Kunci: identitas P good direview harus FP, bukan TP. Diagnosis rubrik: belum cukup jika hanya SUM; berkembang jika empat sel benar tanpa ID; cukup jika ledger ID, ambang ≥ dan koreksi spesifik dapat ditelusuri; kuat jika juga membatasi waktu, satuan dan fitur bocor. Rubrik 30/30/25/15 di atas tetap latihan, bukan perubahan bobot aktif UTS 25%."
       },
       "financeLab": {
         "caseTitle": "Klinik UTS: audit paket analis kredit junior",
@@ -1089,7 +1093,7 @@
           ]
         },
         "notebookSection": "Sesi 08: sintesis paruh semester dan audit UTS publik",
-        "coreTask": "Audit satu paket yang sama dari kamus hingga konsekuensi ambang.",
+        "coreTask": "Audit tiga kartu browser: jujur, fitur bocor, dan FN sengaja hilang. Sebelum memilih benar/tidak, prediksi pemeriksaan mana gagal; buka jejak dan catat satu sourceRow residual serta rumusnya. Transfer individu, sintetis: P good 0,60; Q bad 0,30; R good 0,10; S bad 0,80, aturan ≥ 0,5. Buat ledger ID → label → skor → review → sel, lalu matriks dan SUM. Audit laporan TP=2, FP=0, TN=1, FN=1 yang juga total 4; sebutkan sel salah dan bukti ID, bukan mengubah jumlah hingga cocok. Simpan s08-audit-uts.md dan s08-bukti-perhitungan.csv secara lokal; ini bukan pengiriman nilai. Pisahkan tugas rumah notebook sesi 1–7 dari transfer kertas/browser.",
         "extension": "Tukar paket dengan teman dan buat daftar perbaikan berdasarkan baris/sel, bukan penilaian selera.",
         "dataUse": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi.",
         "limitations": "Latihan UTS publik bukan ujian resmi, tidak menyimpan nilai akademik, dan tidak membuktikan kemampuan operasional kredit."

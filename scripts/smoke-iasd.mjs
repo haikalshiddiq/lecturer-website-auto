@@ -658,11 +658,17 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
       case 12:
         await select('owner','UI'); await feedback('tidak boleh');
         await page.locator('[data-iasd-reserve-contract] summary').press('Enter');
-        for (const trace of ['reserved','stock','lost','denied']) for (const known of ['reserved','rejected','unknown']) for (const next of ['continue','revise','query','access','new']) {
+        await page.locator('[data-iasd-s12-audit] summary').press('Enter');
+        for (const trace of ['reserved','stock','lost','denied','mismatch']) for (const known of ['reserved','rejected','unknown']) for (const next of ['continue','revise','query','access','new']) {
           await select('s12Trace',trace); await select('s12Known',known); await select('s12Next',next); await page.locator('[data-simact="s12review"]').press('Enter');
-          const correct=known===({reserved:'reserved',stock:'rejected',lost:'unknown',denied:'rejected'}[trace])&&next===({reserved:'continue',stock:'revise',lost:'query',denied:'access'}[trace]);
+          const correct=known===({reserved:'reserved',stock:'rejected',lost:'unknown',denied:'rejected',mismatch:'unknown'}[trace])&&next===({reserved:'continue',stock:'revise',lost:'query',denied:'access',mismatch:'query'}[trace]);
           await feedback(correct?'Bukti dan pemulihan tepat.':'Pisahkan hasil diketahui dan tindakan.');
           assert.equal(await page.locator('[data-setting="owner"]').inputValue(),'UI','Reserve snapshot must not change payment owner');
+          assert.equal(await page.locator('[data-iasd-s12-audit]').evaluate(el=>el.open),true,'S12 evidence stays open across every input');
+          const received={reserved:'reserved; R12; O-AR12/K-R12/P12; qty=2',stock:'insufficient_stock; O-AR12/K-R12; tanpa reservasi baru',lost:'Tidak ada hasil akhir yang diterima',denied:'unauthorized; tanpa mutasi permintaan ini',mismatch:'reserved; R12; O-AR12/K-R12/P12; qty=1'};
+          const verdict={reserved:'Dua unit terkonfirmasi; belum Paid',stock:'Penolakan stok terkonfirmasi',lost:'Belum diketahui; mungkin sudah dicatat Inventori',denied:'Penolakan akses; kecukupan stok belum diketahui',mismatch:'Konflik payload; dua unit belum terkonfirmasi'};
+          assert.deepEqual(await page.locator('[data-iasd-s12-audit] tbody tr td:last-child').allTextContents(),['O-AR12/K-R12/P12; qty=2',received[trace],verdict[trace],'Inventori: stok/hasil; Order: referensi; UI bukan otoritas. Expected kelas, bukan log backend.']);
+          if(trace==='mismatch') for(const text of ['ID sama belum berarti payload cocok','Tahan kelanjutan','jangan menimpa qty=2','rekonsiliasi konflik']) await feedback(text);
         }
         await select('s12Trace','lost'); await select('s12Known','unknown'); await select('s12Next','query'); await action('s12review');
         for (const [field,value,restore] of [['s12Trace','stock','lost'],['s12Known','rejected','unknown'],['s12Next','new','query']]) {
@@ -670,13 +676,17 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
         }
         await page.reload({waitUntil:'networkidle'}); await feedback('Bukti dan pemulihan tepat.');
         await page.locator('[data-iasd-supplement="12"] summary').press('Enter');
-        assert.ok((await page.locator('[data-iasd-supplement="12"]').innerText()).includes('queryReservation'));
+        const example12=await page.locator('[data-iasd-supplement="12"]').innerText();
+        for(const text of ['queryReservation','Jejak E','AC-PAYLOAD','qty=1','Actual backend belum diuji','tidak memulai pembayaran baru']) assert.ok(example12.includes(text),`S12 example lacks ${text}`);
         await page.keyboard.press('Escape'); assert.equal(await page.locator('[data-iasd-supplement="12"]').getAttribute('open'),null);
         await tab('reflect'); assert.ok((await page.locator('[data-iasd-transfer="12"]').innerText()).includes('peminjaman kamera'));
+        for(const text of ['Kartu P','qty=3','qty=2','AC-Q','mengganti permintaan tiga menjadi dua']) assert.ok((await page.locator('[data-iasd-transfer="12"]').innerText()).includes(text),`S12 transfer lacks ${text}`);
         await page.locator('[data-note="2"]').fill('Transfer kamera S12: hasil unknown, telusuri K-CAM ke modul aset; unauthorized perlu review akses.');
         await page.reload({waitUntil:'networkidle'}); await tab('reflect'); assert.ok((await page.locator('[data-note="2"]').inputValue()).includes('Transfer kamera S12'));
         await tab('teach'); await page.locator('[data-iasd-facilitation="12"] summary').press('Enter'); assert.ok((await page.locator('[data-iasd-facilitation="12"]').innerText()).includes('Rubrik diagnostik'));
+        assert.ok((await page.locator('[data-iasd-facilitation="12"]').innerText()).includes('35 menit'));
         await tab('concept'); await page.locator('[data-iasd-supplement="12"] summary').press('Enter');
+        await page.locator('[data-iasd-s12-audit] summary').press('Enter');
         for (const dark of [false,true]) {
           if ((await page.locator('html').evaluate(el=>el.classList.contains('dark')))!==dark) await page.locator('[data-act="theme"]').click();
           for (const field of ['owner','s12Trace','s12Known','s12Next']) {
@@ -693,6 +703,8 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
             });
           }),[],'S12 scanned text AA');
         }
+        await page.locator('[data-iasd-s12-audit] summary').press('Enter');
+        assert.equal(await page.locator('[data-iasd-s12-audit]').evaluate(el=>el.open),false,'S12 trace closes by keyboard');
         break;
       case 13:
         await action('screen','Pesanan');

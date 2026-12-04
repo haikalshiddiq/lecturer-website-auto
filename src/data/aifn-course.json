@@ -1133,7 +1133,7 @@
         "Claude digunakan secara manual bila akun tersedia: salin prompt, catat respons yang benar-benar diterima, dan periksa kutipan buktinya. Tidak ada panggilan API atau respons Claude yang disimulasikan. Tanpa akun, latihan inti tetap berjalan dengan anotasi manusia dan baseline kamus Python."
       ],
       "assumptions": "Tiga judul sintetis tanpa perusahaan nyata: Laba naik dan biaya turun; Laba turun meski pendapatan naik; Target laba naik, hasil aktual belum tersedia. Label manusia bersifat pedagogis, bukan kebenaran pasar.",
-      "worked": "Pada judul sintetis Laba turun meski pendapatan naik, kamus memberi sinyal berlawanan dari kata naik dan turun. Mahasiswa memeriksa apakah aturan laba aktual lebih relevan daripada kenaikan pendapatan. Jika Claude digunakan, simpan respons aktual tanpa mengubahnya agar cocok rujukan; jika tidak, tulis belum dijalankan.",
+      "worked": "Suplemen sintetis: A = Laba naik dan biaya turun; B = Laba turun meski pendapatan naik; C = Target laba naik, hasil aktual belum tersedia. Aturan kamus menghitung token utuh naik +1 dan turun −1: A = 1−1 = 0, B = 1−1 = 0, C = 1−0 = +1. Aturan anotasi latihan memprioritaskan arah laba yang dinyatakan dalam judul: A positif dari kutipan Laba naik, B negatif dari Laba turun, C perlu konteks karena target bukan realisasi. Nol tidak membuktikan netral dan +1 tidak membuktikan laba aktual. Tabel browser menelusuri objek dan status waktu tanpa memverifikasi laporan perusahaan. Claude tidak dijalankan oleh simulator; catat belum dijalankan sampai ada respons manual nyata.",
       "practice": "Buat tabel judul, label dua anotator, kutipan persis, alasan, dan hasil kamus. Di rumah jalankan baseline notebook lalu bandingkan disagreement. Respons Claude hanya diisi setelah penggunaan manual sungguhan; tanpa akun tulis tidak dijalankan dan lanjutkan audit manusia.",
       "misconception": "Jawaban LLM yang lancar belum menjadi bukti. Kutipan harus ada persis dalam judul dan sentimen tidak boleh diterjemahkan menjadi rekomendasi beli atau jual.",
       "prompt": "Anda membantu latihan membaca judul keuangan sintetis, bukan memberi nasihat investasi. Gunakan label positif, negatif, atau perlu konteks. Bedakan laba aktual, pendapatan, biaya, dan target; jangan menambah fakta. Untuk setiap judul, tulis label, kutipan bukti persis, bagian yang belum diketahui, dan satu interpretasi alternatif. Jika teks tidak cukup, pilih perlu konteks. Judul sintetis: Laba turun meski pendapatan naik. Catatan mahasiswa: simpan respons yang benar-benar diterima dan audit kutipannya; jangan mengisi respons sebelum Claude digunakan.",
@@ -1152,14 +1152,14 @@
         ]
       },
       "teacher": {
-        "flow": "7 menit: Baca dan beri label tiga judul sintetis di kertas tanpa diskusi. 9 menit: Bandingkan label dan tulis aturan laba aktual versus target. 11 menit: Bandingkan baseline kamus di browser dan panduan Claude manual. 8 menit: Dosen mengaudit satu kutipan lalu mahasiswa menyusun memo. Tugas rumah: jalankan ulang bagian notebook terkait dan jelaskan hasilnya dengan kalimat keuangan, bukan salinan angka.",
+        "flow": "35 menit: 7 menit prediksi mandiri label A/B/C dan hitungan token; 9 menit telusuri batang serta kutipan objek/waktu; 11 menit transfer individu P/Q/R tanpa melihat rujukan; 8 menit audit silang memo dan status Claude. Kunci transfer sintetis: P = Biaya naik meski laba turun, kamus 0, negatif dari laba turun; Q = Target laba turun, hasil aktual belum tersedia, kamus −1, perlu konteks; R = Laba naik meski pendapatan turun, kamus 0, positif dari Laba naik. Semua label bersyarat pada aturan latihan, bukan kebenaran pasar. Tugas rumah tetap notebook kamus dan anotasi; Claude manual opsional, jangan mengarang respons.",
         "rubric": [
           "Aturan label dan sintetis dinyatakan (25)",
-          "Kutipan tepat dan konteks dijelaskan (30)",
+          "Kutipan persis, objek dan waktu tepat; nol tidak disamakan dengan netral (30)",
           "Disagreement serta status Claude jujur (30)",
           "Privasi dan larangan nasihat investasi dijaga (15)"
         ],
-        "probe": "Apakah biaya naik selalu positif untuk perusahaan? Minta mahasiswa menunjuk objek yang naik dan membedakan target, hasil aktual, serta konteks yang masih diperlukan."
+        "probe": "Diagnosis: bila P disebut netral karena 0, minta tunjuk objek laba; bila Q disebut negatif aktual karena −1, minta tunjuk penanda Target dan hasil belum tersedia; bila R disebut negatif karena pendapatan turun, minta terapkan aturan laba yang disepakati. Terima disagreement yang mengusulkan aturan alternatif secara eksplisit, bukan mengubah kutipan."
       },
       "financeLab": {
         "caseTitle": "Memo berita: laba aktual atau sekadar target?",
@@ -1206,15 +1206,15 @@
             "minutes": 9
           },
           {
-            "action": "Bandingkan baseline kamus di browser dan panduan Claude manual",
-            "why": "Memisahkan hasil algoritme sederhana dan respons layanan nyata",
-            "expectedEvidence": "Catatan kegagalan konteks dan status Claude sebenarnya",
+            "action": "Kerjakan transfer P/Q/R sendiri dengan aturan laba yang tertulis",
+            "why": "Menguji penalaran pada judul baru, bukan hafalan label A/B/C",
+            "expectedEvidence": "Tiga baris memo berisi token, skor, kutipan persis, objek, waktu dan label bersyarat",
             "minutes": 11
           },
           {
-            "action": "Dosen mengaudit satu kutipan lalu mahasiswa menyusun memo",
-            "why": "Menguji bukti dan batas nasihat finansial",
-            "expectedEvidence": "Memo berkualifikasi dengan tugas notebook rumah",
+            "action": "Audit silang memo transfer P/Q/R dan catat status Claude",
+            "why": "Membedakan penerapan aturan dari tebakan label dan respons layanan yang belum ada",
+            "expectedEvidence": "Memo per-ID dengan hitungan, kutipan, objek, waktu, label bersyarat dan batas penggunaan; notebook rumah terpisah",
             "minutes": 8
           }
         ],
@@ -1226,13 +1226,13 @@
           ],
           "rubric": [
             "Aturan label dan sintetis dinyatakan (25)",
-            "Kutipan tepat dan konteks dijelaskan (30)",
+            "Kutipan persis, objek dan waktu tepat; nol tidak disamakan dengan netral (30)",
             "Disagreement serta status Claude jujur (30)",
             "Privasi dan larangan nasihat investasi dijaga (15)"
           ]
         },
         "notebookSection": "Sesi 09: kamus sentimen, anotasi, dan Claude manual",
-        "coreTask": "Bandingkan manusia dan kamus; tambahkan Claude hanya bila benar-benar dijalankan manual.",
+        "coreTask": "Transfer individu, teks sintetis baru: P = Biaya naik meski laba turun; Q = Target laba turun, hasil aktual belum tersedia; R = Laba naik meski pendapatan turun. Tanpa menyalin label browser, buat s09-memo-berita.md per-ID: token naik/turun, skor kamus, kutipan persis, objek, status target/hasil, label menurut aturan laba dan satu hal yang belum terbukti. Jelaskan mengapa P/R memiliki skor sama tetapi arah laba berbeda. Simpan CSV dua anotator secara terpisah, catat disagreement dan Claude belum dijalankan kecuali ada respons manual nyata. Di rumah jalankan notebook kamus; bukan inferensi otomatis Claude atau rekomendasi investasi.",
         "extension": "Tambahkan judul sintetis biaya naik dengan label yang dijelaskan; pisahkan dari set awal dan jangan mengarang respons Claude.",
         "dataUse": "Data teks sintetis berlabel jelas; bukan dataset kredit dan bukan berita publik aktual. Akun Claude opsional, tidak ada API atau unggahan dokumen nasabah.",
         "limitations": "Tiga judul tidak cukup untuk validasi model sentimen. Prompt tidak menjamin jawaban benar dan tidak menghasilkan nasihat investasi."

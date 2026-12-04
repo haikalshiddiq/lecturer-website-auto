@@ -67,6 +67,15 @@ export async function runAifnSmoke(browser,baseUrl,profile={name:'desktop',viewp
      assert.ok(feedback[value==='valid'?0:1].startsWith('Alasan pilihan tepat.'));
      assert.match(feedback[0],value==='valid'?/400 unit latihan/:value==='empty'?/COUNT = 0/:/1000 \/ 3/);
     }
+    if(l.kind==='sentiment'){
+     const trace=await page.locator('#af-viz [data-aifn-sentiment-trace]').evaluate(el=>({...el.dataset}));
+     const headline=l.control.options.find(([id])=>id===value)[1],tokens=headline.toLowerCase().match(/[a-z]+/g),up=tokens.filter(x=>x==='naik').length,down=tokens.filter(x=>x==='turun').length;
+     assert.equal(trace.case,value);assert.equal(Number(trace.up),up);assert.equal(Number(trace.down),down);assert.equal(Number(trace.score),up-down);
+     assert.equal(trace.label,{positive:'positif',negative:'negatif',ambiguous:'perlu konteks'}[value]);
+     assert.deepEqual(await page.locator('#af-viz [data-course-visual] rect').evaluateAll(xs=>xs.map(x=>Number(x.getAttribute('width')))),[up,down].map(x=>x/Math.max(1,up,down)*250));
+     const quotes=await page.locator('#af-viz > div > .af-table-wrap tbody tr td:first-child').allTextContents();assert.equal(quotes.length,2);quotes.forEach(q=>assert.ok(headline.includes(q)));
+     assert.ok(feedback[value==='negative'?0:1].startsWith('Alasan pilihan tepat.'));assert.match(text,/Tidak ada panggilan Claude otomatis/);
+    }
     if(l.kind==='split'){
      const pooled=value==='all',median=pooled?600:200;
      const trace=await page.locator('#af-viz [data-aifn-imputation]').evaluate(el=>({...el.dataset}));

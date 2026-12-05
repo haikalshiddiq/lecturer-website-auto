@@ -715,12 +715,16 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
         assert.equal(await page.locator('#sim-viz .screen h3').innerText(),'Pesanan');
         await page.getByRole('button',{name:'Lanjut checkout',exact:true}).click(); await action('checkout');
         await page.locator('[data-iasd-task-evidence] summary').press('Enter');
-        for (const trace of ['assisted','independent','repeat']) for (const finding of ['assisted','independent','universal']) for (const next of ['revise','retain','isolate']) {
+        await page.locator('[data-iasd-s13-audit] summary').press('Enter');
+        for (const trace of ['assisted','independent','repeat','misunderstood']) for (const finding of ['assisted','independent','universal','incomplete']) for (const next of ['revise','retain','isolate']) {
           await select('s13Trace',trace); await select('s13Finding',finding); await select('s13Next',next); await page.locator('[data-simact="s13review"]').press('Enter');
-          const correct=finding===(trace==='assisted'?'assisted':'independent')&&next===({assisted:'revise',independent:'retain',repeat:'isolate'}[trace]);
+          const correct=finding===({assisted:'assisted',independent:'independent',repeat:'independent',misunderstood:'incomplete'}[trace])&&next===({assisted:'revise',independent:'retain',repeat:'isolate',misunderstood:'revise'}[trace]);
           await feedback(correct?'Kesimpulan dan uji lanjut tepat.':'Pisahkan observasi, tafsir dan klaim.');
           assert.equal(await page.locator('#sim-viz .screen h3').innerText(),'Stok Berubah','Evidence exercise must not mutate prototype screen');
           assert.ok((await page.locator('[data-iasd-s13-feedback]').innerText()).includes('bukan bukti backend'));
+          assert.ok(await page.locator('[data-iasd-s13-audit]').evaluate(el=>el.open),'S13 audit stays open across input changes');
+          assert.deepEqual(await page.locator('[data-iasd-s13-audit] tbody tr td:last-child').allTextContents(),['Teramati pada kartu ini',trace==='assisted'?'Tidak; fasilitator menunjuk tombol':'Ya pada percobaan ini',trace==='assisted'?'Belum dicatat':trace==='misunderstood'?'Tidak; mengatakan dua sudah berhasil':'Ya, teramati',String({assisted:40,independent:25,repeat:25,misunderstood:15}[trace])]);
+          if(trace==='misunderstood') await feedback('Lima belas detik bukan keberhasilan');
         }
         await select('s13Trace','independent'); await select('s13Finding','independent'); await select('s13Next','retain'); await action('s13review');
         for (const [field,value,restore] of [['s13Trace','assisted','independent'],['s13Finding','universal','independent'],['s13Next','revise','retain']]) {
@@ -728,12 +732,12 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
         }
         await page.reload({waitUntil:'networkidle'}); await feedback('Kesimpulan dan uji lanjut tepat.');
         await page.locator('[data-iasd-supplement="13"] summary').press('Enter');
-        assert.ok((await page.locator('[data-iasd-supplement="13"]').innerText()).includes('FR01'));
+        for(const text of ['FR01','Jejak D','AC-PAHAM','lebih cepat 10 detik','actual uji manusia belum dilakukan']) assert.ok((await page.locator('[data-iasd-supplement="13"]').innerText()).includes(text));
         await page.keyboard.press('Escape'); assert.equal(await page.locator('[data-iasd-supplement="13"]').getAttribute('open'),null);
-        await tab('reflect'); assert.ok((await page.locator('[data-iasd-transfer="13"]').innerText()).includes('peminjaman proyektor'));
+        await tab('reflect'); for(const text of ['peminjaman proyektor','P kembali','Q 22','R 9','belum cukup']) assert.ok((await page.locator('[data-iasd-transfer="13"]').innerText()).includes(text));
         await page.locator('[data-note="2"]').fill('Transfer proyektor S13: catat bantuan, jangan klaim sebab revisi dari peserta yang mengulang.');
         await page.reload({waitUntil:'networkidle'}); await tab('reflect'); assert.ok((await page.locator('[data-note="2"]').inputValue()).includes('Transfer proyektor S13'));
-        await tab('teach'); await page.locator('[data-iasd-facilitation="13"] summary').press('Enter'); assert.ok((await page.locator('[data-iasd-facilitation="13"]').innerText()).includes('Rubrik diagnostik'));
+        await tab('teach'); await page.locator('[data-iasd-facilitation="13"] summary').press('Enter'); for(const text of ['Rubrik diagnostik','35 menit','AC-PAHAM','R belum cukup']) assert.ok((await page.locator('[data-iasd-facilitation="13"]').innerText()).includes(text));
         await tab('concept'); await page.locator('[data-iasd-supplement="13"] summary').press('Enter');
         for (const dark of [false,true]) {
           if ((await page.locator('html').evaluate(el=>el.classList.contains('dark')))!==dark) await page.locator('[data-act="theme"]').click();
@@ -744,7 +748,7 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
           await checkOverflow('S13 expanded both themes');
           assert.deepEqual(await page.evaluate(()=>{
             const rgb=c=>(c.match(/[\d.]+/g)||[]).map(Number),lum=c=>rgb(c).slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
-            return [...document.querySelectorAll('[data-iasd-supplement="13"] *, [data-iasd-task-evidence] *, [data-iasd-s13-feedback] *, [data-iasd-s13-proof] *')].filter(el=>el.checkVisibility()&&el.tagName!=='OPTION'&&[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).flatMap(el=>{
+            return [...document.querySelectorAll('[data-iasd-supplement="13"] *, [data-iasd-task-evidence] *, [data-iasd-s13-feedback] *, [data-iasd-s13-proof] *, [data-iasd-s13-audit] *')].filter(el=>el.checkVisibility()&&el.tagName!=='OPTION'&&[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).flatMap(el=>{
               const st=getComputedStyle(el);let a=el,bg='rgb(255,255,255)';while(a){const c=getComputedStyle(a).backgroundColor;if(rgb(c)[3]!==0){bg=c;break;}a=a.parentElement;}
               const x=lum(st.color),y=lum(bg),ratio=(Math.max(x,y)+.05)/(Math.min(x,y)+.05),large=parseFloat(st.fontSize)>=24||(parseFloat(st.fontSize)>=18.66&&Number(st.fontWeight)>=700);
               return ratio<(large?3:4.5)?[{text:el.textContent.slice(0,40),ratio}]:[];

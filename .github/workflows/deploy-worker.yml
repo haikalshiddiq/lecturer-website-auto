@@ -53,7 +53,9 @@ jobs:
 
       - name: Test health and recovery contracts
         if: steps.freshness.outputs.current == 'true'
-        run: python3 scripts/test-worker-health.py
+        run: |
+          python3 scripts/test-worker-health.py
+          python3 scripts/test-worker-cloudflare-access.py
 
       - name: Probe all production labs and source build
         if: steps.freshness.outputs.current == 'true'
@@ -71,7 +73,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKER_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: python3 scripts/worker-cloudflare-access.py
+        run: python3 scripts/worker-cloudflare-access.py --output artifacts/worker-access.json
 
       - name: Setup Node
         if: steps.probe.outputs.needs_deploy == 'true'
@@ -98,7 +100,9 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKER_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WORKER_BUILD_ID: ${{ steps.probe.outputs.build }}
-        run: npx --no-install wrangler deploy --var "WORKER_BUILD_ID:$WORKER_BUILD_ID"
+        # Strict mode refuses conflicting dashboard configuration; Wrangler preserves
+        # secret_text and secret_key bindings without needing their secret values.
+        run: npx --no-install wrangler deploy --strict --var "WORKER_BUILD_ID:$WORKER_BUILD_ID"
 
       # The Worker must exist before optional secrets can be synchronized safely.
       - name: Sync optional contact delivery secrets
@@ -119,7 +123,7 @@ jobs:
           fi
 
       - name: Verify actual production contract and exact build
-        if: steps.freshness.outputs.current == 'true'
+        if: always() && steps.freshness.outputs.current == 'true' && steps.probe.outcome == 'success'
         run: python3 scripts/worker-health.py --verify --attempts 10 --delay 2 --output artifacts/worker-readback.json
 
       - name: Record recovery result
@@ -135,7 +139,8 @@ jobs:
             echo 'Target: lecturer-materials.hicall.workers.dev'
             echo 'One deployment maximum per run; authorization failures are not retried or ignored.'
             echo 'A green CI/Pages run is not proof this Worker is live. Three lab APIs and the source build must match.'
-            echo 'If Cloudflare returns 403, repair Account-level Workers Scripts Edit/Write access on the intended account. Never paste token values into logs or chat.'
+            echo 'Read-only API 403 does not prove upload denial; inspect the exact failed Wrangler operation. No direct-API overwrite fallback is permitted for an inaccessible Worker.'
+            echo 'If Wrangler is blocked, verify token account/resource scope: existing lecturer-materials needs Editor; creating a genuinely absent Worker needs Workers product-level Admin. No permission changes are automated. Never paste tokens into logs or chat.'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Retain sanitized health evidence

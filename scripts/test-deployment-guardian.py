@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 import importlib.util
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location('guardian', Path(__file__).with_name('deployment-guardian.py'))
 assert spec is not None and spec.loader is not None
@@ -25,6 +26,22 @@ class GuardianTests(unittest.TestCase):
 
     def test_network_before_deploy_can_retry(self):
         self.assertEqual(self.decide(), 'retry')
+
+    def test_delayed_job_logs_never_authorize_a_retry(self):
+        with patch.object(g, 'gh', side_effect=RuntimeError('GitHub operation failed: api')):
+            logs = g.failed_logs('fixture/repo', [{'id': 1, 'conclusion': 'failure'}])
+        self.assertIsNone(logs)
+        self.assertEqual(self.decide(logs), 'evidence_pending')
+
+    def test_known_worker_access_failure_is_actionable_without_log_download(self):
+        self.jobs[0]['steps'] = [{'name': 'Diagnose Cloudflare Worker access before recovery', 'conclusion': 'failure'}]
+        self.assertEqual(self.decide(None), 'blocked')
+
+    def test_failed_job_logs_are_preserved_without_external_writes(self):
+        with patch.object(g, 'gh', return_value='ECONNRESET') as call:
+            self.assertEqual(g.failed_logs('fixture/repo', [{'id': 1, 'conclusion': 'failure'},
+                                                          {'id': 2, 'conclusion': 'success'}]), 'ECONNRESET')
+        call.assert_called_once_with('api', 'repos/fixture/repo/actions/jobs/1/logs')
 
     def test_auth_blocks_even_with_network_error(self):
         self.assertEqual(self.decide('ECONNRESET Cloudflare Worker access is blocked'), 'blocked')

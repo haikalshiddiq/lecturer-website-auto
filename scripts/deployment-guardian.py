@@ -34,6 +34,19 @@ def api(path):
     return json.loads(gh('api', path))
 
 
+def failed_logs(repo, jobs):
+    records = []
+    for job in jobs:
+        if job.get('conclusion') == 'failure':
+            try:
+                records.append(gh('api', f'repos/{repo}/actions/jobs/{job["id"]}/logs'))
+            except RuntimeError:
+                # GitHub can finish a run before its job logs become downloadable.
+                # Missing evidence never authorizes a retry or a healthy conclusion.
+                return None
+    return '\n'.join(records)
+
+
 def decision(run, head, jobs, logs):
     if run.get('status') != 'completed':
         return 'busy', 'A pipeline is still active.'
@@ -43,6 +56,11 @@ def decision(run, head, jobs, logs):
         return 'ignored', 'Cancelled or unknown outcomes are not replayed.'
     if run.get('head_sha') != head or run.get('head_branch') != 'main':
         return 'superseded', 'Only the current main revision may be recovered.'
+    if any(step.get('name') == 'Diagnose Cloudflare Worker access before recovery' and step.get('conclusion') == 'failure'
+           for job in jobs for step in job.get('steps', [])):
+        return 'blocked', 'Cloudflare account/Worker access diagnostic failed; operator reconciliation is required, not a blind deployment retry.'
+    if logs is None:
+        return 'evidence_pending', 'Failed-job logs are not yet accessible; no retry authorized. Recheck next tick.'
     if AUTH.search(logs):
         return 'blocked', 'Authorization/configuration requires an operator; no blind authentication retry.'
     if any(job.get('status') != 'completed' for job in jobs):
@@ -118,9 +136,7 @@ def main(argv=None):
             jobs = job_inventory['jobs']
             if job_inventory.get('total_count', len(jobs)) > len(jobs):
                 raise RuntimeError('Incomplete job inventory; refusing recovery decisions')
-            for job in jobs:
-                if job.get('conclusion') == 'failure':
-                    logs += gh('api', f'repos/{args.repo}/actions/jobs/{job["id"]}/logs')
+            logs = failed_logs(args.repo, jobs)
         action, reason = decision(run, head, jobs, logs)
         record = {'workflow': title, 'runId': run['id'], 'runUrl': run['html_url'],
                   'headSha': run['head_sha'], 'action': action, 'reason': reason}

@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: weekly-indonesia-intelligence-main
@@ -67,3 +68,12 @@ jobs:
       - name: Report unchanged week
         if: steps.changes.outputs.changed != 'true'
         run: echo "Weekly report already matches the generated period."
+
+      - name: Hand off committed weekly data to the dashboard release gate
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # GITHUB_TOKEN pushes do not fire push workflows; dispatch is explicit.
+          gh workflow run deploy-indonesia-intelligence-dashboard.yml --ref main

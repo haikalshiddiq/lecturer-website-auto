@@ -1,95 +1,347 @@
 {
-  "generatedAt": "2026-12-05T07:00:19+07:00",
-  "briefingTitle": "Indonesia Hot News Briefing: 05 December 2026",
+  "generatedAt": "2026-12-06T07:00:20+07:00",
+  "briefingTitle": "Indonesia Hot News Briefing: 06 December 2026",
   "sentimentBasis": "Metadata penerbit via Google News RSS, maksimum 48 jam (Asia/Jakarta). Sentimen adalah heuristik kata pada judul, bukan dampak investasi terverifikasi. Confidence 0.35 menandai bukti terbatas, bukan probabilitas terkalibrasi. Artikel lengkap dan gambar belum diverifikasi; tautan discovery disimpan apa adanya.",
   "items": [
     {
-      "id": "2026-12-04-82e4ed1182",
-      "date": "2026-12-04",
+      "id": "2026-12-05-0529daa880",
+      "date": "2026-12-05",
       "topic": "Tech / AI",
-      "title": "Indonesia Perkuat Data Center dan Kabel Laut untuk Industri AI",
-      "summary": "Judul RSS Demokratis.co.id: Indonesia Perkuat Data Center dan Kabel Laut untuk Industri AI",
+      "title": "Bukan Cuma Buat ChatGPT, Teknologi AI Kini Bantu Petani Tingkatkan Penghasilan",
+      "summary": "Judul RSS Ibukotakini: Bukan Cuma Buat ChatGPT, Teknologi AI Kini Bantu Petani Tingkatkan Penghasilan",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
+      "source": "Ibukotakini",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOb3YwWEpOYk9nQk9FZXpoYWl0b3c1elNLWEJ0MktIeUI0QUxkcXh5bUI5Vk1lSnhqdGZCRy1yTDNoSTk3V1hZbjBzdDZ4bzRFaHhGRXNqaGlXSnBTeFNEQkd1NjhHVWJBM3lJcjBLME5saHM2TlowV183QVZtcXJtRXBhdEF0RjRHalUzZm1odFBsYmF6dTFXclVuYVBUQjg4Y2V4d0VRQXljd9IBqgFBVV95cUxOb3YwWEpOYk9nQk9FZXpoYWl0b3c1elNLWEJ0MktIeUI0QUxkcXh5bUI5Vk1lSnhqdGZCRy1yTDNoSTk3V1hZbjBzdDZ4bzRFaHhGRXNqaGlXSnBTeFNEQkd1NjhHVWJBM3lJcjBLME5saHM2TlowV183QVZtcXJtRXBhdEF0RjRHalUzZm1odFBsYmF6dTFXclVuYVBUQjg4Y2V4d0VRQXljdw?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-05T21:06:40+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-06-a2445da47b",
+      "date": "2026-12-06",
+      "topic": "Automotive / EV",
+      "title": "10 Hal Penting yang Harus Dicek Sebelum Mengincar Mobil Listrik Bekas",
+      "summary": "Judul RSS JPNN.com: 10 Hal Penting yang Harus Dicek Sebelum Mengincar Mobil Listrik Bekas",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Judul menyebut Mobil Listrik. Yang perlu diverifikasi: harga final, jadwal distribusi, dan ketentuan insentif. Dampak belum dinilai dari artikel lengkap.",
+      "source": "JPNN.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQzFLbWNMQmZhbi15RFJocm81SkNsREFvLUY0QUJJVEFLUTZibElxSFpnNWJnSnBwM19uRlVjRHJGX1I5bk85RDNNcnR2aUNjWFBCZ1k0emRPMFI3Z2R3eVlGdWZzellKckVaeVRvcU42WVRoY1c1RHA5dU52Z3BxSGs0ZUd0SE43M1lfaGhNWmUtMXVLb0JWeG82TdIBngFBVV95cUxNdFNnSHRNZ056MWpwSWNsRl9Pb1RIdUpZMnNuQmprZFB2ZkY4bkQ2VGptMG5CSWZTdURiX2lKMDVZblM2RHE5TnJnbGg3aWU1R3Bjb1M1eWNleHNLSThfQzM5ZlNKd1hEQ2NSeDZhSDB4ZzNJMjhHNWltM29KM2QtR3I4WmlXVWZRSVFqS2JqdXhfRXJ4N3BMSDBIT2VUQQ?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-06T05:03:00+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-05-e297f9bf4b",
+      "date": "2026-12-05",
+      "topic": "Markets",
+      "title": "Bursa Sepekan Semarak: IHSG Ditutup Menguat 1,35%",
+      "summary": "Judul RSS Validnews: Bursa Sepekan Semarak: IHSG Ditutup Menguat 1,35%",
+      "sentiment": "Positive",
+      "score": 0.25,
+      "confidence": 0.35,
+      "impact": "Judul menyebut IHSG. Yang perlu diverifikasi: tanggal kuotasi, arah perubahan, dan pembanding resmi BI/BEI. Dampak belum dinilai dari artikel lengkap.",
+      "source": "Validnews",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOWFVRajByU3ltbmFEUzBqWTNvZmowdnJEaTkzNkUwT0JpSXBDZHRhOFVxUE85eXpmUThpSDhCUFJBZkhkQW9VSXlYcm1jak1WYmV0YjlRMkxfeHcySHluNWZWeXBPaHYyZFN0WGEyWE1MdVZTLTV0MV9nSGJ5eEtNemJVaEEzR0JxZVVFSjh1X015bnVHWTMxWFZ1UWg?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-05T15:06:00+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-06-1c8b3221c1",
+      "date": "2026-12-06",
+      "topic": "Business / Investment",
+      "title": "Investor China Jajaki Peluang Investasi di Indonesia",
+      "summary": "Judul RSS infotoday.id: Investor China Jajaki Peluang Investasi di Indonesia",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
+      "source": "infotoday.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBVaGdVZUN6dEFUT1FsZ2x3WTVTelo2S0VQUm5Lb1R5UFZ2RFVLSTd2UmxmMXdfd0NQU2Z3eDQxZ1U2Y3dmcG1tY3lSSld5OEFFczN3T05pLUxvel9JMlhERVZaY2JheWhXY0g5d18wOHFlUDJf?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-06T06:41:00+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-05-efd68f7890",
+      "date": "2026-12-05",
+      "topic": "Infrastructure",
+      "title": "Tumbuhkan Inovasi Berkelanjutan untuk Perkuat Keselamatan & Layanan Jalan Tol, Jasa Marga Raih 6 Penghargaan di TKMPN XXX 2026",
+      "summary": "Judul RSS koranbumn: Tumbuhkan Inovasi Berkelanjutan untuk Perkuat Keselamatan & Layanan Jalan Tol, Jasa Marga Raih 6 Penghargaan di TKMPN XXX 2026",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
+      "source": "koranbumn",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNMWx4NXotR2E3eGFGem9ENV8wR1J2R2ZEUEVXRmR5Qi1kN0RfSFg3SnBSem5fcXFDRjFqd3VqbGFYMXVNQU43VHFNdVB0YUlfc1ctbGs2Yk1haG9LNU1Sa2w3a3pjcjRYT3pZYU1oRTctWVBZbW0wemVUcjkxaVRTSXpVRVJ5azJOT0hwYUMyZzFYMHlhM0lZV1U0bTRPdmcwek5zWm1jVm1VWElsOWI0TWgtaW4wdVJXem1aU0VYT3EzeFdfVGZmSWdXeklsYUt6VkYyak5CVVFwbjQtQWdV?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-05T22:02:07+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-05-80137b26d4",
+      "date": "2026-12-05",
+      "topic": "Startups",
+      "title": "BRI Ventures Dukung Startup Lewat Investasi Lintas Sektor",
+      "summary": "Judul RSS infotoday.id: BRI Ventures Dukung Startup Lewat Investasi Lintas Sektor",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
+      "source": "infotoday.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBGVmw0ZGIxdkU0YzVJN2xSTHhJR1NZQURYcnNzcURGdmNONVczb1FwTms0cUNzbzY2aEZ2MVVKb09Rb1drcGQ1NlgwZGxZLVZQVk5vVGctS1RTTXk3T2VZc0w2YWpOdw?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-05T15:41:43+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-05-a714ef9a0a",
+      "date": "2026-12-05",
+      "topic": "Regulation",
+      "title": "OJK Perkuat Pengawasan Market Conduct dan Pelindungan Konsumen",
+      "summary": "Judul RSS CNBC Indonesia: OJK Perkuat Pengawasan Market Conduct dan Pelindungan Konsumen",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Judul menyebut OJK. Yang perlu diverifikasi: dokumen resmi, tanggal berlaku, dan pihak yang terkena aturan. Dampak belum dinilai dari artikel lengkap.",
+      "source": "CNBC Indonesia",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNRHVLeHNYbEVtMGM2NV81cmV3WmFfTFNsb3cyanpBX2s5SEhBdGVabGpHMGY5SVM3QllWbEhRYjB6dVBxWGNfXzI2b3BXZUpudEtYanlfOUUtWkVwczBYbm5zd0VDdDMyOFNkeTRSN0ZRM25QaGpCTlQtY3NZdURZSVVaanFvYnROcERrcWhnNGV6b3B1WEExSDRrcjRfSzRYbWQzUzZFMUEzcl9ydmxhTDh2WDNwWmI3c2VXS0R0TFlXQdIBxwFBVV95cUxQMWxRVlkxQmgxV1o1T3BZaUk3NGxpdFJyTmtnOF9Oa3RQQTBfdDUtM0p6eV9nZ0NtR3Y2RVVMM1VPQzRfRjd1VWktMEt0eHlIOENvejRnbktOV19ETDliR0tPdDFZbDZkVTNiVVVjZ0x4UHUxd1ItOWhXTzZjTEp6M2xxMnB4RlFmVmRmeHpIUllBY3c1MGltRTF4RUtXZXFlbHh6WDIxNjR6TElqQXNSUzdvamxnTzBqLVdISXdNVVhCZEU0YzAw?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-05T20:12:26+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-05-22020c5287",
+      "date": "2026-12-05",
+      "topic": "Tech / AI",
+      "title": "Iran Ancam Serang Data Center AS dan Picu Kekhawatiran Ekonomi",
+      "summary": "Judul RSS Demokratis.co.id: Iran Ancam Serang Data Center AS dan Picu Kekhawatiran Ekonomi",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.35,
       "impact": "Judul menyebut Data Center. Yang perlu diverifikasi: kapasitas, utilisasi, kontrak pelanggan, dan kebutuhan listrik. Dampak belum dinilai dari artikel lengkap.",
       "source": "Demokratis.co.id",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5aNF9KZmxBOVdEYy1tUERtMjBTYzFEaFAyUUtQdDV4elY3c0FGbHZyMngxSDZKa3BOVW1sc3N6OUNmWWszUkdzNU9YMExLamFyTjIzbGtycFdfMVBfb0lRRHhIdWFOeXJ4Q014T0dfY05KdnM?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE82WjNLTjEwZGo4OXA1SzlQZjlBOEZEcWZ3SlRpQzA2MW5TNHA4aFhMZ1FCZ2VEallIT1VpZWVNd0FTbTBjdUpLX2NNODFZYlBGNE5GY3VqNzA1VFlDa2FJbjAzUEloUTBH?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-04T18:21:31+07:00",
+      "publishedAt": "2026-12-05T17:53:37+07:00",
       "imageUrl": "",
       "imageAlt": ""
     },
     {
-      "id": "2026-12-05-a79167ac06",
-      "date": "2026-12-05",
+      "id": "2026-12-06-bcf7cbb7b3",
+      "date": "2026-12-06",
       "topic": "Automotive / EV",
-      "title": "Pajak Mobil Listrik Diusulkan Berlaku Mulai 2029",
-      "summary": "Judul RSS CNN Indonesia: Pajak Mobil Listrik Diusulkan Berlaku Mulai 2029",
+      "title": "Tren Mobil Listrik Makin Kuat, Perusahaan Pembiayaan Mulai Lirik Peluang Baru",
+      "summary": "Judul RSS iNews.ID: Tren Mobil Listrik Makin Kuat, Perusahaan Pembiayaan Mulai Lirik Peluang Baru",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.35,
       "impact": "Judul menyebut Mobil Listrik. Yang perlu diverifikasi: harga final, jadwal distribusi, dan ketentuan insentif. Dampak belum dinilai dari artikel lengkap.",
-      "source": "CNN Indonesia",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWlp6dFY3ejdsdEVRc3k5M3phdTUxTU9BZmJxcElYT3pRdGVEZ0JSV1ZaaGpTbnpnT3NHUGlndHZVTkZyVWxpNHN1ZkotUUNkZ25aajhDUzlWTU5KTmJ4c2pMZzhjc2M4MU1VTjRvZ3NDNFU1RkRrbFY3ZjdFMTlFcFJncUpjOER0ODd1YzkyNDBtRmYxRGRpazZqR2dnYXJuV25QdmtwSkFQaDlPVlh4Z0NEdw?oc=5",
+      "source": "iNews.ID",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZUh4eFNzT3l5WTl2dUwxUHBKN2wya2NnYUZqSldraHJ6QzZYTzVXMm02Wm1lRHA4MnFzZ09lUHpQLUNqcDhxbDQ2d1EtTHVtbzNnQ2ljX3gtVEkyUWo1NWRvOURVX0NwaUhuWjl2aW1qbzJWeDR4LVdVRDNLdm1CVXdkWVdzUl9yVENWNFZlbkM3VFNHU19lNjNBUzV6WG84aTV6WjRQVUNTUVVoOVpNQl81RVLSAbMBQVVfeXFMUGxIQjlKSUFLUHJ4ZUpBZjVMSlVVd2xLM0JjVUpaVnJOUXpMa05OV2VKdV9JRDNWVlIzNm1vclZWWTllcXlOaExkZ0h2dy1NVVNjbUp2UmZtWW9NczczazJuQzdXakNicG9NMU5XZ0xPd1pJZ1YxNGRNVkRRaWFWN1pXbWp1b2NGejNPb1ZscVVpcjVHLVJKS1dieHUwbElYdGRtYlRKeEl1dGdwY0pzTW8zV3c?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-05T06:47:40+07:00",
+      "publishedAt": "2026-12-06T04:28:30+07:00",
       "imageUrl": "",
       "imageAlt": ""
     },
     {
-      "id": "2026-12-05-95567d7e26",
+      "id": "2026-12-05-d29f55fc2b",
       "date": "2026-12-05",
       "topic": "Markets",
-      "title": "BEI: Investor Ritel Sumbang 50 Persen Likuiditas Pasar Modal, Asing Hanya 30 Persen",
-      "summary": "Judul RSS bataviapos.id: BEI: Investor Ritel Sumbang 50 Persen Likuiditas Pasar Modal, Asing Hanya 30 Persen",
+      "title": "IHSG Menguat 1,35 Persen ke Level 5.410 pada Pekan Ini",
+      "summary": "Judul RSS cwibc.co.id: IHSG Menguat 1,35 Persen ke Level 5.410 pada Pekan Ini",
+      "sentiment": "Positive",
+      "score": 0.25,
+      "confidence": 0.35,
+      "impact": "Judul menyebut IHSG. Yang perlu diverifikasi: tanggal kuotasi, arah perubahan, dan pembanding resmi BI/BEI. Dampak belum dinilai dari artikel lengkap.",
+      "source": "cwibc.co.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE92T1oxcnhVa05BSXktR1ctNUlGUnpxcUVzWDBKRFJfM2hKQzg2eWlxREZtMXZTVURDWUNSa283QXFRcFU0VHFvTUduQW5maWFPZDQ1TDNSNDI5YUNrNjUya0Y1OA?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-05T14:23:54+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-06-7bf687ff7c",
+      "date": "2026-12-06",
+      "topic": "Business / Investment",
+      "title": "Temui Menteri Investasi Saudi, Menhaj Dorong Produk Indonesia Masuk Rantai Pasok Jamaah",
+      "summary": "Judul RSS MUI - Majelis Ulama Indonesia: Temui Menteri Investasi Saudi, Menhaj Dorong Produk Indonesia Masuk Rantai Pasok Jamaah",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.35,
       "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "bataviapos.id",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQd0p6cVhFVlIwTTlERUhMOVA2azVOcVhtTHhmTm00ckJOVTJYal82OVIzSHdzVXJwNXh3LXlqdEZYSDRpcTZLT0dtd3hnaDBmTHFjUzEzaUlPWXFTU1o2ZzV3R3Vpb3h4T2FmODZwb2ZyVFgwT0s5QzRSMXQ3UFpneUE4TnlEUEtzRnRtb1BERnBOdVJWMlNmWldkMzFDOUFRa254S0Y2d01wb2h4ZGwtQWZNZ1FQYm1z?oc=5",
+      "source": "MUI - Majelis Ulama Indonesia",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOG0yME9fMDNydDFfbTk5dzBiaEpRUGxhZFZxTGszWWlNbWIyb096VmFjcHlzVk1ScWFyeE5TLS1Ea3d4c2w0R09YQkZoM0Jzbjk5OHZ5MDZrN0hzR0t4WFJoOGpySTBFbXhTa3VoZDNpRGhfUkVQdC0tV3FfbjlXWlcyckJ5dFpLOURlT3FpOTJNS2xQTC1Jei1tTGEzOGVTbHJtYmk5YnkzdjIwaEZHSERESmF4X2s?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-05T06:45:52+07:00",
+      "publishedAt": "2026-12-06T06:30:00+07:00",
       "imageUrl": "",
       "imageAlt": ""
     },
     {
-      "id": "2026-12-05-64aa9d016c",
+      "id": "2026-12-05-9893348ef4",
       "date": "2026-12-05",
+      "topic": "Infrastructure",
+      "title": "Buka Tol Palembang–Betung Sebelum Jadwal, Pemprov Sumsel Diingatkan Soal Risiko Nyawa Pengendara",
+      "summary": "Judul RSS LIDIK ID: Buka Tol Palembang–Betung Sebelum Jadwal, Pemprov Sumsel Diingatkan Soal Risiko Nyawa Pengendara",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
+      "source": "LIDIK ID",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPQ3hYWW1lRFMyTFRVN1R1SkVwN0o2WTVYd3FGWGc2dFFIdXVKWkZJMEpmdmpXMVBmOGE4ZkxjbFI4eTVkNmN6dUxOb1RDRGhNSmNXWkZZbEhnX3RqcFY3Mzh5UlVVT1BYdTZPLVBMdkthaDkzLTljYWlRWm1kb1ZHa2FfUWNKVVhaeVlBVk5mRGJuRExaaldMZ0FLd0V2eEVwa2hTUzlRTGtwMjFzdXRHN0o3cElSZF9TV1ZMVkJDdDc?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-05T20:15:40+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-05-3fc3ee37a0",
+      "date": "2026-12-05",
+      "topic": "Startups",
+      "title": "Mengenal Peran BRI Ventures dalam Mendukung Startup dan Ekonomi Digital",
+      "summary": "Judul RSS detikFinance: Mengenal Peran BRI Ventures dalam Mendukung Startup dan Ekonomi Digital",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
+      "source": "detikFinance",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNS2xzZ205U21UQVdyRF9KWkFTZDBfaTRiWDlIZV9COEdrbDB0QjVfbm1zY3VxTXlSb3plaWVZcFZ0dmZxRE9VSjJMQU5ZZHVQWVNUemhYa2JqSjQ4UDdYQ290UmFRY1lwQXB3QXFpU0ZGTWIyd1lvanlyNXB3MlBXNkN3bm54N2o1VDhUMTFXcWpKVGstTlZBbTBzRHM2TS1xWDl3SVNtRDh1V3BqbHE1dzRZalUtRWpZdEpXWERzaEtjUVY4aGdubtIBzgFBVV95cUxQaG5KVGtWZzZYY3QyQXUyVUFxWVZHOWptVUpaWHROODhzZ2hiWXBQZEJ2ZnlaaU8xem0zc054b0NHeF81YXJaVUNJRW1keFZ6RFA2eWJRSk1ac3pUcE40N2E1bnJ0eEVUMHN1UVYxZ01GNlNCUjJXbURQaXBlX1BJUUxfVDYtVFhTU28yc0dHQW53QkxvaUFNc3d1RFJHTDlaVFU0NzRxZGJ5T2JPX0hCLWpfMkJmMkhKdEdfNGswUFNOVHJvWGRmMTg4RTlfQQ?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-05T15:36:18+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-05-bfaa180c77",
+      "date": "2026-12-05",
+      "topic": "Regulation",
+      "title": "BI dorong UMKM Kalbar tembus pasar negara tetangga",
+      "summary": "Judul RSS ANTARA News: BI dorong UMKM Kalbar tembus pasar negara tetangga",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
+      "source": "ANTARA News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQajdVQzdRZUFHRDJYcTVmMEVFc2lDUTBvanVyWFN0Mmk4dDYzRml6cWNaR2d6MkdjV2tNZ3RReFl1cDkycUpsdEdaMnplR044Nll3Ujg1Uk1PR3J6dG9CVmFNeVRaY1A1V29hTkNwdWIxOGdtZnpNcVdOdzg0NXN3a0tINWN3RklOOE1oRUVOc0Y1VUN4RWlNSUp30gGaAUFVX3lxTFBqN1VDN1FlQUdEMlhxNWYwRUVzaUNRMG9qdXJYU3QyaTh0NjNGaXpxY1pHZ3oyR2NXa01ndFF4WXVwOTJxSmx0R1oyemVHTjg2WXdSODVSTU9Hcnp0b0JWYU15VFpjUDVXb2FOQ3B1YjE4Z21mek1xV053ODQ1c3drS0g1Y3dGSU44TWhFRU5zRjVVQ3hFaU1JSnc?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-05T14:58:32+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-05-c5c728b892",
+      "date": "2026-12-05",
+      "topic": "Tech / AI",
+      "title": "Indonesia Pacu Pusat Data untuk Perkuat Infrastruktur AI",
+      "summary": "Judul RSS cwibc.co.id: Indonesia Pacu Pusat Data untuk Perkuat Infrastruktur AI",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Judul menyebut Pusat Data. Yang perlu diverifikasi: kapasitas, utilisasi, kontrak pelanggan, dan kebutuhan listrik. Dampak belum dinilai dari artikel lengkap.",
+      "source": "cwibc.co.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBMVUVrT1htS0JlQXhfWU81dnEtZzQ5Ti1wU2R1dUdxZXBwdU9hRTU4OVc2bnpZMkdOX0M5LUx2WVl4cTh5cnhCTkk5V2NyZ0dpbkoyM0RzNkQ1SDFO?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-05T16:14:18+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-06-91a6100d48",
+      "date": "2026-12-06",
+      "topic": "Automotive / EV",
+      "title": "BYD Spill Tipis Spek Atto 2 Yang Bakal Hadir di Indonesia",
+      "summary": "Judul RSS OtoDriver: BYD Spill Tipis Spek Atto 2 Yang Bakal Hadir di Indonesia",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
+      "source": "OtoDriver",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQdHdneks4QmJESUhBZnVfaFdBX1ZMYVp4SkJNUzNiY19PeHNuSUNpVDIyUVRXUGxhWnZNSUlXUV9JLXJJdm1IMmU1cllmRXJrRXcwUG1oNUppV2pJRmdiYjNYVGlTUDQ1dTRXMXJEVEZHODZKdXc1dGxEbF9rc05FckdyaFY5OXR5WTlGdV9HdjFaR3d4VjlyaFpMSjUyYnF6X3N5bl9B0gGrAUFVX3lxTE9zR0liRy1uLTF0VTJFLTg1ZjZCck9GaDBqbGVmTDBIZV9iTFJtYlBzc3paVXA5TWZfcnRkeDFvamJyOW9XQ1FSU2FvbG8tOEZFLXhVQTBWM19YTnFzQ0pEVDFpMVduNzYzZkR0ZEpaeU1ETWNVOHBpUnFxbGxLa2c2amNuTjZpQVZfWHJSd2NITm9QeGNJVld1VGFFT0lDMnpqSWJWU095azJnYw?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-06T03:02:35+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-05-c369c4562d",
+      "date": "2026-12-05",
+      "topic": "Markets",
+      "title": "Reformasi Pasar Modal Buka Peluang RI Bertahan di MSCI",
+      "summary": "Judul RSS Limapagi: Reformasi Pasar Modal Buka Peluang RI Bertahan di MSCI",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
+      "source": "Limapagi",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9oSzJZRFlsTnk5ei01ZlJqYk5vSGIzRzlOSE03TmJPWl9OX2ktVzBSU3Y4bmVQMXRZbGNVa0NiVC1sQV9rd0xod0RqT2FrdWdCbThMNUxBMW5GTFoxSWJv?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-05T14:06:04+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-06-4ba9da1dca",
+      "date": "2026-12-06",
       "topic": "Business / Investment",
-      "title": "Kementan Catat Ekspor Peternakan Tumbuh 30,06 Persen, Tembus 599,9 Ribu Ton",
-      "summary": "Judul RSS pertanian.go.id: Kementan Catat Ekspor Peternakan Tumbuh 30,06 Persen, Tembus 599,9 Ribu Ton",
+      "title": "Dinilai Tumbuh Pesat, PT PCM Raih Bisnis Indonesia Logistics Award 2024",
+      "summary": "Judul RSS Berita Cilegon: Dinilai Tumbuh Pesat, PT PCM Raih Bisnis Indonesia Logistics Award 2024",
       "sentiment": "Positive",
       "score": 0.25,
       "confidence": 0.35,
       "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "pertanian.go.id",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZEJQQ3hIa2hWcXRBV2YtR3FhTVExOFhfOUtlamhUSGYzVVlqWmZHV3Q1NVBydmZBSGU5U1dCY1h1V0xsU0ZKdnZueHVnc0xTMXpGTTlWRTFLUFoyMzJHajlBZHctTllialZjV2EzSDNfSTRDbEpiQWdERFVPMW9neldXZ1BHYkFGTHMxVDV2WFBmV0ZydXNyMUFyb095b09YR05PNVRfX1hjX21KUDVxbXZqaw?oc=5",
+      "source": "Berita Cilegon",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOUEdFVHNBQXJuM3UzUl9JNV9Iek55aWhQaXFyVG10RS0xT3VSNFBrbEh6ZGR5aUVidUJtQUNVVUFjZ1h6b0M3T21Qakx3cTJ5ZElQZ1IzOHNHNkRFQ1RJMy1OSE5JMzlHZ2pvZlhjTW4yRGhnT255QVZBQVFTejFsQTI1bW5jZUs0ejNCc3RLY1JESTZ1SHpnS0dMTC1VRTRmVHJWdFhOMFZVeXVxdlVjQm1RcVJEYlJNZlBDaVlMVUZCbDJTMU1UM2dIZ25VVks1T09HZDBn?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-05T06:12:29+07:00",
+      "publishedAt": "2026-12-06T00:43:11+07:00",
       "imageUrl": "",
       "imageAlt": ""
     },
     {
-      "id": "2026-12-05-a1f76a63c7",
+      "id": "2026-12-05-a91cb051f6",
       "date": "2026-12-05",
       "topic": "Infrastructure",
-      "title": "BPJT Siapkan Diskon Tarif Tol 30 Persen Saat Nataru 2026",
-      "summary": "Judul RSS Demokratis.co.id: BPJT Siapkan Diskon Tarif Tol 30 Persen Saat Nataru 2026",
+      "title": "Daftar 9 Ruas Tol Diskon 30 Persen Saat Natal-Tahun Baru",
+      "summary": "Judul RSS CNN Indonesia: Daftar 9 Ruas Tol Diskon 30 Persen Saat Natal-Tahun Baru",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.35,
       "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "Demokratis.co.id",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE05WElTLUdlMG9GelNnV3hpYzgxNnpRNkREOGxacnl2TkVUQy1kR3NIZmVEY1IzcmVfNlpwR0lucHJKSWV5UEZHeHpBWGwweThtM3ptZXJYeEQtaE5yWGlBVVdHOA?oc=5",
+      "source": "CNN Indonesia",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOUy1uTWpHc0lWaUlmemlHYmFvR19ydWNZMVd5Vm90WUJwcFdfU2F3Z2RHb1hQN3YwMnh3NmFibjFNMTNObmFUQVJZamFHN0otcG9meTBTTE9tcGJIT2VSejg4NzJtbmRDVHJobmlTM3lFMlVZY19uYzk1d2kxT3VNSnBqeGpidmJPNWpPbUI1aHBwOTA4NnZGSnhKekhMMmtJcHZqdmpPVjI2WUxYRjgzWjMtU3M1b0ZvUGdB0gHAAUFVX3lxTE9ZTjRscm1DWC1qMXNBSmVpQUxyS01Xb285NVFEcnY3V1plYVJoNW1pbUtJbGNPVDR6VEx2RmV5dEdXQWIwVGdZVVZXQXFQTVNtYktXMlhMR3MxMUpPcEhESmNLOWNzTjVCN3hQUW85cTczY3FSaUFabzlCNEd2MUtrWlNmejB0TzB5T21sR3JZUzJ6S0V3NFVMS1BEU2NrREl0QVZHVWNDak1GaU9rdEFWSi0xTi1rLWNFcjZRSlBkeA?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-05T06:04:00+07:00",
+      "publishedAt": "2026-12-05T18:00:48+07:00",
       "imageUrl": "",
       "imageAlt": ""
     },
@@ -112,332 +364,80 @@
       "imageAlt": ""
     },
     {
-      "id": "2026-12-04-dfd4b4cab0",
+      "id": "2026-12-04-5aa403f018",
       "date": "2026-12-04",
       "topic": "Regulation",
-      "title": "Andi Yuliani Paris: Jangan Bebani Rakyat Kecil, Kejar Pajak Perusahaan Tambang dan Gas",
-      "summary": "Judul RSS Bela Rakyat: Andi Yuliani Paris: Jangan Bebani Rakyat Kecil, Kejar Pajak Perusahaan Tambang dan Gas",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut Pajak. Yang perlu diverifikasi: dokumen resmi, tanggal berlaku, dan pihak yang terkena aturan. Dampak belum dinilai dari artikel lengkap.",
-      "source": "Bela Rakyat",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUm92NFo5Q3RibnNka1J4ZU9NQ0dSVEVCbmU3aFcwUjdRd3JvTC1GeW9yYUx6ZVBlV2tfLVplRkRXeFpCZ2VPcGtOTVBsU19UbGpFbjZrd3NLaVdXM1p6RkpjYVlfUzhmUVV3SHlwWmZKNW5Ka19Hbm54bjNGVjlEQUU4UUxGdzhvUFpLZlllOXA1OHl6bEVEcmwtWlJUOXVlQkcwVFgtSmJ2XzFx?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-04T22:33:05+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-04-291b1eb0cb",
-      "date": "2026-12-04",
-      "topic": "Tech / AI",
-      "title": "Indonesia Perkuat Data Center dan Kabel Laut untuk Ekonomi AI",
-      "summary": "Judul RSS Peradaban.id: Indonesia Perkuat Data Center dan Kabel Laut untuk Ekonomi AI",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut Data Center. Yang perlu diverifikasi: kapasitas, utilisasi, kontrak pelanggan, dan kebutuhan listrik. Dampak belum dinilai dari artikel lengkap.",
-      "source": "Peradaban.id",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5nT21jM1d3anYyQ1FZWk03c2taYW1hSjFuLXIxbllVM1psT0FpVDVvN0tiMFNfVnEwaUk3RnN3RVhDaHV6QXozeW8ydXU5ZlRHanBwNFg4OTRjc1l6aXd3SS13RHptOWdFZ0c3aTBR?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-04T18:21:10+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-04-99787bd7c9",
-      "date": "2026-12-04",
-      "topic": "Automotive / EV",
-      "title": "Mobil listrik nasional harus kuasai teknologi, bukan sekadar merakit",
-      "summary": "Judul RSS ANTARA News: Mobil listrik nasional harus kuasai teknologi, bukan sekadar merakit",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut Mobil listrik. Yang perlu diverifikasi: harga final, jadwal distribusi, dan ketentuan insentif. Dampak belum dinilai dari artikel lengkap.",
-      "source": "ANTARA News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSnM2TkJpTXJHb25OWV8yS2xIUmFRNHpsWnNzNnBFcTVlTjlURzN3Y2FlazVwQzE2QjNsQUprTU1Wa21fWDB5Q21ZSFRGYmJPWjVYZXYwam1oWEZHZDA4OEhnYklDZjllLVVnaS14MXQ1a0hHbC0wNkxIazByYkduY2xmTkpobkZubmhZWk4tQks4RUdmUTRwd3dZZ1gxTjcwYnJXaDdsMmx2cXcwRHc?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-04T23:22:26+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-04-315c520299",
-      "date": "2026-12-04",
-      "topic": "Markets",
-      "title": "IHSG Sudah Diskon, BEI Harap Investor Asing Borong Saham RI - kumparan.com",
-      "summary": "Judul RSS kumparan: IHSG Sudah Diskon, BEI Harap Investor Asing Borong Saham RI - kumparan.com",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut IHSG. Yang perlu diverifikasi: tanggal kuotasi, arah perubahan, dan pembanding resmi BI/BEI. Dampak belum dinilai dari artikel lengkap.",
-      "source": "kumparan",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPb0pkdXBRU0xNcU96bFp1UWhOVkpOX3dpU3FjVWRDTXNoSXdQSDJBYWxqUGlXcm9ITW5lYmRkVDhpSU52dHdvNlEtaFZLX0FiMFBWZU5HQXd0REVQUThiVnlNX1o4dVN4NHZNdU5YSVU5cWdRNzJTQkVXaFBPVEtPUWx6NVMtVmJla0xjWHoyX3VHbGRRUk9Ed0lMU1NZYXg3MU9qb2JKWTJTd9IBsgFBVV95cUxOMTNyWTZiYVBzX01YY3lYN3hXckI5QlBFZlNQa1h5ZjNBZ3ZZYkNSSHdLM3llMUJXb3NFSGNWSEoxdmxnT3I4LW5wNTVwcnpUOUxyMTVjMXFBM09XMWUtR2xMdFBGUzN5M0tpTXBRTURfbE5JWFo1SWxRS0Z3VzVydC0xa24xT1FOSEZWMy0yS3d1c0hNUDNXT2s1OGZXaUdTZEMtSHQxVW5nTTNoZVNCNXl3?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-04T17:00:00+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-05-99b6764b35",
-      "date": "2026-12-05",
-      "topic": "Business / Investment",
-      "title": "OECD Proyeksi Pertumbuhan Ekonomi Indonesia 5,3% di 2027",
-      "summary": "Judul RSS Bisnis.com - Ekonomi: OECD Proyeksi Pertumbuhan Ekonomi Indonesia 5,3% di 2027",
-      "sentiment": "Positive",
-      "score": 0.25,
-      "confidence": 0.35,
-      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "Bisnis.com - Ekonomi",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPVkdRY0pMdVFibklPNHFyMGxtODg4SnlLLW1QX2RiOUpERk96VG83V0NPSnlVLXpQSnRfUXctcWo0RnRiTmtlWENMbmZsNlpWZER2b1pLUnlRV3ZGVkJJSlFLTVBiNHp5WGJPMkhTc0djWnlRYkpJUS1xcWthT0NqemllcUQyZkhidGl6VkRkN0FZOWUzNHlmTl9oUVFuX0RHZmtTVU96U0M?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-05T06:00:00+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-05-eb97f6bd16",
-      "date": "2026-12-05",
-      "topic": "Infrastructure",
-      "title": "BPJT Siapkan Diskon Tol 30 Persen untuk Nataru 2026 2027",
-      "summary": "Judul RSS شبكة تواصل الإخبارية: BPJT Siapkan Diskon Tol 30 Persen untuk Nataru 2026 2027",
+      "title": "ATSI Protes WhatsApp Jual Paket Internet, Minta Komdigi Turun Tangan",
+      "summary": "Judul RSS detikInet: ATSI Protes WhatsApp Jual Paket Internet, Minta Komdigi Turun Tangan",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.35,
       "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "شبكة تواصل الإخبارية",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBjcXBCZm12bldSZ0NfM1pkNzVaelU1VXV6UmN3S0YtVG00d0MxeFlYaEhaOTliVkRGOVpYVlVGMUQyUDBjVEZUTHdfNEJpNjh3cjhR?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-05T06:01:11+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-04-92265422c6",
-      "date": "2026-12-04",
-      "topic": "Startups",
-      "title": "Utang atau Investor? Menimbang Pilihan Pembiayaan di Tengah Risiko Bisnis",
-      "summary": "Judul RSS JurnalPost: Utang atau Investor? Menimbang Pilihan Pembiayaan di Tengah Risiko Bisnis",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "JurnalPost",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPRGFyUmRvbmZ0LXhTRS1QWnczalRldUFheUdjblNOSXEzcG1kbkxlSEExcElVLWxXMEhiMUlYZ0YyOHlfVFh5QnA0b0FYOXBpOGd4SjZTR3lET0FDLWNoODZySkZNRmRCZk5QdTgzZF9QeXloRU42bDhYT2U1QTJMWmY2Sm9UQWJhejBLbkVmN21XOGN6STlXam56MndNMlM4QUxCQg?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-04T20:23:38+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-04-06ce7b72ba",
-      "date": "2026-12-04",
-      "topic": "Regulation",
-      "title": "OJK Tanggapi Rencana SMBC Indonesia untuk Go Private",
-      "summary": "Judul RSS Tempo.co: OJK Tanggapi Rencana SMBC Indonesia untuk Go Private",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut OJK. Yang perlu diverifikasi: dokumen resmi, tanggal berlaku, dan pihak yang terkena aturan. Dampak belum dinilai dari artikel lengkap.",
-      "source": "Tempo.co",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPS1FwdU9WenRLYjl4aGVkLWJha2hjdGFmWkJ6Rmw2b2h5Yjg4dnVHWk9td29KOEJyZjkxZjlpZGhoR19tYXJzeC1scjd0dEJER1AtNkU5QVNjX2Z6RDM3T1NXWURtRkhZTDZGQ3NxM0p4cV9Md0pHSHF2dHJGZXJKcEY4MnliSGhXZ0hLNS10VHA?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-04T19:13:00+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-04-909890fa48",
-      "date": "2026-12-04",
-      "topic": "Tech / AI",
-      "title": "Indonesia Incar Investasi Data Center hingga USD 20 Miliar, SKKL Diperkuat",
-      "summary": "Judul RSS detikInet: Indonesia Incar Investasi Data Center hingga USD 20 Miliar, SKKL Diperkuat",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut Data Center. Yang perlu diverifikasi: kapasitas, utilisasi, kontrak pelanggan, dan kebutuhan listrik. Dampak belum dinilai dari artikel lengkap.",
       "source": "detikInet",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNNG9BTHFpY2o2WUVpazdXVGtHaGgyX05LcGYtbFMwRzY1clB3X2dCX0VILWpZNHQtMFVwVF9LVmlKZnZCbnUybS1iNEZLSV9OeFdpY0FnN0sxdVg1bGhtRExpbEFBREZCNFlvWWVDV0ExTnRMb0tPWFJYcVJ3WEZ5eEpqNy1nblkwcUZndUJLTmlOMS1ZRHVkZk92TVM3LS1qaXFseGtTNVNZcnd4RXRUSVE5Tm14cEtSaUZfVzI1T2w1VXfSAcMBQVVfeXFMTTRvQUxxaWNqNllFaWs3V1RrR2hoMl9OS3BmLWxTMEc2NXJQd19nQl9FSC1qWTR0LTBVcFRfS1ZpSmZ2Qm51Mm0tYjRGS0lfTnhXaWNBZzdLMXVYNWxobURMaWxBQURGQjRZb1llQ1dBMU50TG9LT1hSWHFSd1hGeXhKajctZ25ZMHFGZ3VCS05pTjEtWUR1ZGZPdk1TNy0tamlxbHhrUzVTWXJ3eEV0VElROU5teHBLUmlGX1cyNU9sNVV3?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNVGZ2MmtSNU1zR2d4UlJETVFoeFlMZnFNMUU0dllhMTVUVXZOLTRKMS1QUzVKNFRkUGxDUWZ3eENobm5RZFpxaFJJWmZpY3B1UmRNODY4bVJoVlRkSnhsM203X2EwbmRTSWRXek5fVm5kLWRXSzNFeXhWZkJXbTYxeFZuRE5XUHJUOG8zSEpydGNINnoyTVFyczhKZVF3dEFpbk9GeGg0NTJIX2ZGSEdLeWRud1BBYjhOMGfSAb8BQVVfeXFMTUFnLUNHSHhTNVZkWnljME5ZZ25RVUJSalAtWjJ4WXVVNDE2ZFRJUG5TcmU0TVZJSkszalYzcXJNQnlPaGV1cWRtTlVQQ3VEQmVMOXdGalhMWmJtUDZEcTRFUWZpYlVveXd0a0ZBcE16ZmM4ZU9lVUJZdlozY2ItVHBodnZud29BT0k0enlzZzcwTEM4X2tOd0N6QzZCbk1mbzZKYzJlclltWmFHSF9UVl9LeXlzVVBBVXdtME95djQ?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-04T18:15:39+07:00",
+      "publishedAt": "2026-12-04T19:40:13+07:00",
       "imageUrl": "",
       "imageAlt": ""
     },
     {
-      "id": "2026-12-04-414eadbb9f",
-      "date": "2026-12-04",
-      "topic": "Automotive / EV",
-      "title": "Pajak Motor dan Mobil Listrik Tak Lagi Otomatis Gratis, Ini Penjelasan Pemerintah",
-      "summary": "Judul RSS Gridoto: Pajak Motor dan Mobil Listrik Tak Lagi Otomatis Gratis, Ini Penjelasan Pemerintah",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut Mobil Listrik. Yang perlu diverifikasi: harga final, jadwal distribusi, dan ketentuan insentif. Dampak belum dinilai dari artikel lengkap.",
-      "source": "Gridoto",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNVNZa0J4aFJhb2psYXRNUlZjOU4xaVFNTGNldjhMSUtDMXR0RGQxVWFvazZuSUw4QUpUeHBMQWRBT1Z6RGk3ZVBJaElEcnNfMVp0N1FVSG1JR1FMZ2Z6QTY0ZVlyV2gtUEZnUXAzejFfc2tsSzZpcVd5NWJ2dnd5aG1pSGZDWG5oYmpuSkl6Tkc2azIzeUtGZzVnRzBTWGR3RjNfZThFRGpQUGdRYlZ3eHpOWEwzamlYLURF0gG6AUFVX3lxTE5VNTBWNlEyUUo0ZUZ5aUE4aUVkcUJpcXY1ci1JUW45QklXMXlzVXhkNV9FN3BiNFYzU21va2d6akU4ZmFSaWpiNzU1MG1DR1RGZjRxYWtqWFQ0VGtKdEF5d19VNmE5ODdiNU5XRkgzQ0VMWGdYckVJbVl2QThKd2xhY01oYW9XUVVOYUdLdU1OUHltcjEyTHh6Q0FaT2EtZklSeXUzOC1EMGVDUEpaZnNHd1BZRHNIUGJtdw?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-04T21:05:00+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-04-ac86e7b0f6",
-      "date": "2026-12-04",
-      "topic": "Markets",
-      "title": "Kenaikan Suku Bunga The Fed Bayangi Pergerakan IHSG-Rupiah Di Akhir Tahun",
-      "summary": "Judul RSS Validnews: Kenaikan Suku Bunga The Fed Bayangi Pergerakan IHSG-Rupiah Di Akhir Tahun",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut IHSG. Yang perlu diverifikasi: tanggal kuotasi, arah perubahan, dan pembanding resmi BI/BEI. Dampak belum dinilai dari artikel lengkap.",
-      "source": "Validnews",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOZmgxZmh1VVNUeld4VmpIYnJWbHJtVkxMWm5sa0ZGbmt0ZEExM0xjSUdsTDVoUHpLVUVGUXNlZHNGWmpld3BCRHBDZ2pSTmZQMmY1STUyTHZ0eFplS2R6RmMtYVc5NEF0S1BiTGxzeXBGWmg3ZmVvOXhkdjhObGtTZWN4OXJZQlNNTEprRnoxTHpvU0QwdVM5bGd0ZU9uTTFNZDlHMHNFLU92em1mQlhTTVZkZXhBTjJZeEpyMmg3eFE?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-04T16:49:00+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-05-4157831878",
+      "id": "2026-12-05-6907ed4881",
       "date": "2026-12-05",
-      "topic": "Business / Investment",
-      "title": "BI memperkirakan ekonomi NTT tumbuh hingga 5,56 persen di 2027",
-      "summary": "Judul RSS ANTARA News: BI memperkirakan ekonomi NTT tumbuh hingga 5,56 persen di 2027",
-      "sentiment": "Positive",
-      "score": 0.25,
+      "topic": "Tech / AI",
+      "title": "Investasi Pusat Data Bergantung Ekosistem Digital, Kesiapan Energi dan Infrastruktur",
+      "summary": "Judul RSS kontan.co.id: Investasi Pusat Data Bergantung Ekosistem Digital, Kesiapan Energi dan Infrastruktur",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Judul menyebut Pusat Data. Yang perlu diverifikasi: kapasitas, utilisasi, kontrak pelanggan, dan kebutuhan listrik. Dampak belum dinilai dari artikel lengkap.",
+      "source": "kontan.co.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPbXl1ZVJrdGdreXF4ZER5a3J6WXJBd1hXWWhLSzhzdS1iY1FoMUJDaXl0MUdxVnBLTjhzMjVIamNBeE1SbFcxVk1hY09kTmRRWF9WckI4NGRQbzZfSUhZT2VJSC1ZREpueURybXlYU2R0QUVBNEFoVmZpbXo5UGV2T0RTczBTejJ1U0RHVG9RakVXSTdPQ19WaHZYVzJ6VDF1YTNBRnpMbGtpeVlPV3BKZ1RWZVRwVWtaMUHSAbMBQVVfeXFMTkYtOTlfRHdZWElaSF96MGYwOWl6cXNrcFNYeDhCYjlfdUJjcmR6OEEzdVhaeUxnYnlHQWlDTElJVWcyOVNvSjdESENSOFlHSVhmMV9nS0loeVVXNENPbGVlWVhpcUlBdFJGOHpack1ENnZPV2c0LVZURXJLSXJlRkdkYTl0Umo1SzZaMEJ6bDR6MlJzYnFObHctV3lIRWR1MEI1WFItZlhVODdFR3pYQl80dU0?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-05T14:02:35+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-05-f4cf3b9db1",
+      "date": "2026-12-05",
+      "topic": "Automotive / EV",
+      "title": "BYD Atto 2 Dibuat di Indonesia, Seluruh Unit Bakal Punya Flash Charging - Pandeglang News",
+      "summary": "Judul RSS Pandeglang News: BYD Atto 2 Dibuat di Indonesia, Seluruh Unit Bakal Punya Flash Charging - Pandeglang News",
+      "sentiment": "Neutral",
+      "score": 0.0,
       "confidence": 0.35,
       "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "ANTARA News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPR1I4RmRvOFhoaXIzaHVoNC14ZDF1UDdCaVJpS0pCdFJSMFFDUlVXZHZzbUFxV2czaFo3Vk04UFNDX0p1QWFBQldoTzEwOFNyNkh3U1pldlBXS1pXYktjc2EwWUR4YWxEd2tCRDk2RkJOcW5aVnVZMDc5RncyNjRHV0MwVnQ3ZlQ0RFFKd3hYVkdobjhBS0s4ZFp5a042Q2dQZzhHVVctamU?oc=5",
+      "source": "Pandeglang News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRUVYS2NYMmtqME1yaFRMcnh4elJvQWFrZEszUTdULWZkNVRBblRDNGJIUXhTekNPRU5JZy0ySGZXTldfeWRyLXlXRnNjc1ZTd0tKdjJIdEV4bzVWUWRDUjFXMERpREtSRGFlc3hyWGVaUFpXZUdXU0JZbS1kcWJkNUw2Tl9jd3JEbDlObnZMZS1aaFJBUzBGU1V6c3pWMElmTE45RmFGaF9fbHdfcHhnTncxeG1WY0xiaUZJbU1XWlJYQdIBxwFBVV95cUxNYnRkakdCMWJqcnhOSThUXzhjaXZCb0hYUURiRkJ6QnFaTTRKczdTenFFNXNob1pQZFd4alk5OUhtdTl4cnZOakozNDVLRHZrWXZhUlhkcXlDaE1JVXphcnc1SFo4b2NSSlFNYmQ0NmFYV3ZKcno2ZEZCZlRiYl9YaW4xbk9MZ0htOVNsZTdBdlozY3dYeURiMzRLa1FZRWdxOTQyZ3hxOWxzRnU1bU9CV0pBMDBNU0wzUGFGMDRpUFdkUkZ2Zzc0?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-05T05:30:26+07:00",
+      "publishedAt": "2026-12-05T22:29:36+07:00",
       "imageUrl": "",
       "imageAlt": ""
     },
     {
-      "id": "2026-12-05-27ed9758b0",
+      "id": "2026-12-05-dd3245fe20",
       "date": "2026-12-05",
-      "topic": "Infrastructure",
-      "title": "Pemerintah Siapkan Diskon Tarif Tol 30 Persen Saat Nataru",
-      "summary": "Judul RSS infotoday.id: Pemerintah Siapkan Diskon Tarif Tol 30 Persen Saat Nataru",
+      "topic": "Markets",
+      "title": "Reformasi Pasar Modal Jaga Posisi Indonesia di Indeks MSCI",
+      "summary": "Judul RSS infotoday.id: Reformasi Pasar Modal Jaga Posisi Indonesia di Indeks MSCI",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.35,
       "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
       "source": "infotoday.id",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5MV0FRNTItQWg2aC0zWTg0RGMyOGYtZVliYkVxd0JmNzhndmt0UHhHWHcyaFI1dUpESFVqb2VqYksxZ1VCd0tMYVFoQm9UbV9WcFpsNmlhSXJLV2xTY1FVeTJ1bWRlZkNIc0RR?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4zN05NaWhqWDh5c01fQmhQdVZhNmt3Q1JEeVpWOHBoOVVDOUtiZzV2U1hpVzBiZ1h5Zkd4eHpzRFhzcElnRUZtSzdrYWhhTTNseHJIeE43akx1RWxLSlZ4Q01KWVBEMHRyZXk2akNR?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-05T06:00:00+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-04-b9ac060b12",
-      "date": "2026-12-04",
-      "topic": "Regulation",
-      "title": "Selewengkan Kredit Rp17,7 Miliar, OJK Seret Eks Bos BPR Ini ke Jaksa",
-      "summary": "Judul RSS CNBC Indonesia: Selewengkan Kredit Rp17,7 Miliar, OJK Seret Eks Bos BPR Ini ke Jaksa",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut OJK. Yang perlu diverifikasi: dokumen resmi, tanggal berlaku, dan pihak yang terkena aturan. Dampak belum dinilai dari artikel lengkap.",
-      "source": "CNBC Indonesia",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQS1Jabm5sb0NSSmRESFQ2Y2xRZUFydFhDT2pVLV9pMTcwdzY1MXRqdFJzOUR1ZUZ2ZEdITWJ5eHNGcU1zUm83WUlrWFZ1WUxEOS1PSGhhbkw5Nmk5SEVId2RKa1pzaTQ3VXJWV0w4Y1I1V0FsRDN5ei1UMHNLZHZFY0ZCcFJ5eEc2aHZ2SkhHd3IxUmluUlBBWmRjT2xNaDFFelFmYTdFYmJtMVRZdF9NUGhIME9WSGRyTk56dVBrMWZxSUhqOXlLZmVGbVnSAcwBQVVfeXFMUEtSWm5ubG9DUkpkREhUNmNsUWVBcnRYQ09qVS1faTE3MHc2NTF0anRSczlEdWVGdmRHSE1ieXhzRnFNc1JvN1lJa1hWdVlMRDktT0hoYW5MOTZpOUhFSHdkSmtac2k0N1VyVldMOGNSNVdBbEQzeXotVDBzS2R2RWNGQnBSeXhHNmh2dkpIR3dyMVJpblJQQVpkY09sTWgxRXpRZmE3RWJibTFUWXRfTVBoSDBPVkhkck5OenVQazFmcUlIajl5S2ZlRm1Z?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-04T16:31:09+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-04-2256735706",
-      "date": "2026-12-04",
-      "topic": "Tech / AI",
-      "title": "Data Center Makin Ramai, Komdigi Siapkan Konektivitas hingga Regulasi",
-      "summary": "Judul RSS Uzone.id: Data Center Makin Ramai, Komdigi Siapkan Konektivitas hingga Regulasi",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut Data Center. Yang perlu diverifikasi: kapasitas, utilisasi, kontrak pelanggan, dan kebutuhan listrik. Dampak belum dinilai dari artikel lengkap.",
-      "source": "Uzone.id",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNZDFDel9fQ0UxcXI1bVBqWkt6ZkpGX0ljMjhoWHFHWnp1TFE2dElnMm5GelgxaURzREN2VGRnVEtzSlI5ZF9fQjc3QklzNEtMV3dfSjB4TVhJYWNmbS00RU5zY21zcFBXZU5iX3J4MDJickhHMU93a25ZYnNWUEpoS1BuM0tNc1JlUExqMTBB?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-04T14:30:00+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-04-985d765238",
-      "date": "2026-12-04",
-      "topic": "Automotive / EV",
-      "title": "Wuling Siapkan Perbaikan Baterai Mobil Listrik per Sel",
-      "summary": "Judul RSS Limapagi: Wuling Siapkan Perbaikan Baterai Mobil Listrik per Sel",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut Mobil Listrik. Yang perlu diverifikasi: harga final, jadwal distribusi, dan ketentuan insentif. Dampak belum dinilai dari artikel lengkap.",
-      "source": "Limapagi",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5ZZnQ2azFvWHRDcXRCRy1YOWl0RWN6X1hGS1hvNGhsYXdIQ1VYSW4xOTZLeWRuY3dSNFpjRDQxQ0plVU9UZjA3bWZPV1VoM1E5Rm5GeGNDZENCbFBrUGY3MTUwb09QRDRka0tGMVZFMA?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-04T19:39:10+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-04-2fe7033f3a",
-      "date": "2026-12-04",
-      "topic": "Markets",
-      "title": "Investor Ritel Topang Likuiditas Pasar Modal Indonesia",
-      "summary": "Judul RSS Peradaban.id: Investor Ritel Topang Likuiditas Pasar Modal Indonesia",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "Peradaban.id",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5SUHJWd2Q2U2dZbTJoaHdEc0J1QUNnbTRtWnR0dEVpcHpXY21Qbzd5R2FVR3RwYUdtWUxwSDNhSjRvUEppX01sRTM1YzZldnctLXBnLXFEWWRDcHo3eDAtdnlSUW4?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-04T16:21:09+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-05-065a49e793",
-      "date": "2026-12-05",
-      "topic": "Business / Investment",
-      "title": "Dinilai Tumbuh Pesat, PT PCM Raih Bisnis Indonesia Logistics Award 2024",
-      "summary": "Judul RSS Berita Cilegon: Dinilai Tumbuh Pesat, PT PCM Raih Bisnis Indonesia Logistics Award 2024",
-      "sentiment": "Positive",
-      "score": 0.25,
-      "confidence": 0.35,
-      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "Berita Cilegon",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPX3dOc1EtaktKNE5YUzNFZEFjWDJaMVZoMXhQaXlKanBYT1ZmNWV0NnlEWmFwenk3OUtoMXJnVHdHMVNXWFhvTWl1c0RFOVljRlNXNF9kQXhiRldQOWxPVllBcEFMNC0zZk5SME5qU1JvdmVjWDg0c2Nib3RNZGFVamhGTE9vaFRwcHB2Smh6bTd2YW5jQ0xxS3RDQndCRHVRaURDS20tdGlvZ2xweVZHRENNUVBxMlg3MFBlOFQ2TmhNallyZzFOV0YyUkRrSjg2Z2JkNjNB?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-05T04:21:57+07:00",
+      "publishedAt": "2026-12-05T14:06:03+07:00",
       "imageUrl": "",
       "imageAlt": ""
     }
   ],
   "marketInsights": {
-    "generatedAt": "2026-12-05T07:00:19+07:00",
+    "generatedAt": "2026-12-06T07:00:20+07:00",
     "marketContext": "Indonesia news flow is mapped into business, FX, IDX, and US equity opportunity screens. This is analytical screening, not financial advice. CNY: 1/252 daily observations; excluded from FX ranking",
     "dataWarnings": [
       "CNY: 1/252 daily observations; excluded from FX ranking"
@@ -449,19 +449,15 @@
         "label": "US Dollar",
         "useCase": "Global reserve currency, imports, debt service, and defensive cash proxy",
         "pair": "USD",
-        "last": 18396.0,
-        "date": "2026-12-03",
-        "return1m": 4.9,
-        "return3m": 3.8,
-        "return6m": 3.01,
-        "return1y": 10.59,
-        "volatility": 15.89,
+        "last": 18400.0,
+        "date": "2026-12-05",
+        "return1m": 5.27,
+        "return3m": 4.32,
+        "return6m": 2.48,
+        "return1y": 10.61,
+        "volatility": 16.36,
         "maxDrawdown": -3.95,
         "sparkline": [
-          {
-            "date": "2026-05-21",
-            "value": 17692.0
-          },
           {
             "date": "2026-05-25",
             "value": 17762.0
@@ -737,307 +733,13 @@
           {
             "date": "2026-12-02",
             "value": 17852.4004
+          },
+          {
+            "date": "2026-12-04",
+            "value": 18020.3008
           }
         ],
-        "profitScore": 2.39,
-        "view": "strongest IDR return screen"
-      },
-      {
-        "symbol": "JPYIDR=X",
-        "label": "Japanese Yen",
-        "useCase": "Japan travel, imported machinery, and defensive FX exposure",
-        "pair": "JPY",
-        "last": 114.5271,
-        "date": "2026-12-03",
-        "return1m": 3.5,
-        "return3m": 2.63,
-        "return6m": 2.59,
-        "return1y": 7.48,
-        "volatility": 17.53,
-        "maxDrawdown": -5.09,
-        "sparkline": [
-          {
-            "date": "2026-05-21",
-            "value": 111.2498
-          },
-          {
-            "date": "2026-05-25",
-            "value": 111.7406
-          },
-          {
-            "date": "2026-05-27",
-            "value": 111.5731
-          },
-          {
-            "date": "2026-05-31",
-            "value": 111.7908
-          },
-          {
-            "date": "2026-06-02",
-            "value": 111.6306
-          },
-          {
-            "date": "2026-06-04",
-            "value": 112.2289
-          },
-          {
-            "date": "2026-06-08",
-            "value": 113.5598
-          },
-          {
-            "date": "2026-06-10",
-            "value": 111.3065
-          },
-          {
-            "date": "2026-06-14",
-            "value": 111.1139
-          },
-          {
-            "date": "2026-06-16",
-            "value": 110.5155
-          },
-          {
-            "date": "2026-06-18",
-            "value": 110.3197
-          },
-          {
-            "date": "2026-06-22",
-            "value": 110.5544
-          },
-          {
-            "date": "2026-06-24",
-            "value": 111.2066
-          },
-          {
-            "date": "2026-06-28",
-            "value": 110.2022
-          },
-          {
-            "date": "2026-06-30",
-            "value": 110.2766
-          },
-          {
-            "date": "2026-07-02",
-            "value": 110.1687
-          },
-          {
-            "date": "2026-07-06",
-            "value": 111.3298
-          },
-          {
-            "date": "2026-07-08",
-            "value": 111.5103
-          },
-          {
-            "date": "2026-07-12",
-            "value": 111.5082
-          },
-          {
-            "date": "2026-07-14",
-            "value": 111.9479
-          },
-          {
-            "date": "2026-07-16",
-            "value": 110.7563
-          },
-          {
-            "date": "2026-07-20",
-            "value": 110.3484
-          },
-          {
-            "date": "2026-07-22",
-            "value": 109.8532
-          },
-          {
-            "date": "2026-07-26",
-            "value": 109.7265
-          },
-          {
-            "date": "2026-07-28",
-            "value": 110.1673
-          },
-          {
-            "date": "2026-07-30",
-            "value": 112.7481
-          },
-          {
-            "date": "2026-08-03",
-            "value": 114.0078
-          },
-          {
-            "date": "2026-08-05",
-            "value": 113.3987
-          },
-          {
-            "date": "2026-08-09",
-            "value": 112.7319
-          },
-          {
-            "date": "2026-08-11",
-            "value": 111.8945
-          },
-          {
-            "date": "2026-08-13",
-            "value": 112.0387
-          },
-          {
-            "date": "2026-08-17",
-            "value": 111.8316
-          },
-          {
-            "date": "2026-08-19",
-            "value": 112.5202
-          },
-          {
-            "date": "2026-08-23",
-            "value": 111.081
-          },
-          {
-            "date": "2026-08-25",
-            "value": 111.1272
-          },
-          {
-            "date": "2026-08-27",
-            "value": 111.403
-          },
-          {
-            "date": "2026-08-31",
-            "value": 110.7287
-          },
-          {
-            "date": "2026-09-02",
-            "value": 111.59
-          },
-          {
-            "date": "2026-09-06",
-            "value": 112.9143
-          },
-          {
-            "date": "2026-09-08",
-            "value": 114.5918
-          },
-          {
-            "date": "2026-09-10",
-            "value": 113.8576
-          },
-          {
-            "date": "2026-09-14",
-            "value": 114.228
-          },
-          {
-            "date": "2026-09-16",
-            "value": 113.5547
-          },
-          {
-            "date": "2026-09-20",
-            "value": 113.4111
-          },
-          {
-            "date": "2026-09-22",
-            "value": 113.0503
-          },
-          {
-            "date": "2026-09-24",
-            "value": 110.5734
-          },
-          {
-            "date": "2026-09-28",
-            "value": 114.2669
-          },
-          {
-            "date": "2026-09-30",
-            "value": 113.5366
-          },
-          {
-            "date": "2026-10-04",
-            "value": 113.5904
-          },
-          {
-            "date": "2026-10-06",
-            "value": 112.6347
-          },
-          {
-            "date": "2026-10-08",
-            "value": 112.6576
-          },
-          {
-            "date": "2026-10-12",
-            "value": 112.9944
-          },
-          {
-            "date": "2026-10-14",
-            "value": 112.8314
-          },
-          {
-            "date": "2026-10-18",
-            "value": 114.3998
-          },
-          {
-            "date": "2026-10-20",
-            "value": 113.6321
-          },
-          {
-            "date": "2026-10-22",
-            "value": 115.3579
-          },
-          {
-            "date": "2026-10-27",
-            "value": 115.1733
-          },
-          {
-            "date": "2026-10-29",
-            "value": 114.424
-          },
-          {
-            "date": "2026-11-02",
-            "value": 114.8318
-          },
-          {
-            "date": "2026-11-04",
-            "value": 110.6584
-          },
-          {
-            "date": "2026-11-06",
-            "value": 110.9562
-          },
-          {
-            "date": "2026-11-10",
-            "value": 114.4434
-          },
-          {
-            "date": "2026-11-12",
-            "value": 109.4808
-          },
-          {
-            "date": "2026-11-16",
-            "value": 114.1132
-          },
-          {
-            "date": "2026-11-18",
-            "value": 110.7099
-          },
-          {
-            "date": "2026-11-20",
-            "value": 114.2778
-          },
-          {
-            "date": "2026-11-24",
-            "value": 114.3824
-          },
-          {
-            "date": "2026-11-26",
-            "value": 114.5692
-          },
-          {
-            "date": "2026-11-30",
-            "value": 114.976
-          },
-          {
-            "date": "2026-12-02",
-            "value": 111.0863
-          }
-        ],
-        "profitScore": 1.39,
+        "profitScore": 2.37,
         "view": "strongest IDR return screen"
       },
       {
@@ -1045,595 +747,595 @@
         "label": "Singapore Dollar",
         "useCase": "Regional safe-haven proxy and travel/education exposure",
         "pair": "SGD",
-        "last": 14216.6543,
-        "date": "2026-12-03",
-        "return1m": 3.81,
-        "return3m": 1.96,
-        "return6m": 1.93,
-        "return1y": 10.79,
-        "volatility": 16.19,
+        "last": 13918.46,
+        "date": "2026-12-04",
+        "return1m": 1.66,
+        "return3m": 0.1,
+        "return6m": -0.81,
+        "return1y": 8.47,
+        "volatility": 16.44,
         "maxDrawdown": -4.29,
         "sparkline": [
           {
-            "date": "2026-05-21",
-            "value": 13846.7559
+            "date": "2026-05-24",
+            "value": 13850.2793
           },
           {
-            "date": "2026-05-25",
-            "value": 13903.3369
+            "date": "2026-05-26",
+            "value": 13861.0811
           },
           {
-            "date": "2026-05-27",
-            "value": 13931.6328
+            "date": "2026-05-28",
+            "value": 13979.2744
           },
           {
-            "date": "2026-05-31",
-            "value": 13954.1982
+            "date": "2026-06-01",
+            "value": 13973.7168
           },
           {
-            "date": "2026-06-02",
-            "value": 13947.8574
+            "date": "2026-06-03",
+            "value": 14032.3447
           },
           {
-            "date": "2026-06-04",
-            "value": 13978.5908
+            "date": "2026-06-07",
+            "value": 13960.8174
           },
           {
-            "date": "2026-06-08",
-            "value": 14113.042
+            "date": "2026-06-09",
+            "value": 14005.0957
           },
           {
-            "date": "2026-06-10",
-            "value": 13871.5449
+            "date": "2026-06-11",
+            "value": 13955.1543
           },
           {
-            "date": "2026-06-14",
-            "value": 13866.6084
+            "date": "2026-06-15",
+            "value": 13810.0381
           },
           {
-            "date": "2026-06-16",
-            "value": 13827.0947
+            "date": "2026-06-17",
+            "value": 13890.1504
           },
           {
-            "date": "2026-06-18",
-            "value": 13787.9629
+            "date": "2026-06-21",
+            "value": 13765.6709
           },
           {
-            "date": "2026-06-22",
-            "value": 13808.085
+            "date": "2026-06-23",
+            "value": 13815.1729
           },
           {
-            "date": "2026-06-24",
-            "value": 13865.5527
+            "date": "2026-06-25",
+            "value": 13868.9785
           },
           {
-            "date": "2026-06-28",
-            "value": 13774.3496
+            "date": "2026-06-29",
+            "value": 13866.2725
           },
           {
-            "date": "2026-06-30",
-            "value": 13857.9814
+            "date": "2026-07-01",
+            "value": 13892.7051
           },
           {
-            "date": "2026-07-02",
-            "value": 13762.3984
+            "date": "2026-07-05",
+            "value": 13931.7959
           },
           {
-            "date": "2026-07-06",
-            "value": 13969.3848
+            "date": "2026-07-07",
+            "value": 13897.4023
           },
           {
-            "date": "2026-07-08",
-            "value": 14010.2031
+            "date": "2026-07-09",
+            "value": 14023.2109
           },
           {
-            "date": "2026-07-12",
-            "value": 13968.6836
+            "date": "2026-07-13",
+            "value": 13990.0273
           },
           {
-            "date": "2026-07-14",
-            "value": 14065.3809
+            "date": "2026-07-15",
+            "value": 14023.9443
           },
           {
-            "date": "2026-07-16",
-            "value": 13940.1855
+            "date": "2026-07-19",
+            "value": 13878.5488
           },
           {
-            "date": "2026-07-20",
-            "value": 13889.2334
+            "date": "2026-07-21",
+            "value": 13861.6084
           },
           {
-            "date": "2026-07-22",
-            "value": 13877.3672
+            "date": "2026-07-23",
+            "value": 13897.4189
           },
           {
-            "date": "2026-07-26",
-            "value": 13928.6504
+            "date": "2026-07-27",
+            "value": 13978.0488
           },
           {
-            "date": "2026-07-28",
-            "value": 13967.7207
+            "date": "2026-07-29",
+            "value": 14026.8525
           },
           {
-            "date": "2026-07-30",
-            "value": 14073.6406
+            "date": "2026-08-02",
+            "value": 14072.5791
           },
           {
-            "date": "2026-08-03",
-            "value": 14004.5215
+            "date": "2026-08-04",
+            "value": 14011.8096
           },
           {
-            "date": "2026-08-05",
-            "value": 13955.0498
+            "date": "2026-08-06",
+            "value": 13954.5576
           },
           {
-            "date": "2026-08-09",
-            "value": 13918.7979
+            "date": "2026-08-10",
+            "value": 13894.9854
           },
           {
-            "date": "2026-08-11",
-            "value": 13925.8311
+            "date": "2026-08-12",
+            "value": 13947.7109
           },
           {
-            "date": "2026-08-13",
-            "value": 13952.1982
+            "date": "2026-08-16",
+            "value": 13941.6689
           },
           {
-            "date": "2026-08-17",
-            "value": 13951.1582
+            "date": "2026-08-18",
+            "value": 13899.3408
           },
           {
-            "date": "2026-08-19",
-            "value": 14005.5996
+            "date": "2026-08-20",
+            "value": 13963.7676
           },
           {
-            "date": "2026-08-23",
-            "value": 13908.2002
+            "date": "2026-08-24",
+            "value": 13947.6807
           },
           {
-            "date": "2026-08-25",
-            "value": 13942.5127
+            "date": "2026-08-26",
+            "value": 13981.5264
           },
           {
-            "date": "2026-08-27",
-            "value": 13965.4189
+            "date": "2026-08-30",
+            "value": 13927.1699
           },
           {
-            "date": "2026-08-31",
-            "value": 13918.041
+            "date": "2026-09-01",
+            "value": 13898.5244
           },
           {
-            "date": "2026-09-02",
-            "value": 13943.041
+            "date": "2026-09-03",
+            "value": 13904.1904
           },
           {
-            "date": "2026-09-06",
-            "value": 13920.9082
+            "date": "2026-09-07",
+            "value": 13957.0166
           },
           {
-            "date": "2026-09-08",
-            "value": 13909.3301
+            "date": "2026-09-09",
+            "value": 13842.7158
           },
           {
-            "date": "2026-09-10",
-            "value": 13870.0293
+            "date": "2026-09-13",
+            "value": 13912.5635
           },
           {
-            "date": "2026-09-14",
-            "value": 13882.7334
+            "date": "2026-09-15",
+            "value": 13874.3262
           },
           {
-            "date": "2026-09-16",
-            "value": 13865.9658
+            "date": "2026-09-17",
+            "value": 13916.3623
           },
           {
-            "date": "2026-09-20",
-            "value": 13955.8037
+            "date": "2026-09-21",
+            "value": 13986.3896
           },
           {
-            "date": "2026-09-22",
-            "value": 13960.9971
+            "date": "2026-09-23",
+            "value": 13932.2344
           },
           {
-            "date": "2026-09-24",
-            "value": 13720.0742
+            "date": "2026-09-27",
+            "value": 14038.957
           },
           {
-            "date": "2026-09-28",
-            "value": 14076.1963
+            "date": "2026-09-29",
+            "value": 13880.4199
           },
           {
-            "date": "2026-09-30",
-            "value": 13998.208
+            "date": "2026-10-01",
+            "value": 14000.3672
           },
           {
-            "date": "2026-10-04",
-            "value": 13999.0615
+            "date": "2026-10-05",
+            "value": 13978.5732
           },
           {
-            "date": "2026-10-06",
-            "value": 13952.7783
+            "date": "2026-10-07",
+            "value": 13969.3613
           },
           {
-            "date": "2026-10-08",
-            "value": 13904.125
+            "date": "2026-10-11",
+            "value": 13986.7236
           },
           {
-            "date": "2026-10-12",
-            "value": 13985.1348
+            "date": "2026-10-13",
+            "value": 13961.4756
           },
           {
-            "date": "2026-10-14",
-            "value": 13883.6025
+            "date": "2026-10-15",
+            "value": 14055.0342
           },
           {
-            "date": "2026-10-18",
-            "value": 14112.1484
+            "date": "2026-10-19",
+            "value": 14097.835
           },
           {
-            "date": "2026-10-20",
-            "value": 14073.0283
+            "date": "2026-10-21",
+            "value": 14100.6973
           },
           {
-            "date": "2026-10-22",
-            "value": 14138.9775
+            "date": "2026-10-26",
+            "value": 14165.5576
           },
           {
-            "date": "2026-10-27",
-            "value": 14164.9297
+            "date": "2026-10-28",
+            "value": 14155.7021
           },
           {
-            "date": "2026-10-29",
-            "value": 14098.8945
+            "date": "2026-10-30",
+            "value": 14120.5342
           },
           {
-            "date": "2026-11-02",
-            "value": 14151.9746
+            "date": "2026-11-03",
+            "value": 13658.373
           },
           {
-            "date": "2026-11-04",
-            "value": 13694.5684
+            "date": "2026-11-05",
+            "value": 13691.7383
           },
           {
-            "date": "2026-11-06",
-            "value": 13675.0693
+            "date": "2026-11-09",
+            "value": 14109.5518
           },
           {
-            "date": "2026-11-10",
-            "value": 14139.2109
+            "date": "2026-11-11",
+            "value": 13557.3105
           },
           {
-            "date": "2026-11-12",
-            "value": 13616.5459
+            "date": "2026-11-13",
+            "value": 14169.2695
           },
           {
-            "date": "2026-11-16",
-            "value": 14142.3359
+            "date": "2026-11-17",
+            "value": 13649.5791
           },
           {
-            "date": "2026-11-18",
-            "value": 13704.2109
+            "date": "2026-11-19",
+            "value": 13678.7158
           },
           {
-            "date": "2026-11-20",
-            "value": 14130.3965
+            "date": "2026-11-23",
+            "value": 14183.0166
           },
           {
-            "date": "2026-11-24",
-            "value": 14079.2393
+            "date": "2026-11-25",
+            "value": 14125.0732
           },
           {
-            "date": "2026-11-26",
-            "value": 14140.5547
+            "date": "2026-11-27",
+            "value": 13723.8867
           },
           {
-            "date": "2026-11-30",
-            "value": 14215.4199
+            "date": "2026-12-01",
+            "value": 14137.9082
           },
           {
-            "date": "2026-12-02",
-            "value": 13805.626
+            "date": "2026-12-03",
+            "value": 14216.6543
           }
         ],
-        "profitScore": 1.02,
-        "view": "strongest IDR return screen"
+        "profitScore": -1.31,
+        "view": "defensive/watchlist screen"
       },
       {
-        "symbol": "AUDIDR=X",
-        "label": "Australian Dollar",
-        "useCase": "Commodity-cycle proxy and education/travel exposure",
-        "pair": "AUD",
-        "last": 12208.2334,
-        "date": "2026-12-03",
-        "return1m": -0.08,
-        "return3m": -3.86,
-        "return6m": -4.7,
-        "return1y": 12.13,
-        "volatility": 16.95,
-        "maxDrawdown": -8.52,
+        "symbol": "JPYIDR=X",
+        "label": "Japanese Yen",
+        "useCase": "Japan travel, imported machinery, and defensive FX exposure",
+        "pair": "JPY",
+        "last": 111.9764,
+        "date": "2026-12-04",
+        "return1m": 1.28,
+        "return3m": -0.95,
+        "return6m": -0.52,
+        "return1y": 5.09,
+        "volatility": 17.79,
+        "maxDrawdown": -5.09,
         "sparkline": [
           {
-            "date": "2026-05-21",
-            "value": 12644.4717
+            "date": "2026-05-24",
+            "value": 111.3552
           },
           {
-            "date": "2026-05-25",
-            "value": 12732.4219
+            "date": "2026-05-26",
+            "value": 111.1413
           },
           {
-            "date": "2026-05-27",
-            "value": 12699.5029
+            "date": "2026-05-28",
+            "value": 112.0128
           },
           {
-            "date": "2026-05-31",
-            "value": 12797.2383
+            "date": "2026-06-01",
+            "value": 111.8962
           },
           {
-            "date": "2026-06-02",
-            "value": 12810.8828
+            "date": "2026-06-03",
+            "value": 112.5607
           },
           {
-            "date": "2026-06-04",
-            "value": 12803.2578
+            "date": "2026-06-07",
+            "value": 112.4928
           },
           {
-            "date": "2026-06-08",
-            "value": 12804.1523
+            "date": "2026-06-09",
+            "value": 112.4211
           },
           {
-            "date": "2026-06-10",
-            "value": 12496.8857
+            "date": "2026-06-11",
+            "value": 111.9083
           },
           {
-            "date": "2026-06-14",
-            "value": 12568.5996
+            "date": "2026-06-15",
+            "value": 110.5588
           },
           {
-            "date": "2026-06-16",
-            "value": 12526.7773
+            "date": "2026-06-17",
+            "value": 111.3934
           },
           {
-            "date": "2026-06-18",
-            "value": 12478.6787
+            "date": "2026-06-21",
+            "value": 110.184
           },
           {
-            "date": "2026-06-22",
-            "value": 12492.7715
+            "date": "2026-06-23",
+            "value": 110.8633
           },
           {
-            "date": "2026-06-24",
-            "value": 12409.501
+            "date": "2026-06-25",
+            "value": 111.2131
           },
           {
-            "date": "2026-06-28",
-            "value": 12295.5674
+            "date": "2026-06-29",
+            "value": 110.697
           },
           {
-            "date": "2026-06-30",
-            "value": 12396.582
+            "date": "2026-07-01",
+            "value": 110.7283
           },
           {
-            "date": "2026-07-02",
-            "value": 12302.3027
+            "date": "2026-07-05",
+            "value": 111.4786
           },
           {
-            "date": "2026-07-06",
-            "value": 12551.1738
+            "date": "2026-07-07",
+            "value": 110.7334
           },
           {
-            "date": "2026-07-08",
-            "value": 12571.7715
+            "date": "2026-07-09",
+            "value": 111.6274
           },
           {
-            "date": "2026-07-12",
-            "value": 12535.665
+            "date": "2026-07-13",
+            "value": 111.4966
           },
           {
-            "date": "2026-07-14",
-            "value": 12664.8711
+            "date": "2026-07-15",
+            "value": 111.4838
           },
           {
-            "date": "2026-07-16",
-            "value": 12587.791
+            "date": "2026-07-19",
+            "value": 110.3512
           },
           {
-            "date": "2026-07-20",
-            "value": 12547.5127
+            "date": "2026-07-21",
+            "value": 109.7357
           },
           {
-            "date": "2026-07-22",
-            "value": 12522.8184
+            "date": "2026-07-23",
+            "value": 109.6552
           },
           {
-            "date": "2026-07-26",
-            "value": 12563.416
+            "date": "2026-07-27",
+            "value": 110.2557
           },
           {
-            "date": "2026-07-28",
-            "value": 12590.6133
+            "date": "2026-07-29",
+            "value": 110.6568
           },
           {
-            "date": "2026-07-30",
-            "value": 12676.3281
+            "date": "2026-08-02",
+            "value": 114.3321
           },
           {
-            "date": "2026-08-03",
-            "value": 12570.999
+            "date": "2026-08-04",
+            "value": 113.8495
           },
           {
-            "date": "2026-08-05",
-            "value": 12613.0654
+            "date": "2026-08-06",
+            "value": 113.0844
           },
           {
-            "date": "2026-08-09",
-            "value": 12574.1299
+            "date": "2026-08-10",
+            "value": 111.7838
           },
           {
-            "date": "2026-08-11",
-            "value": 12591.2422
+            "date": "2026-08-12",
+            "value": 112.0459
           },
           {
-            "date": "2026-08-13",
-            "value": 12617.5186
+            "date": "2026-08-16",
+            "value": 112.0137
           },
           {
-            "date": "2026-08-17",
-            "value": 12666.8037
+            "date": "2026-08-18",
+            "value": 111.3629
           },
           {
-            "date": "2026-08-19",
-            "value": 12683.2139
+            "date": "2026-08-20",
+            "value": 111.7296
           },
           {
-            "date": "2026-08-23",
-            "value": 12658.1934
+            "date": "2026-08-24",
+            "value": 111.3146
           },
           {
-            "date": "2026-08-25",
-            "value": 12678.4678
+            "date": "2026-08-26",
+            "value": 111.6302
           },
           {
-            "date": "2026-08-27",
-            "value": 12770.4043
+            "date": "2026-08-30",
+            "value": 110.8536
           },
           {
-            "date": "2026-08-31",
-            "value": 12683.835
+            "date": "2026-09-01",
+            "value": 110.4687
           },
           {
-            "date": "2026-09-02",
-            "value": 12698.0596
+            "date": "2026-09-03",
+            "value": 113.0508
           },
           {
-            "date": "2026-09-06",
-            "value": 12713.1172
+            "date": "2026-09-07",
+            "value": 114.7579
           },
           {
-            "date": "2026-09-08",
-            "value": 12698.9756
+            "date": "2026-09-09",
+            "value": 113.9692
           },
           {
-            "date": "2026-09-10",
-            "value": 12587.6553
+            "date": "2026-09-13",
+            "value": 114.754
           },
           {
-            "date": "2026-09-14",
-            "value": 12587.166
+            "date": "2026-09-15",
+            "value": 113.7611
           },
           {
-            "date": "2026-09-16",
-            "value": 12558.5186
+            "date": "2026-09-17",
+            "value": 113.7238
           },
           {
-            "date": "2026-09-20",
-            "value": 12681.4326
+            "date": "2026-09-21",
+            "value": 113.4198
           },
           {
-            "date": "2026-09-22",
-            "value": 12659.999
+            "date": "2026-09-23",
+            "value": 112.6992
           },
           {
-            "date": "2026-09-24",
-            "value": 12440.4639
+            "date": "2026-09-27",
+            "value": 113.9133
           },
           {
-            "date": "2026-09-28",
-            "value": 12614.7988
+            "date": "2026-09-29",
+            "value": 112.6743
           },
           {
-            "date": "2026-09-30",
-            "value": 12424.6445
+            "date": "2026-10-01",
+            "value": 113.4986
           },
           {
-            "date": "2026-10-04",
-            "value": 12452.2842
+            "date": "2026-10-05",
+            "value": 113.2392
           },
           {
-            "date": "2026-10-06",
-            "value": 12446.3359
+            "date": "2026-10-07",
+            "value": 113.0933
           },
           {
-            "date": "2026-10-08",
-            "value": 12387.1768
+            "date": "2026-10-11",
+            "value": 113.1843
           },
           {
-            "date": "2026-10-12",
-            "value": 12459.6562
+            "date": "2026-10-13",
+            "value": 112.8438
           },
           {
-            "date": "2026-10-14",
-            "value": 12438.2686
+            "date": "2026-10-15",
+            "value": 113.9435
           },
           {
-            "date": "2026-10-18",
-            "value": 12585.0322
+            "date": "2026-10-19",
+            "value": 113.8004
           },
           {
-            "date": "2026-10-20",
-            "value": 12600.9062
+            "date": "2026-10-21",
+            "value": 113.8723
           },
           {
-            "date": "2026-10-22",
-            "value": 12672.4834
+            "date": "2026-10-26",
+            "value": 115.3086
           },
           {
-            "date": "2026-10-27",
-            "value": 12735.999
+            "date": "2026-10-28",
+            "value": 114.778
           },
           {
-            "date": "2026-10-29",
-            "value": 12746.0703
+            "date": "2026-10-30",
+            "value": 114.5041
           },
           {
-            "date": "2026-11-02",
-            "value": 12738.2139
+            "date": "2026-11-03",
+            "value": 110.6406
           },
           {
-            "date": "2026-11-04",
-            "value": 12218.3652
+            "date": "2026-11-05",
+            "value": 110.5665
           },
           {
-            "date": "2026-11-06",
-            "value": 12113.8721
+            "date": "2026-11-09",
+            "value": 114.1672
           },
           {
-            "date": "2026-11-10",
-            "value": 12516.7422
+            "date": "2026-11-11",
+            "value": 109.4946
           },
           {
-            "date": "2026-11-12",
-            "value": 12443.623
+            "date": "2026-11-13",
+            "value": 114.0753
           },
           {
-            "date": "2026-11-16",
-            "value": 12340.0449
+            "date": "2026-11-17",
+            "value": 110.3004
           },
           {
-            "date": "2026-11-18",
-            "value": 11903.1973
+            "date": "2026-11-19",
+            "value": 110.6447
           },
           {
-            "date": "2026-11-20",
-            "value": 12149.8613
+            "date": "2026-11-23",
+            "value": 115.3516
           },
           {
-            "date": "2026-11-24",
-            "value": 12044.5576
+            "date": "2026-11-25",
+            "value": 114.356
           },
           {
-            "date": "2026-11-26",
-            "value": 12090.0518
+            "date": "2026-11-27",
+            "value": 111.1701
           },
           {
-            "date": "2026-11-30",
-            "value": 12196.3379
+            "date": "2026-12-01",
+            "value": 114.3192
           },
           {
-            "date": "2026-12-02",
-            "value": 11823.6445
+            "date": "2026-12-03",
+            "value": 114.5271
           }
         ],
-        "profitScore": -4.84,
+        "profitScore": -1.73,
         "view": "defensive/watchlist screen"
       },
       {
@@ -1641,297 +1343,595 @@
         "label": "Euro",
         "useCase": "Europe trade and portfolio diversification exposure",
         "pair": "EUR",
-        "last": 19425.0,
-        "date": "2026-12-03",
-        "return1m": -1.34,
-        "return3m": -2.61,
-        "return6m": -5.46,
-        "return1y": 1.88,
-        "volatility": 21.34,
+        "last": 19347.0,
+        "date": "2026-12-04",
+        "return1m": -2.4,
+        "return3m": -2.73,
+        "return6m": -6.27,
+        "return1y": 1.47,
+        "volatility": 21.32,
         "maxDrawdown": -7.62,
         "sparkline": [
           {
-            "date": "2026-05-21",
-            "value": 20474.0
+            "date": "2026-05-24",
+            "value": 20292.0
           },
           {
-            "date": "2026-05-25",
-            "value": 20427.0
+            "date": "2026-05-26",
+            "value": 20550.0
           },
           {
-            "date": "2026-05-27",
-            "value": 20499.0
-          },
-          {
-            "date": "2026-05-31",
+            "date": "2026-05-28",
             "value": 20705.0
           },
           {
-            "date": "2026-06-02",
-            "value": 20546.0
+            "date": "2026-06-01",
+            "value": 20509.0
           },
           {
-            "date": "2026-06-04",
-            "value": 20734.0
+            "date": "2026-06-03",
+            "value": 20642.0
           },
           {
-            "date": "2026-06-08",
-            "value": 20712.0
+            "date": "2026-06-07",
+            "value": 20935.0
           },
           {
-            "date": "2026-06-10",
-            "value": 20050.0
+            "date": "2026-06-09",
+            "value": 20542.0
           },
           {
-            "date": "2026-06-14",
-            "value": 19993.0
+            "date": "2026-06-11",
+            "value": 20165.0
           },
           {
-            "date": "2026-06-16",
-            "value": 19961.0
-          },
-          {
-            "date": "2026-06-18",
-            "value": 19904.0
-          },
-          {
-            "date": "2026-06-22",
-            "value": 20377.0
-          },
-          {
-            "date": "2026-06-24",
-            "value": 20410.0
-          },
-          {
-            "date": "2026-06-28",
-            "value": 19759.0
-          },
-          {
-            "date": "2026-06-30",
-            "value": 19814.0
-          },
-          {
-            "date": "2026-07-02",
-            "value": 19966.0
-          },
-          {
-            "date": "2026-07-06",
-            "value": 19975.0
-          },
-          {
-            "date": "2026-07-08",
-            "value": 20019.0
-          },
-          {
-            "date": "2026-07-12",
-            "value": 20071.0
-          },
-          {
-            "date": "2026-07-14",
-            "value": 19978.0
-          },
-          {
-            "date": "2026-07-16",
-            "value": 20021.0
-          },
-          {
-            "date": "2026-07-20",
-            "value": 19931.0
-          },
-          {
-            "date": "2026-07-22",
-            "value": 19848.0
-          },
-          {
-            "date": "2026-07-26",
-            "value": 19853.0
-          },
-          {
-            "date": "2026-07-28",
+            "date": "2026-06-15",
             "value": 19974.0
           },
           {
-            "date": "2026-07-30",
-            "value": 20155.0
+            "date": "2026-06-17",
+            "value": 20602.9004
           },
           {
-            "date": "2026-08-03",
-            "value": 20128.0
+            "date": "2026-06-21",
+            "value": 19833.0
           },
           {
-            "date": "2026-08-05",
-            "value": 20064.0
-          },
-          {
-            "date": "2026-08-09",
-            "value": 19950.0
-          },
-          {
-            "date": "2026-08-11",
-            "value": 19988.0
-          },
-          {
-            "date": "2026-08-13",
-            "value": 20004.0
-          },
-          {
-            "date": "2026-08-17",
-            "value": 20655.0
-          },
-          {
-            "date": "2026-08-19",
-            "value": 20110.0
-          },
-          {
-            "date": "2026-08-23",
-            "value": 20099.0
-          },
-          {
-            "date": "2026-08-25",
-            "value": 20038.0
-          },
-          {
-            "date": "2026-08-27",
-            "value": 20073.0
-          },
-          {
-            "date": "2026-08-31",
-            "value": 19974.0
-          },
-          {
-            "date": "2026-09-02",
-            "value": 19946.0
-          },
-          {
-            "date": "2026-09-06",
-            "value": 19915.0
-          },
-          {
-            "date": "2026-09-08",
-            "value": 19864.0
-          },
-          {
-            "date": "2026-09-10",
-            "value": 19837.0
-          },
-          {
-            "date": "2026-09-14",
-            "value": 19812.0
-          },
-          {
-            "date": "2026-09-16",
-            "value": 19804.0
-          },
-          {
-            "date": "2026-09-20",
-            "value": 19835.0
-          },
-          {
-            "date": "2026-09-22",
+            "date": "2026-06-23",
             "value": 19844.0
           },
           {
-            "date": "2026-09-24",
-            "value": 19813.0
+            "date": "2026-06-25",
+            "value": 19805.0
           },
           {
-            "date": "2026-09-28",
-            "value": 19859.0
+            "date": "2026-06-29",
+            "value": 19770.0
           },
           {
-            "date": "2026-09-30",
-            "value": 19725.0
+            "date": "2026-07-01",
+            "value": 20410.0
           },
           {
-            "date": "2026-10-04",
-            "value": 19549.0
+            "date": "2026-07-05",
+            "value": 19977.0
           },
           {
-            "date": "2026-10-06",
-            "value": 19491.0
+            "date": "2026-07-07",
+            "value": 20410.0
           },
           {
-            "date": "2026-10-08",
-            "value": 19472.0
+            "date": "2026-07-09",
+            "value": 20098.0
           },
           {
-            "date": "2026-10-12",
-            "value": 19442.0
+            "date": "2026-07-13",
+            "value": 20033.0
           },
           {
-            "date": "2026-10-14",
-            "value": 19435.0
+            "date": "2026-07-15",
+            "value": 20039.0
           },
           {
-            "date": "2026-10-18",
-            "value": 19683.0
+            "date": "2026-07-19",
+            "value": 19947.0
           },
           {
-            "date": "2026-10-20",
-            "value": 19555.0
+            "date": "2026-07-21",
+            "value": 19853.0
           },
           {
-            "date": "2026-10-22",
-            "value": 19664.0
+            "date": "2026-07-23",
+            "value": 19889.0
           },
           {
-            "date": "2026-10-27",
-            "value": 19740.0
+            "date": "2026-07-27",
+            "value": 19961.0
           },
           {
-            "date": "2026-10-29",
-            "value": 20255.0
+            "date": "2026-07-29",
+            "value": 19983.0
           },
           {
-            "date": "2026-11-02",
-            "value": 19717.0
+            "date": "2026-08-02",
+            "value": 20168.0
           },
           {
-            "date": "2026-11-04",
-            "value": 19689.0
+            "date": "2026-08-04",
+            "value": 20148.0
           },
           {
-            "date": "2026-11-06",
-            "value": 19661.0
+            "date": "2026-08-06",
+            "value": 20072.0
           },
           {
-            "date": "2026-11-10",
-            "value": 19633.0
+            "date": "2026-08-10",
+            "value": 19958.0
           },
           {
-            "date": "2026-11-12",
+            "date": "2026-08-12",
+            "value": 20565.0
+          },
+          {
+            "date": "2026-08-16",
+            "value": 19985.0
+          },
+          {
+            "date": "2026-08-18",
+            "value": 20093.0
+          },
+          {
+            "date": "2026-08-20",
+            "value": 20197.0
+          },
+          {
+            "date": "2026-08-24",
+            "value": 20695.0
+          },
+          {
+            "date": "2026-08-26",
+            "value": 20072.0
+          },
+          {
+            "date": "2026-08-30",
+            "value": 20033.0
+          },
+          {
+            "date": "2026-09-01",
+            "value": 19975.0
+          },
+          {
+            "date": "2026-09-03",
+            "value": 19889.0
+          },
+          {
+            "date": "2026-09-07",
+            "value": 19907.0
+          },
+          {
+            "date": "2026-09-09",
+            "value": 19755.0
+          },
+          {
+            "date": "2026-09-13",
+            "value": 19826.0
+          },
+          {
+            "date": "2026-09-15",
+            "value": 19829.0
+          },
+          {
+            "date": "2026-09-17",
+            "value": 19788.0
+          },
+          {
+            "date": "2026-09-21",
+            "value": 20375.0
+          },
+          {
+            "date": "2026-09-23",
+            "value": 20260.0
+          },
+          {
+            "date": "2026-09-27",
+            "value": 19830.0
+          },
+          {
+            "date": "2026-09-29",
+            "value": 19761.0
+          },
+          {
+            "date": "2026-10-01",
+            "value": 19657.0
+          },
+          {
+            "date": "2026-10-05",
+            "value": 19470.0
+          },
+          {
+            "date": "2026-10-07",
+            "value": 19419.0
+          },
+          {
+            "date": "2026-10-11",
+            "value": 19458.0
+          },
+          {
+            "date": "2026-10-13",
+            "value": 19405.0
+          },
+          {
+            "date": "2026-10-15",
+            "value": 19510.0
+          },
+          {
+            "date": "2026-10-19",
+            "value": 19622.0
+          },
+          {
+            "date": "2026-10-21",
+            "value": 19685.0
+          },
+          {
+            "date": "2026-10-26",
+            "value": 19673.0
+          },
+          {
+            "date": "2026-10-28",
+            "value": 19627.0
+          },
+          {
+            "date": "2026-10-30",
+            "value": 19625.0
+          },
+          {
+            "date": "2026-11-03",
+            "value": 19722.0
+          },
+          {
+            "date": "2026-11-05",
+            "value": 19823.0
+          },
+          {
+            "date": "2026-11-09",
+            "value": 19623.0
+          },
+          {
+            "date": "2026-11-11",
             "value": 19690.0
           },
           {
-            "date": "2026-11-16",
-            "value": 19563.0
+            "date": "2026-11-13",
+            "value": 19649.0
           },
           {
-            "date": "2026-11-18",
-            "value": 20064.0
+            "date": "2026-11-17",
+            "value": 20410.0
           },
           {
-            "date": "2026-11-20",
-            "value": 19479.0
+            "date": "2026-11-19",
+            "value": 19413.0
           },
           {
-            "date": "2026-11-24",
-            "value": 19340.0
+            "date": "2026-11-23",
+            "value": 19436.0
           },
           {
-            "date": "2026-11-26",
-            "value": 19457.0
+            "date": "2026-11-25",
+            "value": 19976.4102
           },
           {
-            "date": "2026-11-30",
-            "value": 19567.0
+            "date": "2026-11-27",
+            "value": 19573.0
           },
           {
-            "date": "2026-12-02",
-            "value": 19455.0
+            "date": "2026-12-01",
+            "value": 19858.0
+          },
+          {
+            "date": "2026-12-03",
+            "value": 19425.0
           }
         ],
-        "profitScore": -5.35,
+        "profitScore": -5.96,
+        "view": "defensive/watchlist screen"
+      },
+      {
+        "symbol": "AUDIDR=X",
+        "label": "Australian Dollar",
+        "useCase": "Commodity-cycle proxy and education/travel exposure",
+        "pair": "AUD",
+        "last": 11930.4971,
+        "date": "2026-12-04",
+        "return1m": -2.7,
+        "return3m": -5.96,
+        "return6m": -7.12,
+        "return1y": 9.58,
+        "volatility": 17.22,
+        "maxDrawdown": -8.52,
+        "sparkline": [
+          {
+            "date": "2026-05-24",
+            "value": 12664.2803
+          },
+          {
+            "date": "2026-05-26",
+            "value": 12691.4814
+          },
+          {
+            "date": "2026-05-28",
+            "value": 12779.7734
+          },
+          {
+            "date": "2026-06-01",
+            "value": 12798.0371
+          },
+          {
+            "date": "2026-06-03",
+            "value": 12844.4668
+          },
+          {
+            "date": "2026-06-07",
+            "value": 12688.8096
+          },
+          {
+            "date": "2026-06-09",
+            "value": 12662.54
+          },
+          {
+            "date": "2026-06-11",
+            "value": 12629.1074
+          },
+          {
+            "date": "2026-06-15",
+            "value": 12528.7539
+          },
+          {
+            "date": "2026-06-17",
+            "value": 12556.709
+          },
+          {
+            "date": "2026-06-21",
+            "value": 12456.583
+          },
+          {
+            "date": "2026-06-23",
+            "value": 12388.4658
+          },
+          {
+            "date": "2026-06-25",
+            "value": 12416.6396
+          },
+          {
+            "date": "2026-06-29",
+            "value": 12336.333
+          },
+          {
+            "date": "2026-07-01",
+            "value": 12402.2422
+          },
+          {
+            "date": "2026-07-05",
+            "value": 12485.7783
+          },
+          {
+            "date": "2026-07-07",
+            "value": 12445.0635
+          },
+          {
+            "date": "2026-07-09",
+            "value": 12583.916
+          },
+          {
+            "date": "2026-07-13",
+            "value": 12528.5557
+          },
+          {
+            "date": "2026-07-15",
+            "value": 12663.1562
+          },
+          {
+            "date": "2026-07-19",
+            "value": 12512.1934
+          },
+          {
+            "date": "2026-07-21",
+            "value": 12534.1172
+          },
+          {
+            "date": "2026-07-23",
+            "value": 12517.9678
+          },
+          {
+            "date": "2026-07-27",
+            "value": 12614.2246
+          },
+          {
+            "date": "2026-07-29",
+            "value": 12579.8203
+          },
+          {
+            "date": "2026-08-02",
+            "value": 12704.3408
+          },
+          {
+            "date": "2026-08-04",
+            "value": 12661.2344
+          },
+          {
+            "date": "2026-08-06",
+            "value": 12593.6582
+          },
+          {
+            "date": "2026-08-10",
+            "value": 12551.373
+          },
+          {
+            "date": "2026-08-12",
+            "value": 12610.7344
+          },
+          {
+            "date": "2026-08-16",
+            "value": 12638.6172
+          },
+          {
+            "date": "2026-08-18",
+            "value": 12581.4307
+          },
+          {
+            "date": "2026-08-20",
+            "value": 12639.873
+          },
+          {
+            "date": "2026-08-24",
+            "value": 12673.9258
+          },
+          {
+            "date": "2026-08-26",
+            "value": 12766.4707
+          },
+          {
+            "date": "2026-08-30",
+            "value": 12696.4697
+          },
+          {
+            "date": "2026-09-01",
+            "value": 12648.1006
+          },
+          {
+            "date": "2026-09-03",
+            "value": 12686.71
+          },
+          {
+            "date": "2026-09-07",
+            "value": 12755.9697
+          },
+          {
+            "date": "2026-09-09",
+            "value": 12637.6523
+          },
+          {
+            "date": "2026-09-13",
+            "value": 12620.6113
+          },
+          {
+            "date": "2026-09-15",
+            "value": 12587.0195
+          },
+          {
+            "date": "2026-09-17",
+            "value": 12634.7266
+          },
+          {
+            "date": "2026-09-21",
+            "value": 12706.8809
+          },
+          {
+            "date": "2026-09-23",
+            "value": 12546.3105
+          },
+          {
+            "date": "2026-09-27",
+            "value": 12586.4502
+          },
+          {
+            "date": "2026-09-29",
+            "value": 12395.9688
+          },
+          {
+            "date": "2026-10-01",
+            "value": 12418.79
+          },
+          {
+            "date": "2026-10-05",
+            "value": 12463.2168
+          },
+          {
+            "date": "2026-10-07",
+            "value": 12445.332
+          },
+          {
+            "date": "2026-10-11",
+            "value": 12512.2256
+          },
+          {
+            "date": "2026-10-13",
+            "value": 12476.8916
+          },
+          {
+            "date": "2026-10-15",
+            "value": 12466.7559
+          },
+          {
+            "date": "2026-10-19",
+            "value": 12597.1279
+          },
+          {
+            "date": "2026-10-21",
+            "value": 12658.0029
+          },
+          {
+            "date": "2026-10-26",
+            "value": 12707.1279
+          },
+          {
+            "date": "2026-10-28",
+            "value": 12754.6279
+          },
+          {
+            "date": "2026-10-30",
+            "value": 12697.4375
+          },
+          {
+            "date": "2026-11-03",
+            "value": 12229.5918
+          },
+          {
+            "date": "2026-11-05",
+            "value": 12261.6914
+          },
+          {
+            "date": "2026-11-09",
+            "value": 12420.5752
+          },
+          {
+            "date": "2026-11-11",
+            "value": 11937.8857
+          },
+          {
+            "date": "2026-11-13",
+            "value": 12410.1025
+          },
+          {
+            "date": "2026-11-17",
+            "value": 11854.8252
+          },
+          {
+            "date": "2026-11-19",
+            "value": 11839.0586
+          },
+          {
+            "date": "2026-11-23",
+            "value": 12104.1484
+          },
+          {
+            "date": "2026-11-25",
+            "value": 12082.2568
+          },
+          {
+            "date": "2026-11-27",
+            "value": 11750.4971
+          },
+          {
+            "date": "2026-12-01",
+            "value": 12069.125
+          },
+          {
+            "date": "2026-12-03",
+            "value": 12208.2334
+          }
+        ],
+        "profitScore": -7.21,
         "view": "defensive/watchlist screen"
       }
     ],
@@ -1940,19 +1940,15 @@
       "label": "US Dollar",
       "useCase": "Global reserve currency, imports, debt service, and defensive cash proxy",
       "pair": "USD",
-      "last": 18396.0,
-      "date": "2026-12-03",
-      "return1m": 4.9,
-      "return3m": 3.8,
-      "return6m": 3.01,
-      "return1y": 10.59,
-      "volatility": 15.89,
+      "last": 18400.0,
+      "date": "2026-12-05",
+      "return1m": 5.27,
+      "return3m": 4.32,
+      "return6m": 2.48,
+      "return1y": 10.61,
+      "volatility": 16.36,
       "maxDrawdown": -3.95,
       "sparkline": [
-        {
-          "date": "2026-05-21",
-          "value": 17692.0
-        },
         {
           "date": "2026-05-25",
           "value": 17762.0
@@ -2228,9 +2224,13 @@
         {
           "date": "2026-12-02",
           "value": 17852.4004
+        },
+        {
+          "date": "2026-12-04",
+          "value": 18020.3008
         }
       ],
-      "profitScore": 2.39,
+      "profitScore": 2.37,
       "view": "strongest IDR return screen"
     },
     "stockBasis": "Theme-based IDX watchlist derived from the current Indonesia news mix; not a buy/sell recommendation.",
@@ -2239,7 +2239,7 @@
         "ticker": "BBCA",
         "name": "Bank Central Asia",
         "theme": "Banking / quality liquidity",
-        "opportunityScore": 87,
+        "opportunityScore": 83,
         "rationale": "Benefits from resilient credit quality and digital transaction volume, but sensitive to rate and consumption slowdown.",
         "risk": "Screening only, not financial advice; validate valuation, liquidity, earnings, and personal risk profile before trading."
       },
@@ -2247,7 +2247,7 @@
         "ticker": "BMRI",
         "name": "Bank Mandiri",
         "theme": "Banking / SOE credit",
-        "opportunityScore": 87,
+        "opportunityScore": 83,
         "rationale": "Proxy for corporate loan growth and government-linked investment cycles; watch NIM compression risk.",
         "risk": "Screening only, not financial advice; validate valuation, liquidity, earnings, and personal risk profile before trading."
       },

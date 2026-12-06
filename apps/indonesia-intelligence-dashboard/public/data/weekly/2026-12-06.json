@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T07:00:28+07:00",
+  "generatedAt": "2026-12-06T11:21:46+07:00",
   "period": {
     "start": "2026-11-30",
     "end": "2026-12-06",
@@ -27,20 +27,20 @@
       {
         "kind": "support",
         "topic": "Tech & AI",
-        "score": 0.16
+        "score": 0.08
       }
     ],
     "caveat": "Data bidang kritis belum lengkap: Economy & Jobs, Health & Family, Public Safety. Status ini adalah sinyal risiko berita berbasis judul dan sumber, bukan penilaian keselamatan pribadi atau rekomendasi pindah negara."
   },
   "metrics": {
-    "articles": 15,
-    "sources": 8,
+    "articles": 17,
+    "sources": 10,
     "categoriesCovered": 6,
     "categoriesTracked": 13,
     "positive": 3,
-    "neutral": 11,
+    "neutral": 13,
     "negative": 1,
-    "averageScore": 0.023,
+    "averageScore": 0.021,
     "criticalNegativeSignals": 1
   },
   "dailyTrend": [
@@ -52,7 +52,7 @@
     {
       "date": "2026-12-01",
       "score": 0.0,
-      "articles": 2
+      "articles": 3
     },
     {
       "date": "2026-12-02",
@@ -72,12 +72,12 @@
     {
       "date": "2026-12-05",
       "score": 0.0,
-      "articles": 6
+      "articles": 5
     },
     {
       "date": "2026-12-06",
-      "score": null,
-      "articles": 0
+      "score": 0.0,
+      "articles": 2
     }
   ],
   "topicScores": [
@@ -172,16 +172,6 @@
       "highlightId": "2026-12-05-a714ef9a0a"
     },
     {
-      "topic": "Business & Investment",
-      "count": 2,
-      "score": 0.0,
-      "sentiment": "Neutral",
-      "positive": 0,
-      "neutral": 2,
-      "negative": 0,
-      "highlightId": "2026-12-03-a76924e682d9"
-    },
-    {
       "topic": "Automotive & EV",
       "count": 2,
       "score": 0.0,
@@ -192,12 +182,22 @@
       "highlightId": "2026-12-05-11b69b6b0bd3"
     },
     {
+      "topic": "Business & Investment",
+      "count": 3,
+      "score": 0.0,
+      "sentiment": "Neutral",
+      "positive": 0,
+      "neutral": 3,
+      "negative": 0,
+      "highlightId": "2026-12-06-4d5988cfecd9"
+    },
+    {
       "topic": "Tech & AI",
-      "count": 1,
-      "score": 0.16,
-      "sentiment": "Positive",
+      "count": 2,
+      "score": 0.08,
+      "sentiment": "Neutral",
       "positive": 1,
-      "neutral": 0,
+      "neutral": 1,
       "negative": 0,
       "highlightId": "2026-12-04-664b8cd906be"
     },
@@ -258,12 +258,12 @@
       "confidence": 0.68
     },
     {
-      "id": "2026-12-03-a76924e682d9",
-      "date": "2026-12-03",
+      "id": "2026-12-06-4d5988cfecd9",
+      "date": "2026-12-06",
       "topic": "Business & Investment",
-      "title": "Menkomdigi: NAF 2026 pintu Indonesia jadi pusat infrastruktur digital Asia Pasifik",
-      "source": "ANTARA News",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQVUhwRWs4ZDhRdEkwRWtCT21Ca3RZOVFCU2dZVVdOODJvdEVRTkF6N1RESmdyYVdUMk1sV1p2NFE2bklSWjdHZ3NVSnlpMkJYN2JQWnBpVGpnWW1SMmhXcXVKT2VOMW92SFB5bzN0QXVnZlFtckJORWg3cXRMQ3YxRjh1LXJXYkliVVlkTDVYOUlnMVJrU0xUOGc5cmhzZ3JiaGZWZWNsR21oUkwxNEdCYW1ydnFCQk1lNEVRQQ?oc=5",
+      "title": "Peran Strategis KEK Nongsa bagi Ekonomi Digital Indonesia - Bisnis.com",
+      "source": "Bisnis.com - Ekonomi",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNalc3TF9IR3N6aDdsY1BOWlhIQzkwUTFNVFlEd29mYnZrLUVxRkRoRVQzd0U5ZzZGZk9uTmhDZ3ZnVTkxZVp1dGhMRDVQQjBsNEZkZ1ZGV3hsRDFGQmZwRnA3ZHh0eWdVWVNBaExrS2Z1ZTVjWGFVSnkzR2JtWVdreTNWY2xfWFJHODFvUWhKb19xR0RfNURrYTJXYmVPZjNzaXBlUEVuVkNXNnM5?oc=5",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.68
@@ -280,23 +280,23 @@
       "confidence": 0.68
     },
     {
+      "id": "2026-12-06-c85dabda7ab0",
+      "date": "2026-12-06",
+      "topic": "Climate & Disaster",
+      "title": "Prakiraan Cuaca Indonesia Sepekan Periode 1 – 7 Desember 2026: Waspada! Curah Hujan Kian Tinggi Meski Tengah El Nino",
+      "source": "BMKG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPNldKZ1VkV094WDJUbXlST2o5ZE9tVHhaS25jeXN3Rm9lelp3WUM4NUg0NnNwWDJBamhoR0N2cHZkb0RuZENwdEE4OWhvVTBTdGduTFR3VEFiaDVld1UzTjl5RWY5M0dmbXN6Um5zeHFZWUpzVTdNTDlTc29XTXd3ODdGNUxXSEI0cHk0MVk5OFRja0FkTTJVZ0pXZmU0N2sxTHFWZ2s5dVVKQVN0WHZiT0czc0N2ei1BV2R5ZE9qYWRNcjVCV1BVZExuTDc0MTFRcEt0UlAzUnQxcVk4MTRGVnFpRW5tbm9IMERMUGg5R1FhMmJmTnc?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
       "id": "2026-12-05-4a721ccec6e3",
       "date": "2026-12-05",
       "topic": "Climate & Disaster",
       "title": "BMKG Paparkan Informasi Musim Hujan 2026/2027 untuk Dukung Kesiapsiagaan Daerah",
       "source": "BMKG",
       "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQeERsT014RlhTOXpjaGk5UEFRbWFxOW1aemM2VWJMaVA3dHp4cHEtVDJrb0E4TG8yMGFJbnhjMHpvRHNnM1VnX0tGcW1lRldnMDkzbEpWTTg1YWZYQTUycjhyTkRtQ2dZTUVlaG82eC1iVElqcnpVcUcxMkF2NVhyNXZYX3l5eTEydGdWVWV1T0VncE44V3ZIVHVXMWFIbWp4N3FWdlROTU1aN1RYMUE?oc=5",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.68
-    },
-    {
-      "id": "2026-12-05-c85dabda7ab0",
-      "date": "2026-12-05",
-      "topic": "Climate & Disaster",
-      "title": "Prakiraan Cuaca Indonesia Sepekan Periode 1 – 7 Desember 2026: Waspada! Curah Hujan Kian Tinggi Meski Tengah El Nino",
-      "source": "BMKG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPNldKZ1VkV094WDJUbXlST2o5ZE9tVHhaS25jeXN3Rm9lelp3WUM4NUg0NnNwWDJBamhoR0N2cHZkb0RuZENwdEE4OWhvVTBTdGduTFR3VEFiaDVld1UzTjl5RWY5M0dmbXN6Um5zeHFZWUpzVTdNTDlTc29XTXd3ODdGNUxXSEI0cHk0MVk5OFRja0FkTTJVZ0pXZmU0N2sxTHFWZ2s5dVVKQVN0WHZiT0czc0N2ei1BV2R5ZE9qYWRNcjVCV1BVZExuTDc0MTFRcEt0UlAzUnQxcVk4MTRGVnFpRW5tbm9IMERMUGg5R1FhMmJmTnc?oc=5",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.68

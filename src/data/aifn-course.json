@@ -1260,9 +1260,9 @@
         "Mengubah ambang memindahkan titik operasi dan hitungan kesalahan, tetapi tidak mengubah ranking atau AUC pada skor yang tetap. AUC tidak menyatakan biaya, kalibrasi, keuntungan, atau fairness. Penyebut nol harus diberi tanda tidak terdefinisi, bukan diubah menjadi angka bagus."
       ],
       "assumptions": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi. Gunakan persis prediksi holdout logistik sesi 6. Jumlah kelas dan seluruh metrik dibaca dari hasil eksekusi; tidak diasumsikan empat Bad dan empat Good.",
-      "worked": "Pilih satu ambang di browser, salin TP, FP, TN, FN, lalu hitung precision=TP/(TP+FP), recall=TP/(TP+FN), dan FPR=FP/(FP+TN). Cocokkan dengan titik ROC. Ubah ambang tanpa melatih ulang dan periksa AUC tetap. Hasil numerik dilaporkan sesuai notebook, bukan AUC delapan skor lama.",
-      "practice": "Simpan dua confusion matrix dan tabel penyebutnya, satu grafik ROC dengan titik operasi, serta AUC hasil notebook. Jelaskan dalam bahasa analis mengapa precision, recall, dan FPR menjawab pertanyaan yang berbeda.",
-      "misconception": "AUC tinggi tidak berarti semua pemohon diperlakukan adil atau skor sama dengan peluang gagal bayar. Metrik ranking tidak menggantikan pemeriksaan biaya dan kalibrasi.",
+      "worked": "Suplemen sintetis terpisah dari UCI: A Good skor 0,20; B Good 0,60; C Good 0,80; D Bad 0,60; E Bad 0,90. Aturan skor ≥ ambang masuk alarm/review, bukan penolakan. Pada 0,50: TP/FP/TN/FN = 2/2/1/0; precision 2/4 = 0,50, recall 2/2 = 1, FPR 2/3. Pada 0,80: 1/1/2/1; precision 1/2 = 0,50, recall 1/2 = 0,50, FPR 1/3. Precision tetap walau recall turun karena pembilang dan antrean sama-sama berubah. Titik ROC bergeser dari (2/3, 1) ke (1/3, 1/2), bukan dari precision. B/D seri 0,60 bergerak bersama; AUC pasangan tetap 4,5/6 = 0,75. Pada ambang 1,00 tidak ada alarm: precision 0/0 tidak terdefinisi, recall dan FPR 0. Ini aritmetika latihan, bukan data pemohon atau peluang gagal bayar. Browser menampilkan holdout UCI berbeda; cocokkan pecahannya, jangan mengharapkan angka sintetis ini.",
+      "practice": "Transfer individu: P Good 0,30; Q Good 0,70; R Bad 0,40; S Bad 0,70, semuanya sintetis. Buat matriks untuk ambang 0,40; 0,70; 0,90 memakai ≥, daftar ID tiap sel, precision/recall/FPR beserta pembilang-penyebut, dan dua koordinat ROC. Jelaskan mengapa Q/S seri tidak boleh dipisah; tanpa alarm bukan precision sempurna. Simpan s10-transfer.md; tugas rumah terpisah menjalankan bagian evaluasi notebook dan menyimpan grafik/skor asli.",
+      "misconception": "FP dibagi jumlah alarm bukan FPR; FP/(TP+FP) menjawab proporsi alarm yang salah. FPR memakai seluruh Good, FP+TN. Precision sama pada dua ambang tidak berarti recall sama. Precision tanpa alarm tidak terdefinisi, bukan nol atau sempurna. Ambang tidak mengubah AUC skor tetap; AUC juga tidak membuktikan kalibrasi, fairness atau kelayakan kredit.",
       "quiz": {
         "question": "Apa penyebut false positive rate untuk alarm kelas Bad?",
         "options": [
@@ -1278,14 +1278,14 @@
         ]
       },
       "teacher": {
-        "flow": "6 menit: Jelaskan tiga pertanyaan metrik di kertas sebelum menghitung. 11 menit: Hitung metrik dari matriks browser dan tulis penyebutnya. 10 menit: Geser ambang dan ikuti titik ROC pada skor tetap. 8 menit: Dosen memeriksa konsistensi sumber skor lalu mahasiswa menulis interpretasi. Tugas rumah: jalankan ulang bagian notebook terkait dan jelaskan hasilnya dengan kalimat keuangan, bukan salinan angka.",
+        "flow": "35 menit: 6 menit prediksi penyebut sebelum membuka audit; 11 menit gerakkan ambang 0,1/0,5/0,9, cocokkan tiga pecahan dengan tabel matriks dan lingkaran ROC, uji kedua alasan; 10 menit transfer individu P/Q/R/S tanpa menyalin nilai UCI; 8 menit silang periksa ID, seri, penyebut nol dan batas. Tugas rumah terpisah: jalankan bagian evaluasi notebook dari kernel kosong; simpan skor dan grafik asli. Separuh hanya batas pertanyaan latihan, bukan ambang kebijakan atau nilai resmi.",
         "rubric": [
-          "Matriks dan denominator benar (35)",
-          "ROC dan AUC memakai skor holdout sama (25)",
-          "Ambang dibedakan dari ranking (25)",
-          "Batas metrik dan penyebut nol ditangani (15)"
+          "Matriks dan ID transfer benar pada tiga ambang; ≥ dan seri Q/S tepat (35)",
+          "Precision/recall/FPR menunjukkan pembilang dan penyebut berbeda (25)",
+          "Koordinat ROC dan AUC skor tetap; tanpa alarm precision tidak terdefinisi (25)",
+          "Memo individu memisahkan sintetis/UCI dan membatasi penggunaan nyata (15)"
         ],
-        "probe": "Jika precision naik tetapi recall turun, apakah hasilnya bertentangan? Minta mahasiswa menjelaskan perubahan antrean dan kasus terlewat dengan penyebut yang tepat."
+        "probe": "Kunci transfer P Good 0,30; Q Good 0,70; R Bad 0,40; S Bad 0,70. Pada 0,40: TP R/S, FP Q, TN P, FN kosong; 2/1/1/0, precision 2/3, recall 1, FPR 1/2. Pada 0,70: TP S, FP Q, TN P, FN R; 1/1/1/1, ketiga rasio 1/2. Pada 0,90: 0/0/2/2, precision tidak terdefinisi, recall/FPR 0. AUC 2,5/4 = 0,625 tetap; seri S/Q mendapat setengah. Jika mahasiswa menulis FPR=FP/alarm, minta ia menunjuk semua Good dan hitung ulang. Jika ia menyebut precision sama berarti cakupan sama, gunakan contoh A–E: 0,50 tetap, recall 1 turun ke 0,50."
       },
       "financeLab": {
         "caseTitle": "Metrik untuk kepala unit review: antrean, cakupan, atau ranking?",
@@ -1320,27 +1320,27 @@
         "guidedMinutes": 35,
         "steps": [
           {
-            "action": "Jelaskan tiga pertanyaan metrik di kertas sebelum menghitung",
-            "why": "Mengikat rumus pada kebutuhan review",
-            "expectedEvidence": "Kalimat arti precision, recall, FPR",
+            "action": "Prediksi penyebut precision, recall, dan FPR sebelum membuka audit",
+            "why": "Membedakan antrean alarm, semua Bad dan semua Good",
+            "expectedEvidence": "Tiga pertanyaan dengan TP+FP, TP+FN, FP+TN; bukan tiga nama untuk rasio sama",
             "minutes": 6
           },
           {
-            "action": "Hitung metrik dari matriks browser dan tulis penyebutnya",
-            "why": "Mencegah pertukaran denominator",
-            "expectedEvidence": "Tabel pembilang/penyebut satu ambang",
+            "action": "Ubah ambang 0,1/0,5/0,9 dan telusuri pecahan, matriks serta titik ROC",
+            "why": "Menghubungkan batang dan lingkaran dengan hitungan holdout yang benar-benar dihitung",
+            "expectedEvidence": "Pembilang/penyebut tiap rasio; kedua feedback, AUC tetap dan precision tanpa alarm tidak terdefinisi",
             "minutes": 11
           },
           {
-            "action": "Geser ambang dan ikuti titik ROC pada skor tetap",
-            "why": "Membedakan titik keputusan dan ranking model",
-            "expectedEvidence": "Dua titik operasi dan catatan AUC tetap",
+            "action": "Kerjakan transfer P/Q/R/S sendiri pada tiga ambang",
+            "why": "Menguji aturan ≥, seri dan penyebut tanpa menyalin hasil UCI",
+            "expectedEvidence": "s10-transfer.md berisi ID tiap sel, pecahan, dua koordinat ROC dan satu batas penggunaan",
             "minutes": 10
           },
           {
-            "action": "Dosen memeriksa konsistensi sumber skor lalu mahasiswa menulis interpretasi",
-            "why": "Menghubungkan grafik dan tabel pada eksperimen sama",
-            "expectedEvidence": "Checklist holdout dan rencana reproduksi notebook",
+            "action": "Silang periksa seri dan klaim precision tanpa alarm",
+            "why": "Jawaban sama dapat menyembunyikan penyebut atau pemahaman yang berbeda",
+            "expectedEvidence": "Q/S tidak dipisah; 0/0 ditulis tidak terdefinisi; tugas notebook rumah terpisah",
             "minutes": 8
           }
         ],
@@ -1348,17 +1348,18 @@
           "files": [
             "s10-metrik-penyebut.csv",
             "s10-roc.png",
-            "s10-evaluasi.ipynb"
+            "s10-evaluasi.ipynb",
+            "s10-transfer.md"
           ],
           "rubric": [
-            "Matriks dan denominator benar (35)",
-            "ROC dan AUC memakai skor holdout sama (25)",
-            "Ambang dibedakan dari ranking (25)",
-            "Batas metrik dan penyebut nol ditangani (15)"
+            "Matriks dan ID tiga ambang, aturan ≥ serta seri Q/S benar (35)",
+            "Pembilang/penyebut precision, recall dan FPR ditunjukkan (25)",
+            "ROC dan AUC skor tetap; precision tanpa alarm tidak terdefinisi (25)",
+            "Sintetis/UCI dan batas keputusan nyata dipisahkan (15)"
           ]
         },
         "notebookSection": "Sesi 10: confusion matrix, ROC, dan AUC",
-        "coreTask": "Rekonstruksi satu titik ROC dari matriks, lalu bandingkan dua ambang.",
+        "coreTask": "Transfer individu, seluruh skor sintetis: P Good 0,30; Q Good 0,70; R Bad 0,40; S Bad 0,70. Buat s10-transfer.md untuk ambang 0,40/0,70/0,90: daftar ID TP/FP/TN/FN, tiga pecahan precision/recall/FPR, dua koordinat ROC dan alasan Q/S seri harus bergerak bersama. Pada tanpa alarm tulis mana yang tidak terdefinisi dan jelaskan penyebutnya, bukan memberi precision sempurna. Bedakan angka ini dari holdout UCI browser. Tugas rumah terpisah: jalankan notebook evaluasi, simpan skor asli, CSV penyebut dan grafik; memo bukan unggahan atau nilai otomatis.",
         "extension": "Periksa satu pasangan skor Bad/Good dan aturan skor seri sebagai intuisi AUC tanpa menghitung seluruh pasangan dengan tangan.",
         "dataUse": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi.",
         "limitations": "Holdout sudah dilihat untuk latihan ambang; tidak mengklaim pemilihan kebijakan independen. Ketidakpastian sampel tetap ada."

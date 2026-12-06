@@ -67,6 +67,20 @@ export async function runAifnSmoke(browser,baseUrl,profile={name:'desktop',viewp
      assert.ok(feedback[value==='valid'?0:1].startsWith('Alasan pilihan tepat.'));
      assert.match(feedback[0],value==='valid'?/400 unit latihan/:value==='empty'?/COUNT = 0/:/1000 \/ 3/);
     }
+    if(l.kind==='evaluation'){
+     const m=metricsAt(expected.classification.scores,Number(value)),audit=page.locator('#af-viz [data-aifn-denominator-audit]');
+     if(!await audit.evaluate(el=>el.open))await audit.locator('summary').click();
+     const trace=await audit.locator('[data-aifn-denominator-trace]').evaluate(el=>({...el.dataset}));
+     assert.deepEqual([Number(trace.review),Number(trace.bad),Number(trace.good)],[m.TP+m.FP,m.TP+m.FN,m.FP+m.TN]);
+     assert.deepEqual([trace.precision,trace.recall,trace.fpr],[m.precision,m.recall,m.fpr].map(x=>x===null?'unavailable':String(x)));
+     assert.deepEqual(await audit.locator('[data-aifn-denominator-bars] rect').evaluateAll(xs=>xs.map(x=>Number(x.getAttribute('width')))),[m.precision??0,m.recall??0,m.fpr??0].map(x=>x*250));
+     const marker=await page.locator('#af-viz [data-course-visual] circle').evaluate(el=>[Number(el.getAttribute('cx')),Number(el.getAttribute('cy'))]);
+     assert.deepEqual(marker,[65+m.fpr*430,230-m.recall*190]);
+     assert.ok(feedback[m.recall>=.5?0:1].startsWith('Alasan pilihan tepat.'));
+     if(m.precision===null)assert.match(await audit.innerText(),/tidak terdefinisi/);
+     await page.locator('#af-setting').evaluate(el=>el.dispatchEvent(new Event('input',{bubbles:true})));
+     assert.ok(await audit.evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
+    }
     if(l.kind==='sentiment'){
      const trace=await page.locator('#af-viz [data-aifn-sentiment-trace]').evaluate(el=>({...el.dataset}));
      const headline=l.control.options.find(([id])=>id===value)[1],tokens=headline.toLowerCase().match(/[a-z]+/g),up=tokens.filter(x=>x==='naik').length,down=tokens.filter(x=>x==='turun').length;

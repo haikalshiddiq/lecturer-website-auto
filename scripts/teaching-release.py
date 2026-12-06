@@ -197,6 +197,53 @@ def verify_live(payload: dict) -> None:
             raise RuntimeError('Live AiFn download bytes differ: ' + path)
 
 
+def reconcile_source(course: str, bootstrap: bool = False, manual: bool = False) -> None:
+    shared.run('git fetch origin main', timeout=120)
+    paths = changed_paths()
+    assert_scope(paths, course, bootstrap, manual)
+    head = shared.run('git rev-parse HEAD').stdout.strip()
+    remote = shared.run('git rev-parse origin/main').stdout.strip()
+    if head == remote:
+        return
+    if paths:
+        raise RuntimeError('Remote differs with pending edits; preserve and reconcile the draft before release')
+    ahead = shared.run('git merge-base --is-ancestor origin/main HEAD', check=False)
+    if ahead.returncode == 0:
+        pending = shared.run('git diff --no-renames --name-only -z origin/main HEAD').stdout
+        assert_scope([p for p in pending.split('\0') if p], course, bootstrap, manual)
+        return
+    behind = shared.run('git merge-base --is-ancestor HEAD origin/main', check=False)
+    if behind.returncode != 0:
+        raise RuntimeError('Teaching source diverged; retained commits need explicit reconciliation')
+    shared.run('git merge --ff-only origin/main', timeout=180)
+
+
+def remote_head() -> str:
+    result = shared.run('git ls-remote origin refs/heads/main', timeout=120, check=False)
+    fields = result.stdout.split()
+    if result.returncode != 0 or len(fields) != 2 or fields[1] != 'refs/heads/main' or not re.fullmatch(r'[0-9a-f]{40,64}', fields[0]):
+        raise RuntimeError('GitHub main could not be verified; no deployment or rotation change')
+    return fields[0]
+
+
+def ensure_source_published() -> str:
+    head = shared.run('git rev-parse HEAD').stdout.strip()
+    previous = remote_head()
+    if previous == head:
+        return head
+    for attempt in range(2):
+        result = shared.run('git push origin HEAD:main', timeout=240, check=False)
+        observed = remote_head()
+        if observed == head:
+            return head
+        # A push may reach GitHub even when its acknowledgement is lost. The exact read above owns success.
+        transient = re.search(r'timed out|timeout|could not resolve|connection (?:reset|closed)|remote end hung up|HTTP 50[234]|TLS connection', result.stdout, re.I)
+        fatal = re.search(r'permission denied|authentication failed|repository not found|non-fast-forward|fetch first|protected branch|GH0[0-9]+', result.stdout, re.I)
+        if result.returncode == 0 or observed != previous or fatal or not transient or attempt:
+            raise RuntimeError('GitHub push not verified; retained commit ' + head + '. No deployment or rotation change')
+    raise RuntimeError('GitHub push recovery exhausted')
+
+
 def release(course: str, bootstrap: bool = False, manual: bool = False) -> int:
     if bootstrap and manual:
         raise RuntimeError('Bootstrap and an explicit manual refinement are different release contracts')
@@ -204,15 +251,7 @@ def release(course: str, bootstrap: bool = False, manual: bool = False) -> int:
     state = json.loads(STATE.read_text()) if STATE.exists() else {'version': 1, 'nextCourse': 'IASD', 'successfulRefinements': 0}
     if not bootstrap and not manual and course != next_course(state):
         raise RuntimeError('Requested course differs from next successful-release turn')
-    shared.run('git fetch origin main', timeout=120)
-    paths = changed_paths()
-    assert_scope(paths, course, bootstrap, manual)
-    head = shared.run('git rev-parse HEAD').stdout.strip()
-    remote = shared.run('git rev-parse origin/main').stdout.strip()
-    if head != remote:
-        if paths:
-            raise RuntimeError('Remote advanced with pending edits; preserve and reconcile the draft before release')
-        shared.run('git pull --ff-only origin main', timeout=180)
+    reconcile_source(course, bootstrap, manual)
     old = live_json('course-release.json')
     payload = release_payload()
     (REPO / MANIFEST).write_text(json.dumps(payload, indent=2) + '\n')
@@ -233,7 +272,7 @@ def release(course: str, bootstrap: bool = False, manual: bool = False) -> int:
     if paths:
         shared.run('git add -- ' + ' '.join(shlex.quote(p) for p in paths))
         shared.run(f'git commit -m "feat(teaching): publish verified {course} course update"', timeout=120)
-        shared.run('git push origin HEAD:main', timeout=240)
+    published_sha = ensure_source_published()
     deployment = deploy() if old != payload else 'already matched validated revision'
     verify_live(payload)
     meaningful = isinstance(old, dict) and old.get('courses', {}).get(course) != payload['courses'][course]
@@ -249,6 +288,7 @@ def release(course: str, bootstrap: bool = False, manual: bool = False) -> int:
     print('## Teaching: IASD + AiFn')
     print('- Rilis terverifikasi: ' + payload['revision'])
     print('- Gate: ' + ', '.join(gates))
+    print('- GitHub main exact SHA: ' + published_sha)
     print('- Deployment: ' + deployment)
     print('- Giliran berikutnya: ' + next_course(state) + '. Tidak menyatakan progres mahasiswa.')
     if manual:

@@ -76,6 +76,37 @@ class GuardianContract(unittest.TestCase):
     def test_ambiguous_remote_write_stops_instead_of_replaying(self):
         api=FakeAPI(JOB);result,_=self.run_fixture(api,revision='b'*64)
         self.assertEqual(result['action'],'publication_review');self.assertEqual(api.calls,[])
+    def test_scheduler_ok_still_checks_live_checkpoint(self):
+        api=FakeAPI({**JOB,'last_status':'ok'})
+        result,state=self.run_fixture(api,revision='b'*64)
+        self.assertEqual(result['action'],'publication_review')
+        self.assertEqual(result['liveRevision'],'b'*64)
+        self.assertEqual(api.calls,[])
+        self.assertEqual(state['slots'],{})
+    def test_scheduler_ok_records_actual_live_evidence(self):
+        result,_=self.run_fixture(FakeAPI({**JOB,'last_status':'ok'}))
+        self.assertEqual(result['action'],'healthy')
+        self.assertEqual(result['liveRevision'],'a'*64)
+    def test_paused_and_busy_never_fetch_or_queue(self):
+        for job in [{**JOB,'enabled':False},{**JOB,'run_claim':{'owner':1}}]:
+            api=FakeAPI(job)
+            with tempfile.TemporaryDirectory() as folder:
+                root=Path(folder);rotation=root/'rotation.json';rotation.write_text(json.dumps(ROTATION))
+                def forbidden():
+                    raise AssertionError('paused/busy must not fetch')
+                result=g.supervise(api,NOW,root/'state.json',rotation,fetch=forbidden,check=True)
+                self.assertIn(result['action'],('paused','busy'))
+                self.assertEqual(api.calls,[])
+    def test_live_outage_never_becomes_health_or_recovery(self):
+        api=FakeAPI({**JOB,'last_status':'ok'})
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);rotation=root/'rotation.json';rotation.write_text(json.dumps(ROTATION))
+            def unavailable():
+                raise RuntimeError('live unavailable')
+            with self.assertRaises(RuntimeError):
+                g.supervise(api,NOW,root/'state.json',rotation,fetch=unavailable)
+            self.assertEqual(api.calls,[])
+            self.assertFalse((root/'state.json').exists())
     def test_unknown_failure_and_corrupt_rotation_stop(self):
         self.assertEqual(self.decide({**JOB,'last_error':'unclassified'}),'blocked')
         self.assertEqual(self.decide(rotation={'nextCourse':'guess'}),'invalid')

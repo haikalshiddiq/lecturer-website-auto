@@ -124,8 +124,12 @@ def supervise(api, now, state_path, rotation_path, fetch=live_manifest, check=Fa
     rotation = json.loads(rotation_path.read_text())
     action, reason = decide(api.get_job(JOB), rotation, state, now)
     revision = None
-    if action == 'recover':
+    if action in ('recover', 'healthy', 'published'):
         revision = fetch()['revision']
+        expected = (rotation.get('lastRelease') or {}).get('revision') or rotation.get('bootstrapRevision')
+        if not expected or revision != expected:
+            action, reason = 'publication_review', 'Live revision berbeda dari checkpoint rotasi; mungkin sudah terbit sebelum worker gagal. Tidak mengulang publikasi yang ambigu.'
+    if action == 'recover':
         # Serialize the final pause/claim checks with Hermes' own reentrant store lock.
         with api._jobs_lock():
             rotation = json.loads(rotation_path.read_text())

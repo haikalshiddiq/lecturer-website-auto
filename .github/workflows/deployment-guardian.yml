@@ -1,0 +1,49 @@
+name: Deployment Recovery Guardian
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [CI, Deploy Cloudflare Pages, Deploy Cloudflare Worker, Deploy Indonesia Intelligence Dashboard, Publish Weekly Indonesia Intelligence]
+    types: [completed]
+  schedule:
+    - cron: '43 * * * *'
+
+permissions:
+  contents: read
+  actions: write
+  issues: write
+
+concurrency:
+  group: deployment-recovery-guardian
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Only trusted current-main guardian code runs with the recovery token.
+      - name: Checkout current trusted guardian
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test bounded recovery policy
+        run: python3 scripts/test-deployment-guardian.py
+      - name: Reconcile failed pipelines without bypassing release gates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/deployment-guardian.py --apply
+      - name: Retain sanitized recovery decisions
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: deployment-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/deployment-guardian.json
+          if-no-files-found: error
+          retention-days: 14

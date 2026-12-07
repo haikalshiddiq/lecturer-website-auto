@@ -21,7 +21,7 @@ class GuardianTests(unittest.TestCase):
                     'updated_at': (datetime.now(timezone.utc) - timedelta(minutes=3)).isoformat()}
         self.jobs = [{'status': 'completed', 'steps': [{'name': 'Install dependencies', 'conclusion': 'failure'}]}]
 
-    def decide(self, logs='ECONNRESET'):
+    def decide(self, logs: str | None = 'ECONNRESET'):
         return g.decision(self.run_record, HEAD, self.jobs, logs)[0]
 
     def test_network_before_deploy_can_retry(self):

@@ -117,8 +117,10 @@ def main(argv=None):
     workflows = inventory['workflows']
     if inventory.get('total_count', len(workflows)) > len(workflows):
         raise RuntimeError('Incomplete workflow inventory; refusing recovery decisions')
-    issues = [issue for page in json.loads(gh('api', '--paginate', '--slurp', f'repos/{args.repo}/issues?state=open&per_page=100'))
-              for issue in page] if args.apply else []
+    # --jq emits one JSON object per line on both older VPS gh and hosted runners.
+    issues = [json.loads(line) for line in gh('api', '--paginate',
+              f'repos/{args.repo}/issues?state=open&per_page=100', '--jq', '.[] | @json').splitlines()
+              if line.strip()] if args.apply else []
     records = []
     for name, title in WORKFLOWS.items():
         configured = next((w for w in workflows if w['path'] == '.github/workflows/' + name), None)

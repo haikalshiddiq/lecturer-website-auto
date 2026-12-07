@@ -21,6 +21,8 @@
 - Only the sanitized `[teaching-publication:transient]` failure marker admits publication recovery; `blocked` and `uncertain` markers stop even if their text mentions a connection failure. Recovery of a retained commit/pending publication must rerun the existing scoped maintainer, never select or author another lesson. A live/checkpoint mismatch still requires explicit reconciliation rather than replaying a successful external write.
 - Healthy/published guardian decisions read the actual live checkpoint too; scheduler `ok` alone is not publication evidence. No-change release runs preserve the rotation file byte-for-byte.
 - Native Hermes already retries truly pre-model network failures and respects provider usage windows. Do not duplicate those mechanisms or erase update/drain fences.
+- A future timezone-aware native `quota_hold_until` yields silent `quota_wait` before live fetch, budget reservation or enqueue. An expired hold only removes that guard: the six-hour due window, error classification, budget and live checkpoint still apply. Malformed/naive reset evidence fails closed; HTTP429 remains blocked even alongside transient wording. Do not infer a reset from generic quota text.
+- Native `running`/`pending_slot` markers also mean busy, including during the final locked recheck. Unmarked git/GitHub/Vercel/deployment/publication errors are blocked regardless of network wording; only the explicit transient publication marker can reach recovery, still subject to exact live/checkpoint reconciliation.
 
 ## Recovery procedure for the authoring agent
 

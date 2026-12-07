@@ -46,6 +46,62 @@ class GuardianContract(unittest.TestCase):
         self.assertEqual(self.decide({**JOB,'last_error':'[teaching-publication:transient] GitHub push not verified; retained commit'}),'recover')
         for kind in ('blocked', 'uncertain'):
             self.assertEqual(self.decide({**JOB,'last_error':f'[teaching-publication:{kind}] GitHub connection failed'}),'blocked')
+    def test_unclassified_publication_errors_never_use_generic_network_recovery(self):
+        for error in ['GitHub connection reset', 'git push origin HEAD:main timed out', 'Vercel deployment timeout']:
+            with self.subTest(error=error):
+                self.assertEqual(self.decide({**JOB, 'last_error': error}), 'blocked')
+    def test_http429_never_uses_incidental_transient_text(self):
+        for error in ['HTTP 429: upstream timeout', 'HTTP 429: connection reset']:
+            self.assertEqual(self.decide({**JOB, 'last_error': error}), 'blocked')
+    def test_native_quota_hold_is_respected_until_its_parsed_boundary(self):
+        job = {**JOB, 'quota_hold_until': (NOW + timedelta(minutes=5)).isoformat()}
+        self.assertEqual(self.decide(job), 'quota_wait')
+        self.assertEqual(self.decide(job, now=NOW + timedelta(minutes=5)), 'recover')
+        self.assertEqual(self.decide(job, now=NOW + timedelta(hours=5)), 'exhausted')
+        self.assertEqual(self.decide({**job, 'last_error': 'HTTP 429: usage limit'}, now=NOW + timedelta(minutes=5)), 'blocked')
+    def test_quota_wait_never_spends_recovery_budget_or_fetches_live(self):
+        api = FakeAPI({**JOB, 'quota_hold_until': (NOW + timedelta(hours=1)).isoformat()})
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder); rotation = root / 'rotation.json'; rotation.write_text(json.dumps(ROTATION))
+            before = rotation.read_bytes()
+            def forbidden():
+                raise AssertionError('quota wait must not probe or enqueue')
+            with redirect_stdout(io.StringIO()):
+                result = g.supervise(api, NOW, root / 'state.json', rotation, fetch=forbidden)
+            self.assertEqual(result['action'], 'quota_wait')
+            self.assertEqual(json.loads((root / 'state.json').read_text())['slots'], {})
+            self.assertEqual(rotation.read_bytes(), before)
+            self.assertEqual(api.calls, [])
+    def test_native_busy_markers_prevent_live_fetch_and_enqueue(self):
+        for change in ({'running': True}, {'pending_slot': NOW.isoformat()}, {'state': 'running'}):
+            with self.subTest(change=change):
+                self.assertEqual(self.decide({**JOB, **change}), 'busy')
+                self.assertEqual(self.run_fixture(FakeAPI({**JOB, **change}))[0]['action'], 'busy')
+    def test_quota_hold_and_busy_races_are_rechecked_under_native_lock(self):
+        for change, expected in [({'quota_hold_until': (NOW + timedelta(hours=1)).isoformat()}, 'quota_wait'), ({'running': True}, 'busy'), ({'pending_slot': NOW.isoformat()}, 'busy')]:
+            class RacingAPI(FakeAPI):
+                @contextmanager
+                def _jobs_lock(self):
+                    self.job.update(change)
+                    yield
+            api = RacingAPI(JOB)
+            result, state = self.run_fixture(api)
+            self.assertEqual(result['action'], expected)
+            self.assertEqual(api.calls, [])
+            assert state is not None
+            self.assertEqual(state['slots'], {})
+    def test_invalid_quota_reset_cannot_admit_recovery(self):
+        for value in ['not-a-timestamp', '2026-11-24T03:00:00']:
+            with self.assertRaises(ValueError):
+                self.decide({**JOB, 'quota_hold_until': value})
+    def test_transient_publication_marker_still_requires_live_checkpoint(self):
+        job = {**JOB, 'last_error': '[teaching-publication:transient] GitHub push timeout'}
+        api = FakeAPI(job)
+        result, state = self.run_fixture(api, revision='b'*64)
+        self.assertEqual(result['action'], 'publication_review')
+        self.assertEqual(api.calls, [])
+        assert state is not None
+        self.assertEqual(state['slots'], {})
     def test_recovery_prompt_prohibits_new_authoring_for_retained_publication(self):
         prompt = g.recovery_prompt('IASD', g.slot_start(NOW), 'a'*64)
         self.assertIn('Do not author or select another lesson', prompt)
@@ -96,7 +152,7 @@ class GuardianContract(unittest.TestCase):
         self.assertEqual(result['action'],'healthy')
         self.assertEqual(result['liveRevision'],'a'*64)
     def test_paused_and_busy_never_fetch_or_queue(self):
-        for job in [{**JOB,'enabled':False},{**JOB,'run_claim':{'owner':1}}]:
+        for job in [{**JOB,'enabled':False},{**JOB,'run_claim':{'owner':1}}, {**JOB,'running':True}, {**JOB,'pending_slot':NOW.isoformat()}, {**JOB,'state':'running'}]:
             api=FakeAPI(job)
             with tempfile.TemporaryDirectory() as folder:
                 root=Path(folder);rotation=root/'rotation.json';rotation.write_text(json.dumps(ROTATION))

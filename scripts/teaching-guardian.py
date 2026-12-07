@@ -22,7 +22,8 @@ ROTATION = HOME / 'cache/teaching-course-rotation.json'
 MAX_RECOVERIES = 2
 COOLDOWN = timedelta(hours=1)
 WIB = ZoneInfo('Asia/Jakarta')
-FATAL = re.compile(r'\[teaching-publication:(?:blocked|uncertain)\]|\b401\b|\b403\b|invalidated.*token|unauthorized|quota|usage.*limit|baseline.*\b(?:mismatch|changed)\b|out-of-turn|unrelated edits|scope conflict', re.I)
+FATAL = re.compile(r'\[teaching-publication:(?:blocked|uncertain)\]|\b(?:401|403|429)\b|invalidated.*token|unauthorized|quota|usage.*limit|baseline.*\b(?:mismatch|changed)\b|out-of-turn|unrelated edits|scope conflict', re.I)
+PUBLICATION = re.compile(r'\bgit\b|\bGitHub\b|\bVercel\b|\bdeploy(?:ment)?\b|\bpublication\b', re.I)
 RECOVERABLE = re.compile(r'\[teaching-publication:transient\]|HTTP 400|Bad Request|timeout|timed out|keyboard/tap|focus|preview|ECONN|connection|DNS|interrupted|worker.*(?:died|exit)', re.I)
 
 
@@ -46,8 +47,11 @@ def decide(job, rotation, state, now):
         return 'missing', 'Job pengajaran tidak ditemukan; tidak dibuat ulang secara diam-diam.'
     if not job.get('enabled') or job.get('state') in ('paused', 'cancelled', 'completed'):
         return 'paused', 'Pause/penonaktifan dihormati; guardian tidak mengaktifkan ulang.'
-    if job.get('fire_claim') or job.get('run_claim') or job.get('manual_run_at'):
+    if job.get('fire_claim') or job.get('run_claim') or job.get('manual_run_at') or job.get('running') or job.get('pending_slot') or job.get('state') == 'running':
         return 'busy', 'Run/antrean lain masih aktif; tidak membuat duplikasi.'
+    hold_until = instant(job.get('quota_hold_until'))
+    if hold_until and now < hold_until:
+        return 'quota_wait', 'Jendela kuota native belum berakhir; tidak fetch, memakai budget, atau mengantre ulang.'
     slot = slot_start(now)
     failed_at = instant(job.get('last_run_at'))
     missed = (not failed_at or failed_at < slot) and now - slot >= timedelta(minutes=30)
@@ -80,6 +84,8 @@ def decide(job, rotation, state, now):
         error = 'missed scheduled worker exit'
     if FATAL.search(error):
         return 'blocked', 'Autentikasi/kuota/baseline/scope perlu tindakan; tidak dibypass atau diulang terus.'
+    if PUBLICATION.search(error) and not re.search(r'\[teaching-publication:transient\]', error, re.I):
+        return 'blocked', 'Efek publikasi belum dipastikan transient; rekonsiliasi remote/live diperlukan sebelum retry.'
     if not RECOVERABLE.search(error):
         return 'blocked', 'Kegagalan belum terklasifikasi; perlu diagnosis, bukan retry buta.'
     return 'recover', 'Fresh recovery menginspeksi bukti/draft terlebih dahulu; bukan replay transaksi.'

@@ -42,6 +42,14 @@ class GuardianContract(unittest.TestCase):
     def test_recoverable_failures_classified(self):
         for error in ['HTTP 400 Bad Request','IASD S05 keyboard/tap target','preview timed out','worker died','IASD S05 focus failed; baseline unchanged']:
             self.assertEqual(self.decide({**JOB,'last_error':error}),'recover')
+    def test_only_verified_transient_publication_failures_are_recoverable(self):
+        self.assertEqual(self.decide({**JOB,'last_error':'[teaching-publication:transient] GitHub push not verified; retained commit'}),'recover')
+        for kind in ('blocked', 'uncertain'):
+            self.assertEqual(self.decide({**JOB,'last_error':f'[teaching-publication:{kind}] GitHub connection failed'}),'blocked')
+    def test_recovery_prompt_prohibits_new_authoring_for_retained_publication(self):
+        prompt = g.recovery_prompt('IASD', g.slot_start(NOW), 'a'*64)
+        self.assertIn('Do not author or select another lesson', prompt)
+        self.assertIn('retained commit', prompt)
     def test_auth_quota_scope_or_baseline_are_not_blindly_retried(self):
         for error in ['HTTP 401 invalidated token','quota usage limit','baseline hash changed','out-of-turn unrelated edits']:
             self.assertEqual(self.decide({**JOB,'last_error':error}),'blocked')

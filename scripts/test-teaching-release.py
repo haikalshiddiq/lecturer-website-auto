@@ -114,7 +114,7 @@ class RotationContract(unittest.TestCase):
                 self.assertEqual(r.release('IASD'), 0)
                 deploy.assert_not_called()
             self.assertEqual(git('ls-remote', 'origin', 'refs/heads/main').split()[0], expected)
-            self.assertEqual(json.loads(state.read_text())['nextCourse'], 'IASD')
+            self.assertEqual(state.read_text(), '{"nextCourse":"IASD"}')
 
     def test_manual_requires_an_explicit_selected_course(self):
         for args in [['--manual'], ['--manual', '--next-course']]:
@@ -166,6 +166,30 @@ class PublicationRecovery(unittest.TestCase):
         with patch.object(r.shared, 'run', return_value=result):
             with self.assertRaises(RuntimeError):
                 r.remote_head()
+
+    def test_process_timeout_still_reads_back_lost_push_ack(self):
+        observations = ['b'*40, 'a'*40]
+        def run(command, **kwargs):
+            if command == 'git rev-parse HEAD':
+                return subprocess.CompletedProcess(command, 0, 'a'*40)
+            if command.startswith('git ls-remote'):
+                return subprocess.CompletedProcess(command, 0, observations.pop(0)+'\trefs/heads/main\n')
+            if command.startswith('git push'):
+                raise RuntimeError('Command timed out after 240s: git push origin HEAD:main')
+            raise AssertionError(command)
+        with patch.object(r.shared, 'run', side_effect=run):
+            self.assertEqual(r.ensure_source_published(), 'a'*40)
+
+    def test_exhausted_transient_push_has_safe_recovery_marker(self):
+        def run(command, **kwargs):
+            if command == 'git rev-parse HEAD':
+                return subprocess.CompletedProcess(command, 0, 'a'*40)
+            if command.startswith('git ls-remote'):
+                return subprocess.CompletedProcess(command, 0, 'b'*40+'\trefs/heads/main\n')
+            return subprocess.CompletedProcess(command, 1, 'connection reset')
+        with patch.object(r.shared, 'run', side_effect=run):
+            with self.assertRaisesRegex(RuntimeError, r'\[teaching-publication:transient\]'):
+                r.ensure_source_published()
 
     def test_ahead_commits_cannot_ship_unrelated_or_sibling_changes(self):
         def run(command, **kwargs):

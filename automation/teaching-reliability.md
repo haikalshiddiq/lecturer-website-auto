@@ -17,6 +17,9 @@
 - Do not rearm a user pause, replay a delivery failure, change provider credentials, override quota/auth failures, bypass a baseline/scope error, or loop over unclassified errors.
 - Never queue a second lesson when a verified release already exists in the slot. If live revision disagrees with the rotation checkpoint, stop for publication review: a failed response may follow a successful external write.
 - A queued recovery is not a successful repair or publication. Only the scoped maintainer plus exact production read-back establish a release. The guardian never edits source lessons, advances rotation or invents replacement content.
+- The release command reconciles a clean retained local commit without assuming a clean worktree means push success. It scope-checks ahead commits, rejects divergence or a dirty remote mismatch, runs all gates, and verifies the exact GitHub `main` SHA before any deployment. A lost push acknowledgement, including a process deadline, is read back before one bounded transient retry. Permission/protection/race failures stop; an unavailable remote read-back is uncertain, not success.
+- Only the sanitized `[teaching-publication:transient]` failure marker admits publication recovery; `blocked` and `uncertain` markers stop even if their text mentions a connection failure. Recovery of a retained commit/pending publication must rerun the existing scoped maintainer, never select or author another lesson. A live/checkpoint mismatch still requires explicit reconciliation rather than replaying a successful external write.
+- Healthy/published guardian decisions read the actual live checkpoint too; scheduler `ok` alone is not publication evidence. No-change release runs preserve the rotation file byte-for-byte.
 - Native Hermes already retries truly pre-model network failures and respects provider usage windows. Do not duplicate those mechanisms or erase update/drain fences.
 
 ## Recovery procedure for the authoring agent

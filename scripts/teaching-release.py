@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import shlex
 import shutil
+import subprocess
 import sys
 
 import importlib.util
@@ -219,10 +220,13 @@ def reconcile_source(course: str, bootstrap: bool = False, manual: bool = False)
 
 
 def remote_head() -> str:
-    result = shared.run('git ls-remote origin refs/heads/main', timeout=120, check=False)
+    try:
+        result = shared.run('git ls-remote origin refs/heads/main', timeout=120, check=False)
+    except RuntimeError:
+        raise RuntimeError('[teaching-publication:uncertain] GitHub main read-back unavailable; no deployment or rotation change') from None
     fields = result.stdout.split()
     if result.returncode != 0 or len(fields) != 2 or fields[1] != 'refs/heads/main' or not re.fullmatch(r'[0-9a-f]{40,64}', fields[0]):
-        raise RuntimeError('GitHub main could not be verified; no deployment or rotation change')
+        raise RuntimeError('[teaching-publication:uncertain] GitHub main could not be verified; no deployment or rotation change')
     return fields[0]
 
 
@@ -232,7 +236,11 @@ def ensure_source_published() -> str:
     if previous == head:
         return head
     for attempt in range(2):
-        result = shared.run('git push origin HEAD:main', timeout=240, check=False)
+        try:
+            result = shared.run('git push origin HEAD:main', timeout=240, check=False)
+        except RuntimeError as error:
+            # The helper raises on process deadlines even with check=False. Read back before deciding to retry.
+            result = subprocess.CompletedProcess('git push', 1, str(error))
         observed = remote_head()
         if observed == head:
             return head
@@ -240,7 +248,8 @@ def ensure_source_published() -> str:
         transient = re.search(r'timed out|timeout|could not resolve|connection (?:reset|closed)|remote end hung up|HTTP 50[234]|TLS connection', result.stdout, re.I)
         fatal = re.search(r'permission denied|authentication failed|repository not found|non-fast-forward|fetch first|protected branch|GH0[0-9]+', result.stdout, re.I)
         if result.returncode == 0 or observed != previous or fatal or not transient or attempt:
-            raise RuntimeError('GitHub push not verified; retained commit ' + head + '. No deployment or rotation change')
+            kind = 'transient' if transient and not fatal and observed == previous and result.returncode else 'blocked'
+            raise RuntimeError(f'[teaching-publication:{kind}] GitHub push not verified; retained commit ' + head + '. No deployment or rotation change')
     raise RuntimeError('GitHub push recovery exhausted')
 
 
@@ -249,6 +258,7 @@ def release(course: str, bootstrap: bool = False, manual: bool = False) -> int:
         raise RuntimeError('Bootstrap and an explicit manual refinement are different release contracts')
     verify_governance()
     state = json.loads(STATE.read_text()) if STATE.exists() else {'version': 1, 'nextCourse': 'IASD', 'successfulRefinements': 0}
+    original_state = state
     if not bootstrap and not manual and course != next_course(state):
         raise RuntimeError('Requested course differs from next successful-release turn')
     reconcile_source(course, bootstrap, manual)
@@ -280,7 +290,7 @@ def release(course: str, bootstrap: bool = False, manual: bool = False) -> int:
         state = {**state, 'nextCourse': 'IASD', 'bootstrapRevision': payload['revision']}
     elif not manual:
         state = advance_state(state, course, payload['revision'], meaningful)
-    if not manual:
+    if not manual and state != original_state:
         STATE.parent.mkdir(parents=True, exist_ok=True)
         temp = STATE.with_suffix('.tmp')
         temp.write_text(json.dumps(state, indent=2) + '\n')

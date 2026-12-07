@@ -22,8 +22,8 @@ ROTATION = HOME / 'cache/teaching-course-rotation.json'
 MAX_RECOVERIES = 2
 COOLDOWN = timedelta(hours=1)
 WIB = ZoneInfo('Asia/Jakarta')
-FATAL = re.compile(r'\b401\b|\b403\b|invalidated.*token|unauthorized|quota|usage.*limit|baseline.*\b(?:mismatch|changed)\b|out-of-turn|unrelated edits|scope conflict', re.I)
-RECOVERABLE = re.compile(r'HTTP 400|Bad Request|timeout|timed out|keyboard/tap|focus|preview|ECONN|connection|DNS|interrupted|worker.*(?:died|exit)', re.I)
+FATAL = re.compile(r'\[teaching-publication:(?:blocked|uncertain)\]|\b401\b|\b403\b|invalidated.*token|unauthorized|quota|usage.*limit|baseline.*\b(?:mismatch|changed)\b|out-of-turn|unrelated edits|scope conflict', re.I)
+RECOVERABLE = re.compile(r'\[teaching-publication:transient\]|HTTP 400|Bad Request|timeout|timed out|keyboard/tap|focus|preview|ECONN|connection|DNS|interrupted|worker.*(?:died|exit)', re.I)
 
 
 def instant(value):
@@ -87,6 +87,7 @@ def decide(job, rotation, state, now):
 
 def recovery_prompt(course, slot, revision):
     return f'''RECOVERY ONLY, guardian slot {slot.isoformat()}. Expected next course: {course}. Observed live revision: {revision}.
+If a retained commit or pending publication exists, resume only that exact publication with the original scoped maintainer and all gates. Do not author or select another lesson to recover a push/deploy failure. A clean worktree does not prove the commit reached GitHub. Check origin/main and the live revision first; if live already changed without a matching rotation checkpoint, stop for publication review, never replay or guess a rotation update.
 This is NOT permission to publish a second lesson, bypass a gate, or reset/stash a draft. Read automation/teaching-reliability.md first. Confirm next-course still equals {course}; if it changed or this slot already has a verified release, stop without authoring. Inspect git status, retained failure evidence and exact live manifest BEFORE acting. Recover an existing draft before selecting new material. A previous model call may already have written, committed or deployed; reconcile actual effects instead of blindly replaying them. Recoverable provider HTTP400 has an UNKNOWN cause: a fresh context is mitigation, not proof the provider is repaired. For failing tests load superior-debugging and superior-testing; for scheduler/provider issues load hermes-agent and superior-reliability. Use hicall-work-quality and existing antislop DURING / REA evidence defaults. Diagnose each focus/outline/44px assertion independently. No sleep/retry/timeout inflation to hide a genuine assertion failure. Repair only a proven in-scope defect; otherwise retain draft and report blocked. Preserve original baselines, grading, learner state, schedule and successful-release rotation. Use only the original scoped release command, never --manual or --bootstrap in this recovery. At most one selected-course refinement; all original gates and exact live read-back remain mandatory. A service outage may require an honest no-publication report. Never print old content as a new lesson.'''
 
 

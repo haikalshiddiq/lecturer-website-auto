@@ -188,6 +188,14 @@ def isolated_publish_worktree(include_commit=None):
         if include_commit:
             run(["git", "cherry-pick", include_commit], check=True)
         yield worktree
+    except Exception:
+        recovery_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S") + f"-{os.getpid()}"
+        recovery = SOURCE_REPO / "apps/indonesia-intelligence-dashboard/artifacts/recovery" / recovery_id
+        snapshot_generated_data(recovery)
+        ref = f"refs/heads/dashboard-recovery/{recovery_id}"
+        run(["git", "update-ref", ref, "HEAD"], check=True)
+        print(f"Failed release preserved: {ref}; generated payloads: {recovery}", file=sys.stderr)
+        raise
     finally:
         artifacts = APP / "artifacts"
         if artifacts.is_dir():
@@ -199,7 +207,7 @@ def isolated_publish_worktree(include_commit=None):
 
 
 def snapshot_generated_data(destination: Path, paths=GENERATED_PATHS):
-    """Copy generated payloads outside Git before any destructive reconciliation."""
+    """Retain failed release data outside the disposable publish worktree."""
     destination.mkdir(parents=True, exist_ok=True)
     for relative in paths:
         source = REPO / relative
@@ -209,19 +217,6 @@ def snapshot_generated_data(destination: Path, paths=GENERATED_PATHS):
         elif source.is_file():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
-
-
-def restore_generated_data(source: Path, paths=GENERATED_PATHS):
-    for relative in paths:
-        saved = source / relative
-        target = REPO / relative
-        if saved.is_dir():
-            if target.exists():
-                shutil.rmtree(target)
-            shutil.copytree(saved, target)
-        elif saved.is_file():
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(saved, target)
 
 
 def npm_ci_self_heal():
@@ -358,9 +353,14 @@ def run_impeccable_pwa_gate():
         raise RuntimeError("Service worker is missing versioning, hashed warming, canonical data keys, or offline fallback")
 
 
-def fetch(url: str, timeout=25) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml,application/xml,text/xml,*/*"})
+def fetch(url: str, timeout=25, *, revalidate=False) -> bytes:
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/rss+xml,application/xml,text/xml,*/*"}
+    if revalidate:
+        headers.update({"Cache-Control": "no-cache", "Pragma": "no-cache"})
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as r:
+        if revalidate and (r.status != 200 or r.geturl() != url):
+            raise RuntimeError("Live verification requires HTTP 200 at the exact canonical URL")
         return r.read(1_500_000)
 
 
@@ -685,43 +685,44 @@ def commit_generated_data(paths=GENERATED_PATHS):
     return True
 
 
-def bounded_reconcile_push(paths=GENERATED_PATHS, verify_after_restore=build_app, max_attempts=3):
-    """Push with bounded fetch/rebase recovery while preserving generated payloads."""
+def bounded_reconcile_push(paths=GENERATED_PATHS, verify_after_restore=build_app, max_attempts=3,
+                           generated_paths=GENERATED_PATHS):
+    """Merge concurrent changes without resetting history or overwriting source conflicts."""
+    if not 1 <= max_attempts <= 3:
+        raise ValueError("Git push recovery requires 1-3 bounded attempts")
+    dirty = run(["git", "status", "--porcelain"], check=True).stdout.strip()
+    if dirty:
+        raise RuntimeError("Refusing Git recovery with uncommitted edits; source and payload preserved")
+    allowed = tuple(Path(path) for path in generated_paths)
     errors = []
     for attempt in range(1, max_attempts + 1):
         push = run(["git", "push", "origin", "HEAD:main"], timeout=240)
         if push.returncode == 0:
             return attempt
         errors.append(f"push {attempt}: {(push.stderr or push.stdout)[-700:]}")
+        if attempt == max_attempts:
+            break
         fetch = run(["git", "fetch", "origin", "main"], timeout=180)
         if fetch.returncode != 0:
             errors.append(f"fetch {attempt}: {(fetch.stderr or fetch.stdout)[-700:]}")
             continue
-        with tempfile.TemporaryDirectory(prefix="indonesia-reconcile-") as backup_dir:
-            backup = Path(backup_dir)
-            snapshot_generated_data(backup, paths)
-            rebase = run(["git", "rebase", "origin/main"], timeout=240)
-            if rebase.returncode == 0:
-                continue
-            errors.append(f"rebase {attempt}: {(rebase.stderr or rebase.stdout)[-700:]}")
-            run(["git", "rebase", "--abort"], timeout=60)
-            reset = run(["git", "reset", "--hard", "origin/main"], timeout=90)
-            if reset.returncode != 0:
-                raise RuntimeError(
-                    "Git reconciliation could not reset isolated worktree: "
-                    + (reset.stderr or reset.stdout)[-1000:]
-                )
-            restore_generated_data(backup, paths)
-            if verify_after_restore:
-                verify_after_restore()
-            run(["git", "add", *map(str, paths)], timeout=60, check=True)
-            if run(["git", "diff", "--cached", "--quiet"], timeout=30).returncode == 0:
-                return attempt
-            run(
-                ["git", "commit", "-m", "chore: refresh Indonesia intelligence dashboard data"],
-                timeout=180,
-                check=True,
-            )
+        local_sha = run(["git", "rev-parse", "HEAD"], check=True).stdout.strip()
+        merge = run(["git", "merge", "--no-edit", "origin/main"], timeout=240)
+        if merge.returncode != 0:
+            conflicts = run(["git", "diff", "--name-only", "--diff-filter=U", "-z"], check=True).stdout.rstrip("\0").split("\0")
+            conflicts = [path for path in conflicts if path]
+            unsafe = [path for path in conflicts
+                      if not any(Path(path) == base or base in Path(path).parents for base in allowed)]
+            if not conflicts or unsafe:
+                run(["git", "merge", "--abort"], timeout=60, check=True)
+                raise RuntimeError("Git recovery stopped at source conflict; local commits preserved: "
+                                   + ", ".join(unsafe or ["merge failed without resolvable payload conflicts"]))
+            # Resolve only generated-file conflicts. Never replace whole archive directories
+            # or discard the source commit included in this release.
+            run(["git", "restore", f"--source={local_sha}", "--staged", "--worktree", "--", *conflicts], check=True)
+            run(["git", "commit", "--no-edit"], timeout=180, check=True)
+        if verify_after_restore:
+            verify_after_restore()
     raise RuntimeError(
         f"Git push remained broken after {max_attempts} bounded reconciliation attempts; "
         + " | ".join(errors)[-2400:]
@@ -860,6 +861,9 @@ def ensure_github_release():
         )
     if "completed/failure" not in detail:
         return False, f"GitHub Actions not confirmed for {sha}: {detail}; no duplicate publication triggered"
+    transient = ("timed out", "timeout", "502", "503", "rate limit", "network", "connection reset", "temporarily unavailable", "internal server error")
+    if not any(marker in detail.lower() for marker in transient):
+        return False, f"GitHub Actions failed without evidence of a transient error; retry skipped: {detail}"
     retry_sha = trigger_cicd_retry(detail)
     ok2, detail2 = wait_github_release(retry_sha)
     if ok2:
@@ -871,24 +875,40 @@ def payload_digest(payload):
     return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
 
 
-def verify_live(payload, attempts=18, delay=10):
+def verify_live(payload, attempts=18, delay=10, filename="news.json"):
     """Verify business success, not merely git push / scheduler success."""
-    url = "https://indonesia-intelligence-dashboard.pages.dev/data/news.json"
+    if not isinstance(payload, dict) or not payload.get("generatedAt"):
+        raise RuntimeError("Expected release payload is missing its generation timestamp")
+    if filename not in ("news.json", "weekly.json"):
+        raise ValueError("Only daily and weekly release payloads may be verified")
+    url = "https://indonesia-intelligence-dashboard.pages.dev/data/" + filename
     expected = payload.get("generatedAt")
     expected_count = len(payload.get("items", []))
     last_seen = "unavailable"
     for attempt in range(1, attempts + 1):
         try:
-            cache_bust = urllib.parse.urlencode({"generatedAt": expected, "attempt": attempt})
-            live = json.loads(fetch(f"{url}?{cache_bust}", timeout=25).decode("utf-8"))
+            live = json.loads(fetch(url, timeout=25, revalidate=True).decode("utf-8"))
             last_seen = live.get("generatedAt", "missing")
             if payload_digest(live) == payload_digest(payload):
-                return f"Live verified: {expected}, {expected_count} items; SHA-256 {payload_digest(payload)}"
+                return f"Live verified {filename}: {expected}, {expected_count} items; SHA-256 {payload_digest(payload)}"
         except Exception as e:
             last_seen = f"{type(e).__name__}: {e}"
+        print(f"Live probe {filename} {attempt}/{attempts}: expected={expected}, observed={last_seen}", file=sys.stderr)
         if attempt < attempts:
             time.sleep(delay)
     raise RuntimeError(f"CI/CD push completed but live dashboard remained stale; expected={expected}, last_seen={last_seen}")
+
+
+def verify_live_release_files(directory=None):
+    """CI entry point verifies complete daily and weekly JSON on the normal origin."""
+    directory = Path(directory) if directory else Path.cwd() / "public/data"
+    for filename in ("news.json", "weekly.json"):
+        payload = json.loads((directory / filename).read_text(encoding="utf-8"))
+        print(verify_live(payload, filename=filename))
+    route = "https://indonesia-intelligence-dashboard.pages.dev/weekly/"
+    if b"Weekly Indonesia Intelligence" not in fetch(route, timeout=25, revalidate=True):
+        raise RuntimeError("Production weekly page did not expose the expected title")
+    print("Live weekly page verified at the canonical origin")
 
 
 def finish_release(payload):
@@ -901,6 +921,8 @@ def finish_release(payload):
         return [f"Workflow unconfirmed: {detail}", live]
     except RuntimeError:
         pass
+    if "GitHub Actions not confirmed" in detail:
+        raise RuntimeError(f"Release pending or workflow unavailable; direct publish skipped to avoid a competing deployment: {detail}")
     deployed, fallback = direct_deploy_if_possible()
     if deployed:
         return [f"Workflow unconfirmed: {detail}", fallback, verify_live(payload)]
@@ -1003,6 +1025,7 @@ def reconciliation_self_test():
                     raise RuntimeError("Generated payload changed during reconciliation")
             attempts = bounded_reconcile_push(
                 paths=(Path("generated.json"),),
+                generated_paths=(Path("generated.json"),),
                 verify_after_restore=verify_preserved,
                 max_attempts=3,
             )
@@ -1042,6 +1065,9 @@ def publish(include_commit=None):
 
 
 def main():
+    if sys.argv[1:] == ["--verify-live"]:
+        verify_live_release_files()
+        return
     if len(sys.argv) == 3 and sys.argv[1] == "--include-commit":
         publish(include_commit=sys.argv[2])
         return
@@ -1052,7 +1078,7 @@ def main():
         reconciliation_self_test()
         return
     if sys.argv[1:]:
-        raise RuntimeError("Usage: indonesia_hot_news_dashboard.py [--release-gate|--self-test-git-reconciliation|--include-commit SHA]")
+        raise RuntimeError("Usage: indonesia_hot_news_dashboard.py [--verify-live|--release-gate|--self-test-git-reconciliation|--include-commit SHA]")
     publish()
 
 

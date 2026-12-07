@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import tempfile
 import unittest
 from datetime import datetime, timedelta
 from unittest.mock import patch
@@ -81,6 +82,68 @@ class NewsContract(unittest.TestCase):
 
 
 class ReleaseContract(unittest.TestCase):
+    def test_missing_expected_timestamp_blocks_before_any_request(self):
+        with patch.object(p, "fetch") as fetch:
+            with self.assertRaisesRegex(RuntimeError, "generation timestamp"):
+                p.verify_live({}, attempts=1, delay=0)
+        fetch.assert_not_called()
+
+    def test_weekly_same_period_different_content_is_not_a_verified_release(self):
+        payload = {"generatedAt": "2026-12-06T11:21:46+07:00", "period": {"end": "2026-12-06"}, "headline": "new"}
+        old = {**payload, "headline": "old"}
+        with patch.object(p, "fetch", return_value=json.dumps(old).encode()) as fetch:
+            with self.assertRaises(RuntimeError):
+                p.verify_live(payload, filename="weekly.json", attempts=1, delay=0)
+        self.assertEqual(fetch.call_args.args[0], "https://indonesia-intelligence-dashboard.pages.dev/data/weekly.json")
+
+    def test_ci_verifies_both_complete_payloads_and_weekly_page(self):
+        scratch = Path(tempfile.gettempdir())
+        with tempfile.TemporaryDirectory(dir=scratch) as directory:
+            root = Path(directory)
+            payload = {"generatedAt": "2026-12-06T11:21:46+07:00", "items": []}
+            for filename in ("news.json", "weekly.json"):
+                (root / filename).write_text(json.dumps(payload))
+            with patch.object(p, "fetch", side_effect=[json.dumps(payload).encode(), json.dumps(payload).encode(), b"Weekly Indonesia Intelligence"]) as fetch, contextlib.redirect_stdout(io.StringIO()):
+                p.verify_live_release_files(root)
+            self.assertEqual([call.args[0] for call in fetch.call_args_list], [
+                "https://indonesia-intelligence-dashboard.pages.dev/data/news.json",
+                "https://indonesia-intelligence-dashboard.pages.dev/data/weekly.json",
+                "https://indonesia-intelligence-dashboard.pages.dev/weekly/",
+            ])
+
+    def test_git_push_retry_budget_is_hard_and_does_not_merge_after_last_failure(self):
+        def command(cmd, **kwargs):
+            code = 1 if cmd[:2] == ["git", "push"] else 0
+            output = "a" * 40 if cmd[1] == "rev-parse" else ""
+            return subprocess.CompletedProcess(cmd, code, output, "network failure" if code else "")
+        with patch.object(p, "run", side_effect=command) as run, patch.object(p, "build_app"):
+            with self.assertRaisesRegex(RuntimeError, "3 bounded"):
+                p.bounded_reconcile_push(verify_after_restore=None)
+        self.assertEqual(sum(call.args[0][:2] == ["git", "push"] for call in run.call_args_list), 3)
+        self.assertEqual(sum(call.args[0][:2] == ["git", "merge"] for call in run.call_args_list), 2)
+        self.assertFalse(any("reset" in call.args[0] for call in run.call_args_list))
+
+    def test_failed_source_gate_does_not_create_retry_commit(self):
+        with patch.object(p, "run", return_value=subprocess.CompletedProcess([], 0, "a" * 40, "")), patch.object(p, "wait_github_release", return_value=(False, "completed/failure Validate dashboard data contract")), patch.object(p, "trigger_cicd_retry") as retry:
+            ok, detail = p.ensure_github_release()
+        self.assertFalse(ok)
+        retry.assert_not_called()
+        self.assertIn("retry skipped", detail)
+
+    def test_transient_failure_gets_only_one_retry(self):
+        with patch.object(p, "run", return_value=subprocess.CompletedProcess([], 0, "a" * 40, "")), patch.object(p, "wait_github_release", side_effect=[(False, "completed/failure network timeout"), (False, "completed/failure network timeout")]) as wait, patch.object(p, "trigger_cicd_retry", return_value="b" * 40) as retry:
+            ok, detail = p.ensure_github_release()
+        self.assertFalse(ok)
+        self.assertEqual(wait.call_count, 2)
+        retry.assert_called_once()
+        self.assertIn("one bounded", detail)
+
+    def test_pending_workflow_cannot_start_competing_direct_deploy(self):
+        with patch.object(p, "ensure_github_release", return_value=(False, "GitHub Actions not confirmed: in_progress")), patch.object(p, "verify_live", side_effect=RuntimeError("stale")), patch.object(p, "direct_deploy_if_possible") as direct:
+            with self.assertRaisesRegex(RuntimeError, "competing deployment"):
+                p.finish_release({})
+        direct.assert_not_called()
+
     def test_pending_workflow_never_creates_retry_commit(self):
         with patch.object(p, "run", return_value=subprocess.CompletedProcess([], 0, "a" * 40, "")), patch.object(p, "wait_github_release", return_value=(False, "run 123 in_progress/None")), patch.object(p, "trigger_cicd_retry") as retry:
             ok, detail = p.ensure_github_release()
@@ -105,6 +168,59 @@ class ReleaseContract(unittest.TestCase):
         payload = {"generatedAt": "2026-11-04T07:00:00+07:00", "items": [{"title": "correct"}]}
         with patch.object(p, "fetch", return_value=json.dumps(payload).encode()):
             self.assertIn("SHA-256", p.verify_live(payload, attempts=1, delay=0))
+
+    def test_live_verification_checks_normal_origin_not_cache_busted_variant(self):
+        payload = {"generatedAt": "2026-12-06T07:00:20+07:00", "items": []}
+        canonical = "https://indonesia-intelligence-dashboard.pages.dev/data/news.json"
+        def edge(url, **kwargs):
+            # A fresh query-key response must not hide stale normal-origin data.
+            value = payload if "?" in url else {**payload, "generatedAt": "old"}
+            return json.dumps(value).encode()
+        with patch.object(p, "fetch", side_effect=edge) as fetch:
+            with self.assertRaises(RuntimeError):
+                p.verify_live(payload, attempts=1, delay=0)
+        self.assertEqual(fetch.call_args.args[0], canonical)
+
+    def test_normal_origin_convergence_is_bounded(self):
+        payload = {"generatedAt": "2026-12-06T07:00:20+07:00", "items": []}
+        old = json.dumps({**payload, "generatedAt": "old"}).encode()
+        fresh = json.dumps(payload).encode()
+        with patch.object(p, "fetch", side_effect=[old, fresh]) as fetch:
+            self.assertIn("Live verified", p.verify_live(payload, attempts=2, delay=0))
+        self.assertEqual(fetch.call_count, 2)
+        self.assertTrue(all("?" not in call.args[0] for call in fetch.call_args_list))
+
+    def test_transient_live_read_failure_can_converge(self):
+        payload = {"generatedAt": "2026-12-06T07:00:20+07:00", "items": []}
+        with patch.object(p, "fetch", side_effect=[TimeoutError("transient"), json.dumps(payload).encode()]):
+            self.assertIn("Live verified", p.verify_live(payload, attempts=2, delay=0))
+
+    def test_live_read_requires_http_200_on_the_exact_url(self):
+        from unittest.mock import MagicMock
+        url = "https://indonesia-intelligence-dashboard.pages.dev/data/news.json"
+        for status, final in [(200, "https://login.example.org/"), (200, url + "?fresh=1"), (503, url)]:
+            with self.subTest(status=status, final=final):
+                response = MagicMock()
+                response.__enter__.return_value = response
+                response.status = status
+                response.geturl.return_value = final
+                with patch.object(p.urllib.request, "urlopen", return_value=response):
+                    with self.assertRaises(RuntimeError):
+                        p.fetch(url, revalidate=True)
+
+    def test_live_read_requests_revalidation_without_changing_url(self):
+        from unittest.mock import MagicMock
+        url = "https://indonesia-intelligence-dashboard.pages.dev/data/news.json"
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.status = 200
+        response.geturl.return_value = url
+        response.read.return_value = b"{}"
+        with patch.object(p.urllib.request, "urlopen", return_value=response) as opened:
+            self.assertEqual(p.fetch(url, revalidate=True), b"{}")
+        request = opened.call_args.args[0]
+        self.assertEqual(request.full_url, url)
+        self.assertEqual(request.get_header("Cache-control"), "no-cache")
 
     def test_success_never_calls_direct_deploy(self):
         with patch.object(p, "ensure_github_release", return_value=(True, "Actions success")), patch.object(p, "verify_live", return_value="Live exact"), patch.object(p, "direct_deploy_if_possible") as direct:

@@ -169,14 +169,21 @@ function s15Scenario(s){
   return {trace,scope,next,expected:cases[trace],signature:[trace,scope,next].join(':')};
 }
 function s14Scenario(s){
-  const trace=pick(s,'s14Trace','stale',['stale','boundary','pending','coherent']),verdict=pick(s,'s14Verdict','ready',['revise','confirm','ready']),next=pick(s,'s14Next','review',['version','boundary','approval','review']);
+  const trace=pick(s,'s14Trace','stale',['stale','boundary','pending','coherent','gap']),verdict=pick(s,'s14Verdict','ready',['revise','confirm','ready']),next=pick(s,'s14Next','review',['version','boundary','approval','review']);
   const cases={
     stale:{verdict:'revise',next:'version',test:'TC-RES-v1: aktif pada 10, kedaluwarsa pada 15',guard:'ST-RES-v2: elapsed >= 10',approval:'Diasumsikan tercatat',reason:'A: TC-RES-v1 tertinggal dari FR01-RES-v2. Revisi hubungan dan isi expected result menjadi 9 aktif, 10/11 kedaluwarsa; bukan hanya mengganti nama file. Pertahankan histori v1 dan telusuri test kembali ke kebutuhan/sumber.'},
     boundary:{verdict:'revise',next:'boundary',test:'TC-RES-v2: 9 aktif, 10/11 kedaluwarsa',guard:'ST-RES-v2: elapsed > 10',approval:'Diasumsikan tercatat',reason:'B: versi sama tetapi guard > 10 masih aktif tepat menit 10, bertentangan dengan FR dan TC yang memakai >= 10. Koreksi isi guard, periksa dampak lalu review test batas. Suffix v2 tidak membuktikan kesamaan makna.'},
     pending:{verdict:'confirm',next:'approval',test:'TC-RES-v2 kandidat: 9 aktif, 10/11 kedaluwarsa',guard:'ST-RES-v2 kandidat: elapsed >= 10',approval:'CR-14 masih usulan',reason:'C: isi kandidat konsisten tetapi keputusan pemilik belum ada. Tahan penetapan baseline, minta persetujuan berwenang dan catat status/owner. Centang atau versi sama tidak mengesahkan usulan.'},
-    coherent:{verdict:'ready',next:'review',test:'TC-RES-v2: 9 aktif, 10/11 kedaluwarsa',guard:'ST-RES-v2: elapsed >= 10',approval:'Diasumsikan tercatat',reason:'D: versi dan isi konsisten pada batas yang diuji dalam walkthrough; ajukan paket untuk review baseline dengan owner dan change log. Ini belum actual result tes backend atau bukti aplikasi siap produksi. Reservasi lama masih membutuhkan keputusan tersendiri.'}
+    coherent:{verdict:'ready',next:'review',test:'TC-RES-v2: 9 aktif, 10/11 kedaluwarsa',guard:'ST-RES-v2: elapsed >= 10',approval:'Diasumsikan tercatat',reason:'D: versi dan isi konsisten pada batas yang diuji dalam walkthrough; ajukan paket untuk review baseline dengan owner dan change log. Ini belum actual result tes backend atau bukti aplikasi siap produksi. Reservasi lama masih membutuhkan keputusan tersendiri.'},
+    gap:{verdict:'revise',next:'boundary',test:'TC-RES-v2: hanya 9 aktif dan 11 kedaluwarsa; titik 10 belum dicakup',guard:'ST-RES-v2: elapsed > 10',approval:'Diasumsikan tercatat',reason:'E: dua titik 9/11 cocok dalam evaluasi rumus kelas, tetapi tepat 10 tidak dicakup TC. Guard > 10 memberi aktif pada 10, berbeda dari FR >= 10. Tambahkan TC tepat batas dengan expected dari FR, koreksi guard lalu review jejak dua arah. Jangan menyalin hasil model yang cacat sebagai expected. Dua titik cocok bukan bukti semua batas benar; actual backend belum diuji.'}
   };
-  return {trace,verdict,next,expected:cases[trace],signature:[trace,verdict,next].join(':')};
+  const strict=trace==='boundary'||trace==='gap';
+  const boundaryRows=[9,10,11].map(minute=>{
+    const expected=minute>=10?'Kedaluwarsa':'Aktif',model=(strict?minute>10:minute>=10)?'Kedaluwarsa':'Aktif';
+    const coverage=trace==='stale'?(minute===10?'v1: aktif; acuan lama':'Tidak dirinci pada kartu A'):trace==='gap'&&minute===10?'Belum dicakup TC':'Dicakup TC kandidat';
+    return [String(minute),expected,model,model===expected?'Cocok':'Berbeda',coverage];
+  });
+  return {trace,verdict,next,expected:cases[trace],boundaryRows,signature:[trace,verdict,next].join(':')};
 }
 function s13Scenario(s){
   const trace=pick(s,'s13Trace','assisted',['assisted','independent','repeat','misunderstood']),finding=pick(s,'s13Finding','universal',['assisted','independent','universal','incomplete']),next=pick(s,'s13Next','retain',['revise','retain','isolate']);
@@ -304,11 +311,12 @@ if(type==='review'&&view===15&&supplements[15]){
 if(type==='trace'&&view===14&&supplements[14]){
   const x=s14Scenario(s),correct=x.verdict===x.expected.verdict&&x.next===x.expected.next;
   controls+=`<details data-iasd-version-audit ${$('#sim-controls [data-iasd-version-audit]')?.open||Object.keys(s).some(k=>k.startsWith('s14'))?'open':''}><summary>Latihan audit versi dan isi SRS</summary><p class="small">Asumsi CR-14: reservasi baru 15 menjadi 10 menit, AwaitingPayment tanpa pembayaran terverifikasi. Kartu terpisah dari checkbox dampak dasar; bukan timer transaksi.</p>`
-    +selectControl('s14Trace','Kartu paket audit',[['stale','A: test masih v1'],['boundary','B: v2 tetapi guard berbeda'],['pending','C: konsisten, belum disetujui'],['coherent','D: konsisten untuk review']],x.trace)
+    +selectControl('s14Trace','Kartu paket audit',[['stale','A: test masih v1'],['boundary','B: v2 tetapi guard berbeda'],['pending','C: konsisten, belum disetujui'],['coherent','D: konsisten untuk review'],['gap','E: 9/11 cocok, titik 10 belum dicakup']],x.trace)
     +selectControl('s14Verdict','Prediksi status paket',[['revise','Tahan untuk revisi isi/jejak'],['confirm','Tahan untuk keputusan berwenang'],['ready','Layak diajukan untuk review baseline']],x.verdict)
     +selectControl('s14Next','Tindakan utama menurut acuan',[['version','Revisi hubungan versi dan isi test'],['boundary','Koreksi guard dan uji batas'],['approval','Minta keputusan, catat status/owner'],['review','Ajukan review dengan change log/batas bukti']],x.next)
     +simButton('s14review','Periksa versi dan isi')+'</details>';
   viz+=`<section data-iasd-s14-proof><h3>Buka isi jejak CR-14</h3><p class="small">Asumsi kelas, bukan persetujuan atau hasil eksekusi nyata. FR01-RES-v2: kedaluwarsa saat elapsed >= 10 menit. BPMN/UI/API v2 mengikuti batas itu pada semua kartu.</p>${table(['Artefak/bukti','Isi kartu'],[['Model state',x.expected.guard],['Test, expected result',x.expected.test],['Keputusan pemilik',x.expected.approval],['Tidak direvisi, setelah ditinjau','Harga historis OrderItem; waktu kunci diasumsikan tetap']])}</section>`;
+  viz+=`<details data-iasd-s14-boundary ${$('#sim-viz [data-iasd-s14-boundary]')?.open?'open':''}><summary>Bandingkan acuan, model dan cakupan test</summary><p class="small">Evaluasi rumus kelas pada 9/10/11 menit, bukan actual result backend. Acuan selalu FR >= 10; kolom model dihitung dari guard kartu. Cocok pada baris ini berbeda dari cakupan TC, persetujuan dan tes nyata. C kandidat belum disetujui.</p>${table(['Menit','Acuan FR','Hasil guard model','Perbandingan','Cakupan pada kartu'],x.boundaryRows)}<p class="small">B dan E sama-sama berbeda tepat 10, tetapi hanya E menghilangkan titik itu dari TC. A masih memakai acuan test lama. Jangan mengganti expected agar mengikuti model yang salah.</p></details>`;
   viz+=s.s14Reviewed===x.signature?`<div data-iasd-s14-feedback>${feedback(`<b>${correct?'Audit dan tindak lanjut tepat.':'Buka isi artefak, bukan hanya sel.'}</b><p>${esc(x.expected.reason)}</p><p>Jejak dua arah FR ke test dan test ke FR/sumber wajib dapat dibuka. Walkthrough ini bukan bukti eksekusi backend, scheduler atau persetujuan nyata.</p>`,correct?'':'warn')}</div>`:'<p data-iasd-s14-prediction>Prediksi belum diperiksa untuk paket ini. Tentukan status dan tindakan, lalu Periksa versi dan isi.</p>';
 }
 if(type==='prototype'&&view===13&&supplements[13]){

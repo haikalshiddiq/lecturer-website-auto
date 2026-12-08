@@ -759,13 +759,23 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
       case 14:
         await select('change','warna'); await check('impact3'); await check('impact5'); await action('impact'); await feedback('Acuan kasus: UI, Test');
         await page.locator('[data-iasd-version-audit] summary').press('Enter');
-        for(const trace of ['stale','boundary','pending','coherent']) for(const verdict of ['revise','confirm','ready']) for(const next of ['version','boundary','approval','review']) {
+        await page.locator('[data-iasd-s14-boundary] summary').press('Enter');
+        for(const trace of ['stale','boundary','pending','coherent','gap']) for(const verdict of ['revise','confirm','ready']) for(const next of ['version','boundary','approval','review']) {
           await select('s14Trace',trace); await select('s14Verdict',verdict); await select('s14Next',next); await page.locator('[data-simact="s14review"]').press('Enter');
-          const correct=verdict===({stale:'revise',boundary:'revise',pending:'confirm',coherent:'ready'}[trace])&&next===({stale:'version',boundary:'boundary',pending:'approval',coherent:'review'}[trace]);
+          const correct=verdict===({stale:'revise',boundary:'revise',pending:'confirm',coherent:'ready',gap:'revise'}[trace])&&next===({stale:'version',boundary:'boundary',pending:'approval',coherent:'review',gap:'boundary'}[trace]);
           await feedback(correct?'Audit dan tindak lanjut tepat.':'Buka isi artefak, bukan hanya sel.');
           assert.ok((await page.locator('[data-iasd-s14-feedback]').innerText()).includes('bukan bukti eksekusi'));
           assert.equal(await page.locator('[data-setting="change"]').inputValue(),'warna');
+          assert.equal(await page.locator('[data-iasd-s14-boundary]').evaluate(el=>el.open),true,'S14 comparison stays open');
+          const rows=await page.locator('[data-iasd-s14-boundary] tbody tr').evaluateAll(els=>els.map(el=>[...el.children].map(cell=>cell.textContent)));
+          const atTen=trace==='boundary'||trace==='gap'?'Aktif':'Kedaluwarsa';
+          assert.deepEqual(rows.map(row=>row.slice(0,4)),[['9','Aktif','Aktif','Cocok'],['10','Kedaluwarsa',atTen,atTen==='Aktif'?'Berbeda':'Cocok'],['11','Kedaluwarsa','Kedaluwarsa','Cocok']]);
+          assert.equal(rows[1][4],trace==='stale'?'v1: aktif; acuan lama':trace==='gap'?'Belum dicakup TC':'Dicakup TC kandidat');
+          if(trace==='gap') assert.ok((await page.locator('[data-iasd-s14-feedback]').innerText()).includes('Jangan menyalin hasil model'));
         }
+        await page.locator('[data-iasd-s14-boundary] summary').press('Enter');
+        assert.equal(await page.locator('[data-iasd-s14-boundary]').evaluate(el=>el.open),false);
+        await page.locator('[data-iasd-s14-boundary] summary').press('Enter');
         await select('s14Trace','coherent'); await select('s14Verdict','ready'); await select('s14Next','review'); await action('s14review');
         for(const [field,value,restore] of [['s14Trace','stale','coherent'],['s14Verdict','revise','ready'],['s14Next','version','review']]) {
           await select(field,value); assert.ok(await page.locator('[data-iasd-s14-prediction]').isVisible()); await select(field,restore); await action('s14review');
@@ -773,6 +783,7 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
         await page.reload({waitUntil:'networkidle'}); await feedback('Audit dan tindak lanjut tepat.');
         await page.locator('[data-iasd-supplement="14"] summary').press('Enter');
         assert.ok((await page.locator('[data-iasd-supplement="14"]').innerText()).includes('TC-RES-v2'));
+        assert.ok((await page.locator('[data-iasd-supplement="14"]').innerText()).includes('Jejak E, cakupan terlewat'));
         await page.keyboard.press('Escape'); assert.equal(await page.locator('[data-iasd-supplement="14"]').getAttribute('open'),null);
         await tab('reflect'); assert.ok((await page.locator('[data-iasd-transfer="14"]').innerText()).includes('batas lima unit'));
         await page.locator('[data-note="2"]').fill('Transfer S14: batas lima unit, uji 4/5/6; versi sama belum membuktikan guard benar.');
@@ -785,10 +796,11 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
             const control=page.locator(`[data-setting="${field}"]`); await control.focus(); await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab');
             assert.ok(await control.evaluate(el=>document.activeElement===el&&getComputedStyle(el).outlineStyle!=='none'&&el.getBoundingClientRect().height>=44),`S14 focus/tap: ${field}`);
           }
+          await page.locator('[data-iasd-s14-boundary]').evaluate(el=>{el.open=true;});
           await checkOverflow('S14 expanded both themes');
           assert.deepEqual(await page.evaluate(()=>{
             const rgb=c=>(c.match(/[\d.]+/g)||[]).map(Number),lum=c=>rgb(c).slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
-            return [...document.querySelectorAll('[data-iasd-supplement="14"] *, [data-iasd-version-audit] *, [data-iasd-s14-feedback] *, [data-iasd-s14-proof] *')].filter(el=>el.checkVisibility()&&el.tagName!=='OPTION'&&[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).flatMap(el=>{
+            return [...document.querySelectorAll('[data-iasd-supplement="14"] *, [data-iasd-version-audit] *, [data-iasd-s14-feedback] *, [data-iasd-s14-proof] *, [data-iasd-s14-boundary] *')].filter(el=>el.checkVisibility()&&el.tagName!=='OPTION'&&[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).flatMap(el=>{
               const st=getComputedStyle(el);let a=el,bg='rgb(255,255,255)';while(a){const c=getComputedStyle(a).backgroundColor;if(rgb(c)[3]!==0){bg=c;break;}a=a.parentElement;}
               const x=lum(st.color),y=lum(bg),ratio=(Math.max(x,y)+.05)/(Math.min(x,y)+.05),large=parseFloat(st.fontSize)>=24||(parseFloat(st.fontSize)>=18.66&&Number(st.fontWeight)>=700);
               return ratio<(large?3:4.5)?[{text:el.textContent.slice(0,40),ratio}]:[];

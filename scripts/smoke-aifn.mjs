@@ -167,7 +167,16 @@ export async function runAifnSmoke(browser,baseUrl,profile={name:'desktop',viewp
      assert.ok(feedback[value==='honest'?0:1].startsWith('Alasan pilihan tepat.'));
      await page.locator('#af-setting').dispatchEvent('input');assert.ok(await audit.evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
     }
-    if(l.kind==='explain'){const trace=await page.locator('#af-viz [data-aifn-logit]').evaluate(el=>({score:Number(el.dataset.aifnScore),reconstructed:Number(el.dataset.aifnReconstructed),logit:Number(el.dataset.aifnLogit)}));const i=Math.min(expected.classification.scores.length-1,Math.floor(Number(value)*(expected.classification.scores.length-1)));assert.ok(Number.isFinite(trace.logit));assert.ok(Math.abs(trace.score-expected.classification.scores[i].score)<1e-12);assert.ok(Math.abs(trace.reconstructed-trace.score)<1e-12);}
+    if(l.kind==='explain'){
+     const trace=await page.locator('#af-viz [data-aifn-logit]').evaluate(el=>({score:Number(el.dataset.aifnScore),reconstructed:Number(el.dataset.aifnReconstructed),logit:Number(el.dataset.aifnLogit)}));
+     const i=Math.min(expected.classification.scores.length-1,Math.floor(Number(value)*(expected.classification.scores.length-1)));assert.ok(Number.isFinite(trace.logit));assert.ok(Math.abs(trace.score-expected.classification.scores[i].score)<1e-12);assert.ok(Math.abs(trace.reconstructed-trace.score)<1e-12);
+     const audit=page.locator('#af-viz [data-aifn-logit-audit]');if(!await audit.evaluate(el=>el.open))await audit.locator('summary').click();
+     const t=await audit.locator('[data-aifn-logit-trace]').evaluate(el=>({...el.dataset})),b=1/(1+Math.exp(-expected.classification.weights[0]));
+     assert.equal(Number(t.sourceRow),expected.classification.scores[i].sourceRow);assert.equal(Number(t.index),i);assert.ok(Math.abs(Number(t.sum)-(trace.logit-expected.classification.weights[0]))<1e-12);assert.ok(Math.abs(Number(t.baseScore)-b)<1e-12);assert.ok(Math.abs(Number(t.delta)-(trace.score-b))<1e-12);
+     const widths=await audit.locator('[data-aifn-logit-bars] rect').evaluateAll(xs=>xs.map(x=>Number(x.getAttribute('width'))));assert.ok(Math.abs(widths[0]-b*250)<1e-10);assert.ok(Math.abs(widths[1]-trace.score*250)<1e-10);
+     assert.ok(feedback[Number(t.sum)>=0?0:1].startsWith('Alasan pilihan tepat.'));
+     await page.locator('#af-setting').dispatchEvent('input');assert.ok(await audit.evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
+    }
     if(['classification','evaluation'].includes(l.kind)){const m=metricsAt(expected.classification.scores,Number(value));for(const name of ['TP','FP','TN','FN'])assert.ok(text.includes(`${name} ${m[name]}`));assert.ok(text.includes(expected.classification.auc.toLocaleString('id-ID',{maximumFractionDigits:3})));}
    }
    assert.ok(changed,`session ${l.id} control changes evidence`);await overflow(`session ${l.id}`);

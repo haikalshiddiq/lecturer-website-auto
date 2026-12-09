@@ -1388,7 +1388,7 @@
         "Koefisien positif berarti model menaikkan logit saat fitur model itu naik dan fitur lain tetap. Hubungan ini bersifat asosiasi prediktif, dipengaruhi korelasi dan pemilihan fitur. Mengubah satu kolom di browser adalah uji sensitivitas model, bukan saran tindakan bagi pemohon nyata."
       ],
       "assumptions": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi. Koefisien, rerata, dan skala berasal dari fit logistik aktual; tidak memakai rumus debt_ratio/income buatan. age dikecualikan dari fitur model.",
-      "worked": "Dosen memilih satu baris hasil dan menampilkan nilai mentah, log(amount) bila relevan, nilai normalisasi, koefisien, serta kontribusi. Mahasiswa menjumlahkan intercept dan kontribusi seperti SUMPRODUCT Excel, lalu mencocokkan skor dengan prediksi model. Besar dan arah kontribusi diambil dari hasil fit, tidak ditulis sebelumnya.",
+      "worked": "Suplemen sintetis, bukan koefisien UCI: urutan fitur duration, ln(1+amount), installmentRate, existingCredits; mean train diasumsikan [12, ln(101), 2, 1], skala [6, 1, 1, 1], intercept −1, bobot [0,6; −0,4; 0,2; 0,1]. Baris W: durasi 18 bulan, amount 100 unit latihan, kode cicilan 1, kredit 2. Normalisasi [1,0,−1,1], kontribusi [0,6;0;−0,2;0,1], SUM 0,5, logit −0,5. Excel: =(18−12)/6, LN(1+100), SUMPRODUCT dan =1/(1+EXP(0,5)). Skor 0,377541, referensi sigmoid(−1) 0,268941, selisih 0,108599, bukan 0,5 atau 50 poin persentase. ln(1+100)−ln(101)=0. Skor referensi memakai semua fitur normalisasi nol, bukan prevalensi dan bukan pemohon nyata. Lalu pilih baris UCI di slider, telusuri empat kontribusi dan cocokkan rekonstruksi dengan skor model sebelum pembulatan. Angka sintetis tidak mengganti parameter model atau membuktikan efek kausal.",
       "practice": "Buat tabel satu prediksi: fitur mentah, transformasi, koefisien, kontribusi, logit, dan skor. Di rumah jalankan notebook serta tulis penjelasan 100 kata yang membedakan perilaku model dari sebab-akibat dan dari rekomendasi kredit.",
       "misconception": "Kontribusi bukan persentase kenaikan risiko dunia nyata. Koefisien logistik bekerja pada logit dan skala normalisasi, bukan langsung pada peluang atau mata uang.",
       "quiz": {
@@ -1406,7 +1406,7 @@
         ]
       },
       "teacher": {
-        "flow": "6 menit: Dosen memilih satu prediksi dan mahasiswa menulis empat fitur aslinya. 12 menit: Telusuri transformasi train dan kontribusi di browser. 9 menit: Jumlahkan kontribusi di kertas dan cocokkan skor model. 8 menit: Perbaiki kalimat kausal menjadi penjelasan model. Tugas rumah: jalankan ulang bagian notebook terkait dan jelaskan hasilnya dengan kalimat keuangan, bukan salinan angka.",
+        "flow": "35 menit: 6 menit prediksi tanda SUM sebelum membuka audit; 12 menit telusuri W dan satu sourceRow UCI, cocokkan normalisasi/kontribusi/logit/sigmoid; 9 menit transfer individu P/Q tanpa menyalin keluaran browser; 8 menit ulas bukti dan perbaiki klaim kausal. Kunci sintetis: P normalisasi [−1,0,1,0], kontribusi [−0,6;0;0,2;0], SUM −0,4, logit −1,4, skor 0,197816, selisih −0,071125 terhadap referensi 0,268941. Q normalisasi dan kontribusi semuanya nol, SUM 0, logit −1, skor 0,268941, selisih 0; Q tepat pada referensi aljabar, bukan bukti nasabah rerata. W SUM 0,5 tetapi selisih skor 0,108599. Diagnosis: tanda salah berarti normalisasi/bobot perlu ditelusuri; menganggap SUM sebagai persen berarti skala logit dan skor tertukar. Referensi bukan baseline prevalensi. Rubrik diagnostik di bawah, bukan perubahan bobot RPS. Notebook rumah tetap terpisah.",
         "rubric": [
           "Transformasi dan parameter train ditelusuri (30)",
           "Kontribusi dan logit sesuai model aktual (30)",
@@ -1460,9 +1460,9 @@
             "minutes": 12
           },
           {
-            "action": "Jumlahkan kontribusi di kertas dan cocokkan skor model",
-            "why": "Memeriksa mekanisme prediksi",
-            "expectedEvidence": "Persamaan logit yang cocok dengan output",
+            "action": "Kerjakan transfer P/Q secara individu: jumlahkan kontribusi, logit dan skor",
+            "why": "Memisahkan logit dari selisih skor pada input baru",
+            "expectedEvidence": "s11-transfer.md berisi dua jejak hitung dan perbandingan dengan referensi",
             "minutes": 9
           },
           {
@@ -1474,6 +1474,7 @@
         ],
         "deliverable": {
           "files": [
+            "s11-transfer.md",
             "s11-kontribusi.csv",
             "s11-penjelasan.md",
             "s11-interpretasi.ipynb"
@@ -1486,7 +1487,7 @@
           ]
         },
         "notebookSection": "Sesi 11: penjelasan koefisien dan prediksi lokal",
-        "coreTask": "Telusuri satu skor dari kolom mentah hingga kontribusi model.",
+        "coreTask": "Individu: pakai parameter sintetis W pada contoh terurai, bukan bobot UCI. P: durasi 6 bulan, amount 100 unit latihan, kode cicilan 3, kredit 1. Q: durasi 12 bulan, amount 100, kode cicilan 2, kredit 1. Sebelum menghitung skor, prediksi apakah masing-masing di bawah/sama/di atas sigmoid(intercept). Lengkapi s11-transfer.md: mentah → ln(1+amount) → normalisasi → empat kontribusi → SUM → logit → sigmoid → selisih terhadap referensi, enam desimal hanya pada hasil akhir. Jelaskan mengapa memilih observasi UCI lain bukan intervensi satu fitur. Tambahkan satu baris UCI pilihan beserta sourceRow, rekonstruksi dan batas klaim. Tugas rumah terpisah: jalankan bagian S11 notebook, simpan tabel dan penjelasan tanpa mengklaim kausalitas.",
         "extension": "Ubah durasi pada salinan skenario dan jelaskan sensitivitas skor, dengan label bukan pemohon nyata.",
         "dataUse": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi.",
         "limitations": "Penjelasan sensitif terhadap korelasi, skala, dan pilihan model. Koefisien tidak memberi validitas kausal, keadilan, atau kalibrasi."

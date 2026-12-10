@@ -811,12 +811,17 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
       case 15:
         await select('change','warna'); await check('impact3'); await check('impact5'); await action('impact'); await feedback('Acuan kasus: UI, Test');
         await page.locator('[data-iasd-review-defense] summary').press('Enter');
-        for(const trace of ['partial','conflict','contrast']) for(const scope of ['domain','decision','visual']) for(const next of ['model','clarify','ui']) {
+        await page.locator('[data-iasd-s15-ledger] summary').press('Enter');
+        for(const trace of ['partial','conflict','contrast','concurrent']) for(const scope of ['domain','decision','visual']) for(const next of ['model','clarify','ui']) {
           await select('s15Trace',trace); await select('s15Scope',scope); await select('s15Next',next); await page.locator('[data-simact="s15review"]').press('Enter');
-          const correct=scope===({partial:'domain',conflict:'decision',contrast:'visual'}[trace])&&next===({partial:'model',conflict:'clarify',contrast:'ui'}[trace]);
+          const correct=scope===({partial:'domain',conflict:'decision',contrast:'visual',concurrent:'domain'}[trace])&&next===({partial:'model',conflict:'clarify',contrast:'ui',concurrent:'model'}[trace]);
           await feedback(correct?'Lingkup dan respons tepat.':'Pisahkan kritik, keputusan dan revisi.');
           assert.ok((await page.locator('[data-iasd-s15-feedback]').innerText()).includes('bukan bukti eksekusi'));
           assert.equal(await page.locator('[data-setting="change"]').inputValue(),'warna');
+          assert.equal(await page.locator('[data-iasd-s15-ledger]').getAttribute('open'),'','S15 ledger stays open after every input');
+          const ledger=await page.locator('[data-iasd-s15-ledger] tbody tr').evaluateAll(rows=>rows.map(row=>[...row.cells].slice(1,3).map(cell=>cell.textContent)));
+          assert.deepEqual(ledger,trace==='concurrent'?[['4','5'],['2','3']]:trace==='partial'?[['2','3']]:[['Belum ditetapkan','Belum ditetapkan']],'S15 local versus shared cumulative ledger');
+          if(trace==='concurrent') for(const text of ['1+2+2=5','ID berbeda bukan retry','AC-RET-BERSAMA','actual backend belum diuji']) await feedback(text);
         }
         await select('s15Trace','partial'); await select('s15Scope','domain'); await select('s15Next','model'); await action('s15review'); await feedback('q=0/3 ditolak');
         for(const [field,value,restore] of [['s15Trace','conflict','partial'],['s15Scope','visual','domain'],['s15Next','ui','model']]) {
@@ -825,12 +830,17 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
         await page.reload({waitUntil:'networkidle'}); await feedback('Lingkup dan respons tepat.');
         await page.locator('[data-iasd-supplement="15"] summary').press('Enter');
         assert.ok((await page.locator('[data-iasd-supplement="15"]').innerText()).includes('ReturnLine'));
+        for(const text of ['Kartu D','AC-RET-BERSAMA','1+2+2=5','Actual backend belum diuji']) assert.ok((await page.locator('[data-iasd-supplement="15"]').innerText()).includes(text),`S15 example lacks ${text}`);
         await page.keyboard.press('Escape'); assert.equal(await page.locator('[data-iasd-supplement="15"]').getAttribute('open'),null);
         await tab('reflect'); assert.ok((await page.locator('[data-iasd-transfer="15"]').innerText()).includes('peminjaman alat'));
+        assert.ok((await page.locator('[data-iasd-transfer="15"]').innerText()).includes('hanya q=1 per permohonan'));
         await page.locator('[data-note="2"]').fill('Transfer S15: pengelola memutuskan konflik; histori tetap, dua unit tersisa, permohonan bukan penerimaan.');
         await page.reload({waitUntil:'networkidle'}); await tab('reflect'); assert.ok((await page.locator('[data-note="2"]').inputValue()).includes('Transfer S15'));
         await tab('teach'); await page.locator('[data-iasd-facilitation="15"] summary').press('Enter'); assert.ok((await page.locator('[data-iasd-facilitation="15"]').innerText()).includes('Rubrik diagnostik'));
+        assert.ok((await page.locator('[data-iasd-facilitation="15"]').innerText()).includes('kumulatif enam'));
         await tab('concept'); await page.locator('[data-iasd-supplement="15"] summary').press('Enter');
+        await select('s15Trace','concurrent'); await select('s15Scope','domain'); await select('s15Next','model'); await action('s15review');
+        await page.locator('[data-iasd-s15-ledger]').evaluate(el=>{el.open=true;});
         for(const dark of [false,true]) {
           if((await page.locator('html').evaluate(el=>el.classList.contains('dark')))!==dark) await page.locator('[data-act="theme"]').click();
           for(const field of ['s15Trace','s15Scope','s15Next']) {
@@ -840,7 +850,7 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
           await checkOverflow('S15 expanded both themes');
           assert.deepEqual(await page.evaluate(()=>{
             const rgb=c=>(c.match(/[\d.]+/g)||[]).map(Number),lum=c=>rgb(c).slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
-            return [...document.querySelectorAll('[data-iasd-supplement="15"] *, [data-iasd-review-defense] *, [data-iasd-s15-feedback] *, [data-iasd-s15-proof] *')].filter(el=>el.checkVisibility()&&el.tagName!=='OPTION'&&[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).flatMap(el=>{
+            return [...document.querySelectorAll('[data-iasd-supplement="15"] *, [data-iasd-review-defense] *, [data-iasd-s15-feedback] *, [data-iasd-s15-proof] *, [data-iasd-s15-ledger] *')].filter(el=>el.checkVisibility()&&el.tagName!=='OPTION'&&[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).flatMap(el=>{
               const st=getComputedStyle(el);let a=el,bg='rgb(255,255,255)';while(a){const c=getComputedStyle(a).backgroundColor;if(rgb(c)[3]!==0){bg=c;break;}a=a.parentElement;}
               const x=lum(st.color),y=lum(bg),ratio=(Math.max(x,y)+.05)/(Math.min(x,y)+.05),large=parseFloat(st.fontSize)>=24||(parseFloat(st.fontSize)>=18.66&&Number(st.fontWeight)>=700);
               return ratio<(large?3:4.5)?[{text:el.textContent.slice(0,40),ratio}]:[];

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { analyzeFinance, metricsAt } from '../src/scripts/aifn-finance-engine.js';
+import { analyzeFinance, metricsAt, auditAt } from '../src/scripts/aifn-finance-engine.js';
 const course=JSON.parse(await fs.readFile(new URL('../src/data/aifn-course.json',import.meta.url),'utf8'));
 const key='hicall-aifn-studio-v1';
 export async function waitForAifnImport(page,expectedNotes){
@@ -165,6 +165,16 @@ export async function runAifnSmoke(browser,baseUrl,profile={name:'desktop',viewp
      const audit=page.locator('#af-viz [data-aifn-exam-audit]');if(!await audit.evaluate(el=>el.open))await audit.locator('summary').click();
      assert.match(await audit.innerText(),new RegExp('Satu residual: baris '+expected.split.testRows[0]));
      assert.ok(feedback[value==='honest'?0:1].startsWith('Alasan pilihan tepat.'));
+     await page.locator('#af-setting').dispatchEvent('input');assert.ok(await audit.evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
+    }
+    if(l.kind==='fairness'){
+     const groups=auditAt(expected.classification.scores,.2+Number(value)*.1).groups;
+     const audit=page.locator('#af-viz [data-aifn-fairness-audit]');if(!await audit.evaluate(el=>el.open))await audit.locator('summary').click();
+     const trace=await audit.locator('[data-aifn-fairness-trace]').evaluate(el=>({...el.dataset}));assert.equal(Number(trace.totalFn),groups.reduce((s,g)=>s+g.FN,0));
+     const cells=await page.locator('#af-viz > div > .af-table-wrap tbody tr').evaluateAll(xs=>xs.map(r=>Array.from(r.querySelectorAll('td')).map(x=>x.textContent)));
+     assert.deepEqual(cells,groups.map(g=>[g.label,g.count,g.good,g.bad,g.TP,g.FP,g.TN,g.FN,g.predictedBad,g.fpr.toLocaleString('id-ID',{maximumFractionDigits:3})].map(String)));
+     const widths=await page.locator('#af-viz .af-diagram-surface > svg rect').evaluateAll(xs=>xs.map(x=>Number(x.getAttribute('width'))));groups.forEach((g,i)=>assert.ok(Math.abs(widths[i]-g.fpr*250)<1e-10));
+     assert.ok(feedback[groups.every(g=>g.fpr===0)?0:1].startsWith('Alasan pilihan tepat.'));
      await page.locator('#af-setting').dispatchEvent('input');assert.ok(await audit.evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
     }
     if(l.kind==='explain'){

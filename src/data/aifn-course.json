@@ -1516,9 +1516,9 @@
         "Review manusia mempunyai keterbatasan kapasitas dan dapat salah. Ia tidak boleh disimulasikan sebagai alat yang tahu label benar dan menghapus FP secara ajaib. Audit memerlukan alasan pemeriksaan, perlindungan data usia, jalur banding, serta catatan apa yang belum diuji."
       ],
       "assumptions": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi. Kelompok usia dibentuk dari age holdout untuk audit agregat dengan batas yang dicatat pada output. Tidak memakai kelompok A/B sintetis atau reviewer sempurna.",
-      "worked": "Dosen menampilkan tabel kelompok usia dari holdout dengan ambang tetap: jumlah seluruh baris, Good, Bad, FP, dan FN. Mahasiswa menghitung FPR memakai kolom Good dan mencatat sel yang sampelnya kecil. Kapasitas review membatasi antrean yang bisa diperiksa, tetapi tidak mengubah label benar atau menjanjikan koreksi FP.",
+      "worked": "Suplemen sintetis, terpisah dari kelompok usia UCI: kelompok latihan K memiliki Good 4 (FP 2, TN 2), Bad 2 (TP 1, FN 1), N 6; L memiliki Good 16 (FP 4, TN 12), Bad 4 (TP 2, FN 2), N 20. Walau FP K lebih sedikit (2 vs 4), FPR K = 2/4 = 0,5 dan L = 4/16 = 0,25. Excel: FP/Good, bukan FP/N. Jika satu TN di masing-masing kelompok menjadi FP tanpa mengubah N/label, FPR menjadi 3/4 = 0,75 dan 5/16 = 0,3125: kenaikan 25 vs 6,25 poin persentase. Ini sensitivitas aritmetika, bukan confidence interval, output model baru atau hasil reviewer. Selanjutnya cocokkan hitungan kelompok usia asli dengan tabel browser pada dua ambang; jangan menganggap angka sintetis sebagai UCI.",
       "practice": "Buat memo audit usia dengan batas kelompok persis dari notebook, hitungan dan FPR, masalah sampel kecil, kebijakan akses data, serta rancangan review/banding. Di rumah reproduksi tabel agregat; jangan mengekspor umur per orang ke layanan LLM.",
-      "misconception": "FPR sama tidak membuktikan sistem adil, dan age tidak digunakan sebagai fitur tidak membuktikan bebas bias. Tidak ada koreksi manusia yang boleh diasumsikan selalu benar.",
+      "misconception": "FP lebih sedikit tidak berarti FPR lebih kecil. FPR nol berbeda dari tak terdefinisi (Good = 0), dan FPR sama dapat berdampingan dengan FN besar. Satu TN menjadi FP mengubah rasio sebesar 1/Good, bukan satu persen tetap. Age tidak dipakai fitur tidak membuktikan bebas bias; reviewer tidak selalu benar.",
       "quiz": {
         "question": "Penyebut FPR kelompok usia yang benar adalah apa?",
         "options": [
@@ -1534,14 +1534,14 @@
         ]
       },
       "teacher": {
-        "flow": "6 menit: Tetapkan arti kelompok usia dan tulis batas dari output. 12 menit: Baca tabel hitungan browser dan hitung FPR di kertas. 9 menit: Bahas kapasitas review tanpa mengasumsikan petugas tahu label. 8 menit: Dosen mengaudit privasi lalu mahasiswa menulis memo. Tugas rumah: jalankan ulang bagian notebook terkait dan jelaskan hasilnya dengan kalimat keuangan, bukan salinan angka.",
+        "flow": "6 menit: Prediksi apakah FP lebih sedikit berarti FPR lebih kecil pada K/L sintetis. 12 menit: Hitung contoh lalu geser indeks ambang browser 2 dan 6; jejak Good tetap, FP/FN/review berubah dan audit terbuka. 9 menit: Transfer individu P: Good 3, Bad 2, FP 0, TP 1; Q: Good 12, Bad 4, FP 0, TP 1. Kunci: TN 3/12, FN 1/3, N 5/16, review 1/1, FPR P = 0 dan Q = 0; jika satu TN menjadi FP, FPR 1/3 dan 1/12, naik 33,333 dan 8,333 pp, FN tetap. Kelompok hipotetis R tanpa Good memiliki FPR tak terdefinisi, bukan 0. 8 menit: Audit memo individu, privasi agregat dan rancangan kapasitas/banding tanpa reviewer sempurna. Tugas rumah terpisah: reproduksi audit usia notebook; bukan pengumpulan otomatis atau nilai resmi.",
         "rubric": [
           "Batas kelompok dan seluruh hitungan jelas (25)",
           "FPR memakai Good kelompok, nol ditangani (30)",
-          "Sampel kecil dan keterbatasan reviewer diakui (25)",
+          "Jejak TN→FP, kenaikan 1/Good, batas reviewer dijelaskan (25)",
           "Privasi, kapasitas, dan jalur banding konkret (20)"
         ],
-        "probe": "Jika kelompok kecil memiliki FPR nol, apakah berarti tidak ada risiko ketidakadilan? Minta jumlah Good dan kemungkinan perubahan akibat satu kasus tambahan."
+        "probe": "Minta mahasiswa membedakan 0/3 dari 0/0 dan menelusuri satu TN menjadi FP, bukan menambah satu orang. Diagnosis: FP/N salah penyebut; 1% tetap salah skala; menghapus FN karena FPR nol salah inferensi. Kunci P/Q dan R ada pada alur. Nilai jejak hitungan, bukan hanya frasa sistem belum tentu adil."
       },
       "financeLab": {
         "caseTitle": "Apakah antrean review membebani kelompok usia berbeda?",
@@ -1588,9 +1588,9 @@
             "minutes": 12
           },
           {
-            "action": "Bahas kapasitas review tanpa mengasumsikan petugas tahu label",
-            "why": "Menghindari koreksi oracle yang tidak realistis",
-            "expectedEvidence": "Rancangan antrean, alasan, dan banding",
+            "action": "Kerjakan transfer P/Q secara individu: satu TN menjadi FP",
+            "why": "Membedakan rasio, poin persentase dan FN yang tetap tanpa reviewer sempurna",
+            "expectedEvidence": "Matriks lengkap, pecahan FPR, kenaikan 1/Good, dan penjelasan R tanpa Good",
             "minutes": 9
           },
           {
@@ -1609,12 +1609,12 @@
           "rubric": [
             "Batas kelompok dan seluruh hitungan jelas (25)",
             "FPR memakai Good kelompok, nol ditangani (30)",
-            "Sampel kecil dan keterbatasan reviewer diakui (25)",
+            "Jejak TN→FP, kenaikan 1/Good, batas reviewer dijelaskan (25)",
             "Privasi, kapasitas, dan jalur banding konkret (20)"
           ]
         },
         "notebookSection": "Sesi 12: audit kelompok usia dan review manusia",
-        "coreTask": "Hitung FPR kelompok lalu tulis keterbatasan statistik dan prosedur review.",
+        "coreTask": "Transfer individu sintetis: P memiliki Good 3, Bad 2, FP 0, TP 1; Q memiliki Good 12, Bad 4, FP 0, TP 1. Lengkapi TN/FN/N/review, FPR dan skenario satu TN menjadi FP pada tiap kelompok; laporkan kenaikan rasio dan poin persentase serta apa yang tetap. Jelaskan kelompok R tanpa Good. Dalam s12-responsible-ai.md, pisahkan fixture ini dari dua tabel UCI pada indeks ambang 2 dan 6, tulis mengapa FPR sama/nol bukan sertifikasi keadilan, dan usulkan kapasitas review/banding tanpa menjamin koreksi. Catatan dan artefak disimpan lokal; tugas notebook di rumah tetap terpisah.",
         "extension": "Bandingkan batas kelompok alternatif sebagai analisis sensitivitas yang dilabeli, bukan memilih versi paling setara.",
         "dataUse": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi. age hanya dipakai untuk audit, bukan fitur fit atau dasar menyetujui/menolak.",
         "limitations": "Tidak mengklaim kepatuhan hukum atau keadilan universal. Data publik tetap digunakan seminimal mungkin; band usia pedagogis bukan kategori regulasi Indonesia."

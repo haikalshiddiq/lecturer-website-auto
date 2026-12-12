@@ -861,9 +861,12 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
       case 16:
         await check('cross', false); await feedback('Belum cukup'); await check('cross', true); await feedback('Jumlah cukup');
         await page.locator('[data-iasd-pickup-contract] summary').press('Enter');
-        for(const trace of ['partial','duplicate','complete']) for(const status of ['partial','complete']) for(const next of ['wait','dedup','record']) {
+        for(const trace of ['partial','duplicate','complete','allocation']) for(const status of ['partial','complete']) for(const next of ['wait','dedup','record','audit']) {
           await select('s16Trace',trace); await select('s16Status',status); await select('s16Next',next); await page.locator('[data-simact="s16review"]').press('Enter');
-          const correct=status===(trace==='complete'?'complete':'partial')&&next===({partial:'wait',duplicate:'dedup',complete:'record'}[trace]);
+          const correct=status===(trace==='complete'?'complete':'partial')&&next===({partial:'wait',duplicate:'dedup',complete:'record',allocation:'audit'}[trace]);
+          const candidate={partial:[2,0],duplicate:[4,0],complete:[2,1],allocation:[3,0]}[trace];
+          assert.deepEqual(await page.locator('[data-iasd-s16-proof] tbody tr').evaluateAll(rows=>rows.map(r=>[...r.cells].map(c=>c.textContent))),[['A','2',String(candidate[0]),String(2-candidate[0])],['B','1',String(candidate[1]),String(1-candidate[1])]],'S16 candidate allocation arithmetic');
+          assert.equal(await page.locator('[data-iasd-pickup-contract]').evaluate(el=>el.open),true,'S16 disclosure remains open');
           await feedback(correct?'Ledger dan respons tepat.':'Pisahkan alokasi, event dan penyerahan.');
           assert.ok((await page.locator('[data-iasd-s16-feedback]').innerText()).includes('bukan bukti eksekusi'));
           const rows=await page.locator('[data-iasd-s16-feedback] tbody tr').allTextContents();
@@ -877,11 +880,14 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
         await page.reload({waitUntil:'networkidle'}); await feedback('Ledger dan respons tepat.');
         await page.locator('[data-iasd-supplement="16"] summary').press('Enter');
         assert.ok((await page.locator('[data-iasd-supplement="16"]').innerText()).includes('FR-WH-v1'));
+        for(const term of ['AC-ALOKASI','Kartu D','3 > 2','actual backend belum diuji']) assert.ok((await page.locator('[data-iasd-supplement="16"]').innerText()).includes(term),`S16 worked example ${term}`);
         await page.keyboard.press('Escape'); assert.equal(await page.locator('[data-iasd-supplement="16"]').getAttribute('open'),null);
         await tab('reflect'); assert.ok((await page.locator('[data-iasd-transfer="16"]').innerText()).includes('peminjaman kamera'));
+        for(const term of ['P/Q','4/0','3/1','AC-ALOKASI']) assert.ok((await page.locator('[data-iasd-transfer="16"]').innerText()).includes(term),`S16 transfer ${term}`);
         await page.locator('[data-note="2"]').fill('Transfer S16: kamera 3/0, duplikat tetap 3/0, event baru 3/1; satu lokasi menolak empat.');
         await page.reload({waitUntil:'networkidle'}); await tab('reflect'); assert.ok((await page.locator('[data-note="2"]').inputValue()).includes('Transfer S16'));
         await tab('teach'); await page.locator('[data-iasd-facilitation="16"] summary').press('Enter'); assert.ok((await page.locator('[data-iasd-facilitation="16"]').innerText()).includes('Rubrik diagnostik'));
+        for(const term of ['35 menit','-1/1','AC-ALOKASI']) assert.ok((await page.locator('[data-iasd-facilitation="16"]').innerText()).includes(term),`S16 instructor ${term}`);
         await tab('concept'); await page.locator('[data-iasd-supplement="16"] summary').press('Enter');
         for(const dark of [false,true]) {
           if((await page.locator('html').evaluate(el=>el.classList.contains('dark')))!==dark) await page.locator('[data-act="theme"]').click();
@@ -1118,9 +1124,10 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
     assert.ok((await page.locator('[data-iasd-supplement="15"]').innerText()).includes('CR-RET'));
     await page.screenshot({path:`output/playwright/iasd-s15-${profile.name}.png`,fullPage:true});
     await session(16); await page.locator('[data-iasd-pickup-contract]').evaluate(el=>{el.open=true;});
-    await select('s16Trace','complete'); await select('s16Status','complete'); await select('s16Next','record'); await action('s16review'); await feedback('Ledger dan respons tepat.');
+    await select('s16Trace','allocation'); await select('s16Status','partial'); await select('s16Next','audit'); await action('s16review'); await feedback('Ledger dan respons tepat.'); await feedback('AC-ALOKASI');
     await page.locator('[data-iasd-supplement="16"] summary').press('Enter');
     assert.ok((await page.locator('[data-iasd-supplement="16"]').innerText()).includes('FR-WH-v1'));
+        for(const term of ['AC-ALOKASI','Kartu D','3 > 2','actual backend belum diuji']) assert.ok((await page.locator('[data-iasd-supplement="16"]').innerText()).includes(term),`S16 worked example ${term}`);
     await page.screenshot({path:`output/playwright/iasd-s16-${profile.name}.png`,fullPage:true});
     assert.equal(errors.length, 0, `IASD browser errors: ${errors.join(' | ')}`);
     await fs.writeFile(`output/playwright/iasd-${profile.name}-results.json`, JSON.stringify(results, null, 2));

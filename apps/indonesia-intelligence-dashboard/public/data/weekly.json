@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T07:00:56+07:00",
+  "generatedAt": "2026-12-13T17:21:48+07:00",
   "period": {
     "start": "2026-12-07",
     "end": "2026-12-13",
@@ -8,7 +8,7 @@
   "status": {
     "level": "monitor",
     "label": "Pantau",
-    "conditionIndex": 52,
+    "conditionIndex": 50,
     "confidence": "Low",
     "dataSufficiency": "Insufficient",
     "dataQualifier": "Data belum cukup",
@@ -21,44 +21,54 @@
     "summary": "Cakupan bidang kritis belum memadai untuk memberi kesimpulan kondisi nasional. Periksa sumber tambahan dan gunakan laporan ini hanya sebagai daftar hal yang perlu dipantau.",
     "drivers": [
       {
+        "kind": "pressure",
+        "topic": "Climate & Disaster",
+        "score": -0.064
+      },
+      {
         "kind": "support",
         "topic": "Business & Investment",
-        "score": 0.192
+        "score": 0.16
+      },
+      {
+        "kind": "support",
+        "topic": "Automotive & EV",
+        "score": 0.107
       },
       {
         "kind": "support",
         "topic": "Markets",
-        "score": 0.064
+        "score": 0.08
       }
     ],
     "caveat": "Data bidang kritis belum lengkap: Economy & Jobs, Governance, Health & Family, Public Safety. Status ini adalah sinyal risiko berita berbasis judul dan sumber, bukan penilaian keselamatan pribadi atau rekomendasi pindah negara."
   },
   "metrics": {
-    "articles": 21,
-    "sources": 10,
+    "articles": 20,
+    "sources": 11,
     "categoriesCovered": 6,
     "categoriesTracked": 13,
     "positive": 8,
-    "neutral": 12,
-    "negative": 1,
-    "averageScore": 0.056,
-    "criticalNegativeSignals": 1
+    "neutral": 10,
+    "negative": 2,
+    "averageScore": 0.045,
+    "criticalNegativeSignals": 2
   },
   "dailyTrend": [
     {
       "date": "2026-12-07",
       "score": 0.0,
-      "articles": 4
+      "articles": 2
     },
     {
       "date": "2026-12-08",
-      "score": 0.04,
-      "articles": 4
+      "score": 0.0,
+      "articles": 2
     },
     {
       "date": "2026-12-09",
-      "score": 0.075,
-      "articles": 5
+      "score": 0.16,
+      "articles": 4
     },
     {
       "date": "2026-12-10",
@@ -67,30 +77,30 @@
     },
     {
       "date": "2026-12-11",
-      "score": 0.056,
-      "articles": 3
+      "score": -0.013,
+      "articles": 4
     },
     {
       "date": "2026-12-12",
-      "score": 0.046,
-      "articles": 3
+      "score": -0.011,
+      "articles": 4
     },
     {
       "date": "2026-12-13",
-      "score": null,
-      "articles": 0
+      "score": 0.07,
+      "articles": 2
     }
   ],
   "topicScores": [
     {
       "topic": "Climate & Disaster",
-      "count": 4,
-      "score": -0.04,
+      "count": 5,
+      "score": -0.064,
       "sentiment": "Neutral",
       "positive": 0,
       "neutral": 3,
-      "negative": 1,
-      "highlightId": "2026-12-09-7f68d262602a"
+      "negative": 2,
+      "highlightId": "2026-12-12-77592e6a884d"
     },
     {
       "topic": "Governance",
@@ -183,32 +193,32 @@
       "highlightId": "2026-12-11-519ca16ebb6b"
     },
     {
-      "topic": "Automotive & EV",
-      "count": 4,
-      "score": 0.04,
-      "sentiment": "Neutral",
-      "positive": 1,
-      "neutral": 3,
-      "negative": 0,
-      "highlightId": "2026-12-09-16c0f38b993d"
-    },
-    {
       "topic": "Markets",
-      "count": 5,
-      "score": 0.064,
+      "count": 4,
+      "score": 0.08,
       "sentiment": "Neutral",
       "positive": 2,
-      "neutral": 3,
+      "neutral": 2,
       "negative": 0,
       "highlightId": "2026-12-09-d89ce64accf9"
     },
     {
+      "topic": "Automotive & EV",
+      "count": 3,
+      "score": 0.107,
+      "sentiment": "Neutral",
+      "positive": 2,
+      "neutral": 1,
+      "negative": 0,
+      "highlightId": "2026-12-13-46c605ccb955"
+    },
+    {
       "topic": "Business & Investment",
       "count": 5,
-      "score": 0.192,
+      "score": 0.16,
       "sentiment": "Positive",
-      "positive": 5,
-      "neutral": 0,
+      "positive": 4,
+      "neutral": 1,
       "negative": 0,
       "highlightId": "2026-12-10-b9e70a99e477"
     }
@@ -226,12 +236,12 @@
       "confidence": 0.68
     },
     {
-      "id": "2026-12-09-7f68d262602a",
-      "date": "2026-12-09",
+      "id": "2026-12-12-77592e6a884d",
+      "date": "2026-12-12",
       "topic": "Climate & Disaster",
-      "title": "Himpunan Mahasiswa Geofisika “Margameru” UI Dalami Sistem Peringatan Dini Gempa dan Tsunami ke BMKG",
+      "title": "BMKG dan LPS Gelar Audiensi, Sinergikan Data Kebencanaan untuk Mitigasi Risiko Bencana Katastropik",
       "source": "BMKG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPcEFVeEUtckEzTUJXc1RNUndOWUtocUpSLVp0eWZIWERRVk05dTRFbmZhNzZIS1lIT0dXWkNWaDQ5OF9CclhFdUhzNUJCMzY3VjFfb0RrSUowTzFoNWZnVlUyMV9GUENLcHRkUVZ1alZmM3I0TWpqVUtiRlNEbVRYbDNyTERiYjZTYkhKVUN6VEhvVHBMWFVoQVZjUEV6QUNXRmtjQ3pkZU1aVWRsT0ZxQ3VDRWZ2YUswTEVsOVBIQlBSSC04NUE?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPYk5QdmJlQjRJN2pMajJRRHhlaldQcTBEZTFsMm9xQm0xNGRCNk0wTEYxOXVUX0NpRy1uWWVuNWk0dWNpd292RHlyWU1fVEE4TWFmNlhOS3U1bVVDS2d1ZE1TY2lLSjlPZFdKdkphbENQZjBMbnczakExSm1IZzNraUp2VVJOaGdodkIxNkJFR3pULU11QXNiRldYVkVhckN2OEowWE5SWm1vY0xndlM4Um1ZQklicGptREF3NUtrenNXMnNmNFE?oc=5",
       "sentiment": "Negative",
       "score": -0.16,
       "confidence": 0.68
@@ -248,12 +258,12 @@
       "confidence": 0.68
     },
     {
-      "id": "2026-12-09-16c0f38b993d",
-      "date": "2026-12-09",
+      "id": "2026-12-13-46c605ccb955",
+      "date": "2026-12-13",
       "topic": "Automotive & EV",
-      "title": "Mobil Listrik Makin Diminati, Transaksi SPKLU PLN di Malang Naik 250%",
-      "source": "CNBC Indonesia",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQV2ZYeE91TzY3NTNhRHhhc1FXbnB6bHljRmt2VjdhYmNkVGxBWjNGTjRkYjdTT3RibDNBMXRWQXJRNGUyRlFnNE5wMjAyUm5xWXlDVEV1Z01QUklZMmh5cEx2eWQxSHZYU09HX1A3dFZaMjY1T3ptb1ZBMm1DeFlfUk0wR2xONTRZbEQzTE45bU12cEpDVXdhY3A0bkpxUVF1b1paMnlDTldyWHhGZmtMR2ZWb3NOSHVXV09IaHZvamZZalVJ0gHKAUFVX3lxTE1udWZPb2pHelU0dFBUclU2dzdyRXllNHhqb1hxVXNVN2RxQUYwaF9DMFZOU2tfRHBPajREUXRCY0ZhSHV6LU1lRmxleDBSckhiZkhpV1FSc0QyYnY2OVMxRHZYNzBOTWlDcHZFQTNjeGtlbTI3MERubWdVQkota3BxRkY1TTMwVEtaSDNGQkJJU3ptbXpHSDVtUGVtMnVMYTdwdURDLVdGYTFUd3NDQ213RmN5dE9lVFppYU5sVnlNNUJEd0tOSWVkTnc?oc=5",
+      "title": "Biar Tidak Waswas di Jalan, Begini Cara Liburan Aman dengan Mobil Listrik - Suara Merdeka Jakarta",
+      "source": "Suara Merdeka Jakarta",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUE9va2p0VEhWdVBiVWY0REZJa3h0aVFpSFc4dk1ucEdGdGVzV0ZIdFFRZ256TG40bk5YbUtNYS1QeXdQZVowNm9hYjNlbGxORk5aZmZqRG9LMlhnWUh0YVlHaTZOeTJ0cFBvWThrZTA3bEg3TlFiT2JTY0duSV9zVmlrV1h5NXg3UjRiQ2ZBcVFQV3cxWFc3V1pwYU9xMXI0aWMycF8yRk01NXJYazNFa0JmYmx1X2dtczhMWktfd2ZUbjlf0gHKAUFVX3lxTE00OFM1QTlKTGxOSFdqQ1ZsZkw3UV9Oal9PR21mY1c5dDhTajlRVERrVXFpc2J1RURjSWs4Sk5IT2lLalZmanZ0V3RKMGJOMGUzYWcydDdfMmVySkQwd3lNTkdvX2JRdlhHZXdyYmZOdGxCWUdHZ2IyLWhzZXpJQkF4MXNkTEh5dHJ0MzdRTnR5WE9XdFN3VDJrSjhxcl9LOGRiZ2w2dVBXSFRPYzRPS3EtZmFoYTZtNVJpbGt3UDk4a1kxN3lHMjBzaGc?oc=5",
       "sentiment": "Positive",
       "score": 0.16,
       "confidence": 0.68
@@ -278,6 +288,17 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTVhCT3NNOVN1YTRTV0FaOHNzSFVURUYtM09JUUdnTnFMWFN5VHREVnJ0d1ZibEY4Q1VuSld3ck42a19qY3pCSWhrYlliWjVRWmdBS2lhdEFhYnhqcWRUemVBLTltd1dHUDdyaFRIYkJlQVFJMUEySW1ScmR2MmlQeHpDNklLZllZLTBkNW5UVUYwbFhGVG5BaXl4VEJJNFhiRGZoSmJQWm9sT0JNS1Y0NTVGbE5ZaEFmZ3c?oc=5",
       "sentiment": "Neutral",
       "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-12-11-7f68d262602a",
+      "date": "2026-12-11",
+      "topic": "Climate & Disaster",
+      "title": "Himpunan Mahasiswa Geofisika “Margameru” UI Dalami Sistem Peringatan Dini Gempa dan Tsunami ke BMKG",
+      "source": "BMKG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPcEFVeEUtckEzTUJXc1RNUndOWUtocUpSLVp0eWZIWERRVk05dTRFbmZhNzZIS1lIT0dXWkNWaDQ5OF9CclhFdUhzNUJCMzY3VjFfb0RrSUowTzFoNWZnVlUyMV9GUENLcHRkUVZ1alZmM3I0TWpqVUtiRlNEbVRYbDNyTERiYjZTYkhKVUN6VEhvVHBMWFVoQVZjUEV6QUNXRmtjQ3pkZU1aVWRsT0ZxQ3VDRWZ2YUswTEVsOVBIQlBSSC04NUE?oc=5",
+      "sentiment": "Negative",
+      "score": -0.16,
       "confidence": 0.68
     },
     {
@@ -309,17 +330,6 @@
       "title": "Investor Indonesia diundang untuk promosi investasi di Amerika Serikat",
       "source": "ANTARA News",
       "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNa3hXcGs1ZXRWY0NrUWRTeHNfcDEzMHI1YVNucDRzUEgyUWJIQktoUFdhSzJIMFltOHJ6UDJFcVQ0QUdySmQ2WWZ4b2VGQWRsSG9Ic0lHRU9jVld4MzJrSGFtdXlCNmpYM1ZwSUl2TkY4d2ktYXFGb01HeGRIQ3BNeVpkeld4cFNmX2trVnlwYUtSMXlRUHl6QjJRQnFwbndnYl9MS2NQTnBxVGktOVZBcTBn0gG0AUFVX3lxTE1zbHZiN1d5ak5hRHpUMWM2YkVfLWlnSHJFQ3VRVmFrbDdsNGtCSmM4TWg0bzQ5UzRXaGZjYnpwT3IzXzlMd1FXWTlfeWg0SkJvNG1IMWxFdHIwdEY1Wm5RTDhzeXpZMV85U20xbXpsWFVJaDZoeGFpQjRtZXctVzdzV0ZVOTRJSkVYdENSQ0tYblRFZloxbTE4SDF5Y0N5U3ZNR1lwdjkzc25GR2lZSDZaZHpWYg?oc=5",
-      "sentiment": "Positive",
-      "score": 0.16,
-      "confidence": 0.68
-    },
-    {
-      "id": "2026-12-08-ef67d60067de",
-      "date": "2026-12-08",
-      "topic": "Business & Investment",
-      "title": "APICTA Awards 2026 Buka Peluang Startup Indonesia Tembus Pasar Asia Pasifik",
-      "source": "Kementerian Ekonomi Kreatif/Badan Ekonomi Kreatif Republik Indonesia",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNQzZlVWJZMjVCNzBta3lBS2Qwc0F5WDkwRjhua1dTM1I3S3NaNUN2bWgxeUJRdVMxdHNpM29MQ1pHQTMyenE2ZmkydG5JeXd2MU5nS0ZfcTNDcGc3N0VaaVA1a3d0YUljSHNxa0pTdFFBZU4xNVNidHFyVldSd1lQRzNNZmdIakxjMGx0VDk4X2dPU2doNElFaWVR?oc=5",
       "sentiment": "Positive",
       "score": 0.16,
       "confidence": 0.68

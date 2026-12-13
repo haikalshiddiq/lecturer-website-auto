@@ -1,257 +1,365 @@
 {
-  "generatedAt": "2026-12-12T07:00:19+07:00",
-  "briefingTitle": "Indonesia Hot News Briefing: 12 December 2026",
+  "generatedAt": "2026-12-13T07:00:49+07:00",
+  "briefingTitle": "Indonesia Hot News Briefing: 13 December 2026",
   "sentimentBasis": "Metadata penerbit via Google News RSS, maksimum 48 jam (Asia/Jakarta). Sentimen adalah heuristik kata pada judul, bukan dampak investasi terverifikasi. Confidence 0.35 menandai bukti terbatas, bukan probabilitas terkalibrasi. Artikel lengkap dan gambar belum diverifikasi; tautan discovery disimpan apa adanya.",
   "items": [
     {
-      "id": "2026-12-11-60bddf4770",
-      "date": "2026-12-11",
+      "id": "2026-12-12-8cec8c0c8a",
+      "date": "2026-12-12",
       "topic": "Tech / AI",
-      "title": "Batam Berpeluang Jadi Pusat Data, Ini Tantangannya",
-      "summary": "Judul RSS Jawa Pos: Batam Berpeluang Jadi Pusat Data, Ini Tantangannya",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut Pusat Data. Yang perlu diverifikasi: kapasitas, utilisasi, kontrak pelanggan, dan kebutuhan listrik. Dampak belum dinilai dari artikel lengkap.",
-      "source": "Jawa Pos",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTWdrc0hmN2xxN2tpbTJOcjFiYnJZTzV4dXl4MjdoQWVqckZteEwwclJGZGJFNUNJcVBXT1phZjNTQUNuM0NaV0p3U2o4cTZfUEJRY2duYnFCZ2F3Tllrdl80OTB3a2Y4SzMxRDU4Z054Und6eXUta3VuUXhLdDRId3hLS0oyRGV0al9NMkZ2SDNLUXp2THdPNUR5STFZYmPSAaQBQVVfeXFMTURxVDREUTNpdzNwODBHY2dLLXVneG1QQmo3emhnRTR2dHhROTd6Mlo5UUQ4em5MMTNsYnBkREFXdDItWUUwNTJGMVhtd2FSMHdPTER1aC1DWkl5U1VzSnh1MUxKbHRRYVcyUmxVTEhLV3ZjSXRyb0xZM1pJazlwcG8zVFM0d0tSM1RlRUVEMkNNR2hfOTREa1VyODlwNUdvWkpFdko?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-11T18:20:45+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-12-961e4c2e0d",
-      "date": "2026-12-12",
-      "topic": "Automotive / EV",
-      "title": "Menjajal mobil produksi XPeng SUV listrik L03 dengan setir ringan",
-      "summary": "Judul RSS ANTARA News Manado: Menjajal mobil produksi XPeng SUV listrik L03 dengan setir ringan",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "ANTARA News Manado",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQaTFrVmpjUXFxck9YVWR4WXNqQ3QxTlF4bzlYb1FGNXBOWm94VUcxZWRjTS1KRUQyVUlldk9iS2xaeGdaY2tzVFlkaFBtWUJNZmZMbDNLTjVwYVJldWZMdUJHbjRWTzZlSEZjTGJQSzNkZENmRk1aMlBoNllNcjNPaWxHdWU0Qm5DTDJzSGNLZGhwLUdWUW9TQ2tPaEIwVE9xcXc4MFRGcTIwbjVYMXc?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-12T05:58:25+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-12-114e390ea2",
-      "date": "2026-12-12",
-      "topic": "Markets",
-      "title": "IHSG Ambles 4% Sepekan, Simak Sentimen dan Rekomendasi Saham untuk Senin (14/12)",
-      "summary": "Judul RSS kontan.co.id: IHSG Ambles 4% Sepekan, Simak Sentimen dan Rekomendasi Saham untuk Senin (14/12)",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut IHSG. Yang perlu diverifikasi: tanggal kuotasi, arah perubahan, dan pembanding resmi BI/BEI. Dampak belum dinilai dari artikel lengkap.",
-      "source": "kontan.co.id",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZzViYVJhNU53QVJqcU81UlNIU3c1N2E2RHZFUkczcUFhN0d2MHlZd3MxUjUyMzBGd3d3UDE2dUI4MjhudUxkNXRKTmVBcDdOYnV4SmZqN2pUQ0lfRnlrdWg2TGQ2OTRTbGVIdHE3UG1heElMUmdzSFgyS2ZPdjFOX0hsRFRfQl9Id25FQ3hTTWNKaFF4REtGZXBkZ3pzRW83ekhsN2M4TDhqTkh2dzRDMtIBqAFBVV95cUxNcXY0Z0diOVBhcUZXOEJSaENUVEUyV0dOWHoyMEF3c0wtNnZ2T1N4VmpfcExrUzJpQlJnV1dJQm1oa2w2a0VQV3VDaldIWHBjb0d1cUdGTVFWMWJoczFoNmVIYWMxR2I4U1ljVWRLZ2loX1F3Y2xjdVVoQjFSNjRTZjBqR254SjNxTFNxNC1KNFVPOXRnQW12VC1KWHd1dmFsLV9HZy1STFU?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-12T05:15:31+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-12-e108c0baa3",
-      "date": "2026-12-12",
-      "topic": "Business / Investment",
-      "title": "Pupuk Indonesia Tancap Gas Perkuat Industri Pupuk Nasional, Bangun Pabrik NPK Rp682,9 Miliar",
-      "summary": "Judul RSS agrofarm.co.id: Pupuk Indonesia Tancap Gas Perkuat Industri Pupuk Nasional, Bangun Pabrik NPK Rp682,9 Miliar",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut Pabrik. Yang perlu diverifikasi: nilai investasi, kapasitas produksi, dan jadwal operasi. Dampak belum dinilai dari artikel lengkap.",
-      "source": "agrofarm.co.id",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNd1hQSVFVSVJMOW1WRnlMQU9TNVdXSWZZRmNuZW9YdUpmQnVaRGh0U2ZlXzhDbHRZckhscVIzMmh0ZHU0UUlhX3hkRVR0c1FNRmhpLU1zZ2R2bTNqaGxTaEtrR191cndkN0tLOFk3SUJTQjNVeElPUDhJWTh5YUpxWGNIMlhDUzd3VXlKdXltLWNpZUcyRUpBMUVjV0FyRWtnblRQVDh3NjNjWFJCMnJ2Z2NaS3pvUmJBNUhkMEx3QkRxZTQ?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-12T01:30:21+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-11-ba5d22c392",
-      "date": "2026-12-11",
-      "topic": "Infrastructure",
-      "title": "Infrastruktur Transportasi Awards 2026, Apresiasi Pembangunan Berkelanjutan Menuju 2045",
-      "summary": "Judul RSS transportasimedia.com: Infrastruktur Transportasi Awards 2026, Apresiasi Pembangunan Berkelanjutan Menuju 2045",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "transportasimedia.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNZS1HSHk0eHdJLVExam0tLVRLOEJEUjZleXBiVW5seElJV0JIN09NMVR6aGxPQk1IRUJEWTZReG9WTGhES2E3cDBmTFB0ZENZSmd1VkZaN1RMUVAtTTFySkVaVGJvTWFvcVJPWGJReFBiWGFkb3RVU1ZGejA1OVloMS1kcmhrZDZlSG5yMjBHdTRYbGNEMjVaclZGV1NfRlJVLXREOG54NUFTRWdVU1p0TWhYNTd4UVFhZEdtQVJfS19oV2dUa0NBMw?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-11T23:10:06+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-11-4aa2838ad4",
-      "date": "2026-12-11",
-      "topic": "Startups",
-      "title": "Peta Ekosistem Startup dan Industri Teknologi Indonesia: Siapa Pemainnya, Sektor Unggulannya, dan Ke Mana Arah Pertumbuhannya?",
-      "summary": "Judul RSS Majalah ICT: Peta Ekosistem Startup dan Industri Teknologi Indonesia: Siapa Pemainnya, Sektor Unggulannya, dan Ke Mana Arah Pertumbuhannya?",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "Majalah ICT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPT1JCRDF2dll6OGIxSXRMalNjcVM1MjNrNGVPdTU0Z3kwek5ndVQ4c29mYnEtXzE3VGd5Zi1iaXVwb09kQXRiaDlPaGV4RHlCaHpKNEtSeDBUSmNyT0FpVFM5b2hNb2xNM2tyY3VGOWtKaUdrdkNQNFEyODdIeUlYdXpwT2I5OFZnX3NPY2RtMndJSi1SY2t6ckowVWc2Q0VicGlZb2tBVnlNOHdHOW11bEpPNkhXc0Zab0RTQUh4XzQtdlhST0hyUWtIOFZ6RjZkcGZ6d2VfeEVvR1hyaGRDaGhwNDg?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-11T05:42:00+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-11-3a558154d1",
-      "date": "2026-12-11",
-      "topic": "Regulation",
-      "title": "OJK Beri Izin Usaha Asuransi Syariah kepada Astra",
-      "summary": "Judul RSS Demokratis.co.id: OJK Beri Izin Usaha Asuransi Syariah kepada Astra",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut OJK. Yang perlu diverifikasi: dokumen resmi, tanggal berlaku, dan pihak yang terkena aturan. Dampak belum dinilai dari artikel lengkap.",
-      "source": "Demokratis.co.id",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1kQkVUb0pmR0pRUEVrS0lMbW10a0dOUm44QzFpTjd6QkNUSDRodHZiSmtXdWdyVEJNZXZUekcwRkczd1JQWXBJY25BUWJhTTFSOFBwa0V2TnZQVGMzbFN5VlVWcjAzeWM?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-11T16:43:41+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-11-e09b555fbd",
-      "date": "2026-12-11",
-      "topic": "Tech / AI",
-      "title": "Investasi Data Center Indonesia Terhambat Aturan dan Listrik",
-      "summary": "Judul RSS Technologue ID: Investasi Data Center Indonesia Terhambat Aturan dan Listrik",
-      "sentiment": "Neutral",
-      "score": 0.0,
+      "title": "Prospek Kawasan Industri 2027 Makin Cerah, Data Center Jadi Motor Baru Pertumbuhan",
+      "summary": "Judul RSS konstruksimedia.com: Prospek Kawasan Industri 2027 Makin Cerah, Data Center Jadi Motor Baru Pertumbuhan",
+      "sentiment": "Positive",
+      "score": 0.25,
       "confidence": 0.35,
       "impact": "Judul menyebut Data Center. Yang perlu diverifikasi: kapasitas, utilisasi, kontrak pelanggan, dan kebutuhan listrik. Dampak belum dinilai dari artikel lengkap.",
-      "source": "Technologue ID",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNFdQaXAwZUtqX1NUeGZnNGV4QTFfY1NSN0g4cmFwYV9QMGlBZ3VKUHJpbThheGxhVUtnalk5TS0wYzAyTGNKM1RXREtxR2VXSUJlT1MzQ2JPMkxQUWllZ1Zzb1l3eTltUl84eVhDZldES3M0cWJsdGZXZEVvR09aSllHOUtndDdvbVFr?oc=5",
+      "source": "konstruksimedia.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPQl9DWGpCVlhMbkE1Xy1HdnpIZGlTYUpIVWtSMi1CUVVDV0hWcS14U1JpeTZza3ozR3RldW5HMGVqZ2RkbjRvY0dObDZTaUFnWnJaX1RXSkMzUlJwODJfYVJMbTJISGkwLUhLQjdYekdhLVptZUNwYUdHc2ZTdDFrbmlob2xLVFFKRUd2N3FWSTAyRjFnblFZZTNHN2VsQzJDemNhRS1ua3BhTnk0bFZn?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-11T17:30:00+07:00",
+      "publishedAt": "2026-12-12T19:26:02+07:00",
       "imageUrl": "",
       "imageAlt": ""
     },
     {
-      "id": "2026-12-12-f170be69fb",
-      "date": "2026-12-12",
+      "id": "2026-12-13-7f69d9a10c",
+      "date": "2026-12-13",
       "topic": "Automotive / EV",
-      "title": "Persiapan Liburan, Ini 4 Cara Memastikan Ban Mobil Listrik Aman",
-      "summary": "Judul RSS Bisnis.com - Otomotif: Persiapan Liburan, Ini 4 Cara Memastikan Ban Mobil Listrik Aman",
+      "title": "Mobil Listrik Bekas Harga Murah, Kenapa Nilainya Bisa Turun Drastis? Ini 7 Penyebabnya",
+      "summary": "Judul RSS INTRIK.ID: Mobil Listrik Bekas Harga Murah, Kenapa Nilainya Bisa Turun Drastis? Ini 7 Penyebabnya",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.35,
       "impact": "Judul menyebut Mobil Listrik. Yang perlu diverifikasi: harga final, jadwal distribusi, dan ketentuan insentif. Dampak belum dinilai dari artikel lengkap.",
-      "source": "Bisnis.com - Otomotif",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRV9LMk4wR2d4bE1VMGY5UWpuaFN1MzN2bFVZWUVqdURMaEFNc0J6UG50YXlIR29XUDBVWEJnUzF6NklBUmpPaGZzd0VrM3NMRnFFanNnaWVNVDdOMlk3b1UzX0NUempqdDNub3VUVEF3WTFYSFVfMG9oZ0NjWlNEaVhfM19XM3M5Sm9lRTZvcnNaY3lfcGxyMzZicHRZdEVZdTdFMnNIU3N5dWo0RmM1ejBRcWtnZw?oc=5",
+      "source": "INTRIK.ID",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWWY0YkV2d2xHNnRpYVo0bFJPZUdiUEFPNWE2S1Jmc1VlQlF3RkpuaGVSZ0hFOGZ4RjBJemd0QmdMM1hBYm0zS0x1MHpfQ2p3VExXdkdxY0p3LVRhSUZFdElzVmlhbDBfSzkyRUFySFMtdVlPYkZfUnVBcm53ZmZJbl96TXdkWnpCV2FpUzg1N1otTnhfMnZTeWlQYnIwcDd1YlFsQWRn?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-12T05:09:45+07:00",
+      "publishedAt": "2026-12-13T06:17:33+07:00",
       "imageUrl": "",
       "imageAlt": ""
     },
     {
-      "id": "2026-12-12-d4e581d6c0",
-      "date": "2026-12-12",
+      "id": "2026-12-13-5602e2746e",
+      "date": "2026-12-13",
       "topic": "Markets",
-      "title": "IHSG Sepekan Melemah 4%, Tertekan Hawkish The Fed",
-      "summary": "Judul RSS Bisnis.com - Market: IHSG Sepekan Melemah 4%, Tertekan Hawkish The Fed",
-      "sentiment": "Negative",
-      "score": -0.25,
+      "title": "IHSG Hadapi Tekanan Asing dan Rupiah Jelang Keputusan BI",
+      "summary": "Judul RSS شبكة تواصل الإخبارية: IHSG Hadapi Tekanan Asing dan Rupiah Jelang Keputusan BI",
+      "sentiment": "Neutral",
+      "score": 0.0,
       "confidence": 0.35,
       "impact": "Judul menyebut IHSG. Yang perlu diverifikasi: tanggal kuotasi, arah perubahan, dan pembanding resmi BI/BEI. Dampak belum dinilai dari artikel lengkap.",
-      "source": "Bisnis.com - Market",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxOTDREMGJhcXMyaFZ0SnhrVl9MOHZseGFLQzZVSU5wVkZGQmxtUnVuTEJGR2w0QUJrTkNPS0JHLUNEOGNKRGowc0tkRUVVWnIzak5aXzFCUVJFcUVuMDg2WXhFbDNZN1VBeG5jNzhZbXp3ZjNoa2YzdDNLbDMwYjhiQ0dDa0E4ZHZlVXBlOUdiZDBOdU9xa0t0Q3FEQVViUQ?oc=5",
+      "source": "شبكة تواصل الإخبارية",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1UMkhTalNRc1JjVEszNXFKZkFmNG5JbnlPYlA4U2tIUjRoWEtSa010dlNCOHpnUmo5TXJqUzFvbmJ2cjFBQmVyRDJobHE2dzlTYnIw?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-12T05:00:01+07:00",
+      "publishedAt": "2026-12-13T06:37:35+07:00",
       "imageUrl": "",
       "imageAlt": ""
     },
     {
-      "id": "2026-12-11-732c19328c",
-      "date": "2026-12-11",
+      "id": "2026-12-13-e2b990c9f4",
+      "date": "2026-12-13",
       "topic": "Business / Investment",
-      "title": "Satukan Kekuatan Akademisi dan Dunia Industri, Uhamka, PIKKO Indonesia dan PT Agriku Industri dan Distribusi Dorong Inovasi Berkelanjutan",
-      "summary": "Judul RSS Suara Muhammadiyah: Satukan Kekuatan Akademisi dan Dunia Industri, Uhamka, PIKKO Indonesia dan PT Agriku Industri dan Distribusi Dorong Inovasi Berkelanjutan",
+      "title": "Gubernur Mirza Buka Lampung Creative Week 2026, Dorong Ekonomi Kreatif Jadi Penggerak Pertumbuhan Ekonomi",
+      "summary": "Judul RSS Pemerintah Provinsi Lampung: Gubernur Mirza Buka Lampung Creative Week 2026, Dorong Ekonomi Kreatif Jadi Penggerak Pertumbuhan Ekonomi",
+      "sentiment": "Positive",
+      "score": 0.25,
+      "confidence": 0.35,
+      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
+      "source": "Pemerintah Provinsi Lampung",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOMkh2c0F1Wmw4MkkzTGJaNVNWWjFwc29fUHZBTXNuVnVJUFlMTFFyNGVwSU5VZzdPWUZXSUp6eTFpYUVzTEl4cGhpcEx3OVNpTlBTRFFobXIyQ1VUd0RJSmYydDRhX0loVDhONHc4OWY2eEFMcEpnUjZIOXNTN2tJQkhBdlJ1bDNZS3lFVWV4dkV3ZEdxeml5Z3dkaHVuWlhheGhHemVJTlU2cmJQeWZ0d2JxM1dJN2hzZUVXX0R4ZzlWQWV1SkMzTjkyWFk5aGJ5ZzdxQmgtZFZ6Y0NfQ2RvY2FwVk4tRWM?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-13T06:55:00+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-13-e8bb817ac3",
+      "date": "2026-12-13",
+      "topic": "Infrastructure",
+      "title": "Nataru 2026 Tanpa Rekayasa One Way di Jalan Tol, Ini Alasan Korlantas Polri",
+      "summary": "Judul RSS BeritaTrans: Nataru 2026 Tanpa Rekayasa One Way di Jalan Tol, Ini Alasan Korlantas Polri",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.35,
       "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "Suara Muhammadiyah",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOMjkzWVN6X0NDNXJmQWZheENURzZGRGpMaDZjTE5SME9XZkU2VUM5WXlkYnZ5ZUdoRkxWbW9WbjJmU044TGdyc2Y3ZjBjOWdfYWxPbVIwZ3JpcUY4SURfUzRCREFWYmZPWFN1dS12dXJwMndEczNIQ21xcE1CbGYtanhUVFZVaXVLMXZXOUI5cTdWOUNRZnlEUDJ6TlozSmdfdGpsVVhUVVViV0FNamUxZmZWQ3FlWTU2NzI3VVBKcFZxVDR5dkNpYkd1RVlHclZCbzhTLUNhT3Fla1lpa1pKSEQwTXZjc2E5T2lRMDNOQkdLNXNuMjFYdlF5bEozZw?oc=5",
+      "source": "BeritaTrans",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9jRVZhMlc4akxlYTRINFl5aWw2UXdzbkRHRlRHazExbXFtTDBONWZ6b0QwVHZnTXhzRzhveENja29tLW9EWUQtNm03WTFPa0ZveU5wdm1MVVdpMVpuTVh1REZ4NnYwdTlQc3JFVTd3TGNaWnM?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-11T22:32:48+07:00",
+      "publishedAt": "2026-12-13T01:03:26+07:00",
       "imageUrl": "",
       "imageAlt": ""
     },
     {
-      "id": "2026-12-11-f109f73218",
-      "date": "2026-12-11",
-      "topic": "Infrastructure",
-      "title": "Libur Nataru, Tol Serang-Panimbang Seksi 2 Dibuka 19 Hari",
-      "summary": "Judul RSS CNBC Indonesia: Libur Nataru, Tol Serang-Panimbang Seksi 2 Dibuka 19 Hari",
+      "id": "2026-12-12-a6b5d81cc2",
+      "date": "2026-12-12",
+      "topic": "Startups",
+      "title": "Cool Japan Fund Ditutup, Bagaimana Dampaknya bagi Startup Indonesia?",
+      "summary": "Judul RSS youngster.id: Cool Japan Fund Ditutup, Bagaimana Dampaknya bagi Startup Indonesia?",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
+      "source": "youngster.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPallFYXEwQ0FlOFJCQ3RWYk9iVDVyVDJOLWRXa3d6S2s0bmU3UGd3SXczN29hZWhTc2puem0wdElrTDJQMzJiWlFkLVhOSWR2ZFJQeXYyaUQxbzdXYmo3ZWFhajJvQXpBRmpLVG8yZFpVUU5GU0FEWGVmYlpGenJOYUw0djZSb3hvWXFVc2c5c3V2bEpGaWY4UEVvbTdEeFM2S0VYdWItTWdjWnhoWVpFOWE3NEY2TzNFRHBkSmVTV1ZnQ3lFbkFCWktnY9IBywFBVV95cUxPallFYXEwQ0FlOFJCQ3RWYk9iVDVyVDJOLWRXa3d6S2s0bmU3UGd3SXczN29hZWhTc2puem0wdElrTDJQMzJiWlFkLVhOSWR2ZFJQeXYyaUQxbzdXYmo3ZWFhajJvQXpBRmpLVG8yZFpVUU5GU0FEWGVmYlpGenJOYUw0djZSb3hvWXFVc2c5c3V2bEpGaWY4UEVvbTdEeFM2S0VYdWItTWdjWnhoWVpFOWE3NEY2TzNFRHBkSmVTV1ZnQ3lFbkFCWktnYw?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-12T09:04:43+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-12-b090dc38f7",
+      "date": "2026-12-12",
+      "topic": "Regulation",
+      "title": "Orkestrasi Lintas Kementerian di Harbolnas 2026: Memasang Pagar Regulasi demi Produk Lokal",
+      "summary": "Judul RSS Jernih.co: Orkestrasi Lintas Kementerian di Harbolnas 2026: Memasang Pagar Regulasi demi Produk Lokal",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Judul menyebut Regulasi. Yang perlu diverifikasi: dokumen resmi, tanggal berlaku, dan pihak yang terkena aturan. Dampak belum dinilai dari artikel lengkap.",
+      "source": "Jernih.co",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQRjF3V25EdEQ5ZTEzZzVmMlkyNm5CVUV0QlA0ajJwQ1JzQVZSZXFZcGRfcTNtRkdXRDlsUHNvR2FDT0J0VFM0VWxSY0dYLUkzSUZOTHVROVZ5QTlMSmU2bm9DN25faGY0cEpUMWRXdVJQRk1qa2VGRUVOU0l3cHN2RkV3SGZZelE4OUk2cUkxN1hQY2s5MlIxWkhZMXpVQ3FCWF92Y1dPdUlON0dSVm1jMnNXNG9SdWJ2OUE?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-12T16:12:10+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-12-26cb5c7af2",
+      "date": "2026-12-12",
+      "topic": "Tech / AI",
+      "title": "IDPRO Dorong Indonesia Jadi Pusat Data Center dan AI di Asia-Pasifik - infodigital.co.id",
+      "summary": "Judul RSS infodigital.co.id: IDPRO Dorong Indonesia Jadi Pusat Data Center dan AI di Asia-Pasifik - infodigital.co.id",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Judul menyebut Pusat Data. Yang perlu diverifikasi: kapasitas, utilisasi, kontrak pelanggan, dan kebutuhan listrik. Dampak belum dinilai dari artikel lengkap.",
+      "source": "infodigital.co.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOOEZCUjdRRnBPSjNjN3EtZFFwNXBNYWtjeEpnZTZ1eUVQMkQ2YlhPdVZwMzdBODFXcUE0YlhHd3FpdUx6YU8yeXI2ZUxpOERId3dqemhpUG9FZGNMdmZzZWtNSjlacVR2M2hLcTU2a1E3d2p6V0VGY0VGY21pbWFrQnBud3pRRWV4U1FsS2dfT3ozTGFVcVJKbVRJVjlWSWptb0JveXljTnN1MjRHdEV2a9IBqwFBVV95cUxQb1phdXNpVWNlRDNDNGJ4aDI3Q09xNXdDTjNZYl9BQ0psWlgzMm9FaW5abTRYSVJmZ01TS1AtbTZOOVdjMmxBX2UzVTU4bWUyNVpaVkhpNEktalBNeEdLQ25aMnZjZkR0a3hjdUphYnUyaHNXZ0R5SXBQbWx5amU1LVVUY1ZnX1RvckNxLTY3M3NnQ29HcFJEYndyaDJaRkUxMUc0b2J2aDVDUDQ?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-12T13:00:00+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-13-fac97b65a3",
+      "date": "2026-12-13",
+      "topic": "Automotive / EV",
+      "title": "Harga Mobil Listrik Desember 2026 Bertambah, OMODA O4 EV Dibanderol Mulai Rp329 Juta",
+      "summary": "Judul RSS BeritaTrans: Harga Mobil Listrik Desember 2026 Bertambah, OMODA O4 EV Dibanderol Mulai Rp329 Juta",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Judul menyebut Mobil Listrik. Yang perlu diverifikasi: harga final, jadwal distribusi, dan ketentuan insentif. Dampak belum dinilai dari artikel lengkap.",
+      "source": "BeritaTrans",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBSdUhmaTAtZmJ2Qms2eUlBOUgxb0ktQV9DOGh4WlNoeVFJN2hOTjNIYm5oMEgxTGYtYTRuSFlRSDQ2RlpVczNFTkU5SGhmd0pySDUzRDRnd3ZJbERCOFZMaFJlWkJucGx6cFpoa1pNTHRKMkU?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-13T01:03:19+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-12-85c3f0727a",
+      "date": "2026-12-12",
+      "topic": "Markets",
+      "title": "Kenaikan Suku Bunga The Fed Tekan Rupiah, BI-Rate Desember 2026 Diprediksi Bertahan?",
+      "summary": "Judul RSS InvestorTrust: Kenaikan Suku Bunga The Fed Tekan Rupiah, BI-Rate Desember 2026 Diprediksi Bertahan?",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Judul menyebut Rupiah. Yang perlu diverifikasi: tanggal kuotasi, arah perubahan, dan pembanding resmi BI/BEI. Dampak belum dinilai dari artikel lengkap.",
+      "source": "InvestorTrust",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWVhRU2M3c2lYWW92TE0tdkhtaVoxTEk4Q2Nsal9vd2czUmozcGtVQjc0UGJlbXI1UDRfWFBhWUpDeGREamNvVXdtTXhZT25OVTM2U0lEMTh5eTkycTBxUlRBLW5aZ1VLRUM4SzdSRDlDNGJFWlFfdjU2emNNNW5KRWh0RFlxZlBNMmhuOXAyYmxmLW5pVlJQc1lqQ01MR1haSEQ5T1ZjNDVob3JCOTEtRkpSTzVZUXd0YjVlQVh3?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-12T19:50:00+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-13-32cde33389",
+      "date": "2026-12-13",
+      "topic": "Business / Investment",
+      "title": "Prabowo ke KTT G20 AS, Indonesia Bidik Investasi & Akses Pasar",
+      "summary": "Judul RSS CNBC Indonesia: Prabowo ke KTT G20 AS, Indonesia Bidik Investasi & Akses Pasar",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.35,
       "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
       "source": "CNBC Indonesia",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaXpuRXliZF9DNVVoXzZYdUp4aUt2cWZab2xhc2pwSEc1cFZiOXZEOHNhczQxNkhZYWV1QkZZRG9CUHVNVXNlLXNncGx1enVRRlpnZGtTRWZDNW8tTGY2eVZ0ai1RQ0tiZ0dRaWlKXzJtaGRWa3RzUTN5QlBRZ3JXR1ZBWTU2NFVlTk1UbjJGTUxJZmozWFJJZDJqVzl4YWVodUFvQWJodW56ZEFDdUphQVJSR1Vpd9IBuwFBVV95cUxQc3VaXzVhSjRkZFZVVUphUGpSX3MtYjVuLUQzQTE4d3JQY2xSdGVDUEc5dWszSHl3MllqcTBfY3hBSUg0OVFLWHkxWExra1hmaGRnVl9jWVFIc2dHV25vTk1PRkpkZEtGOXhpeUxzNjlUZXNEazl6cm9FNWZJbEJaOWJxWWxNU2JCNU1NRWdZblZaRkJNYm4wam4zUWJZOUt0MElwaEZ1NHZ2SzBRUFBjaWtJVmw1VTBnR0xJ?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOa24wSFJtRXFVWEtTYkRiR2ZEWnhoWlUxdUJpN0h0S1J2elp5U3dCQW14Q2xSaEdxS1ZkUnlSTGg4RjRlc0JSenM0QUwzb2FqSWNMOVRUaFBjeFFuc0tzcURocGVWT1c4cUluMjdFZV94bzhoMUo0Vy1qbElJS0h5YjAzUnJvYk5fSU5EczF6TE8tRkUyZzRoMGJHTE1aSmVFa3V5bUZTMHU4V0JtbW9fTVRWbHVEWkRCZUHSAb8BQVVfeXFMUERJUFNqc0NDbTdONk1qb3o1WkRoUGdFTjZvLVpwWC14d2lHT1k2Mk1tbGdqbFFiT3l4THhsWTV6ZlJIanJyY0Q5VklYWW5GaWJBbWlOejRxazdaaWYxd1BJSmc3STdUYlNvWkI1S3E4Ty12V1M4Z3lRZklqLU1tam5GcU9WdXFfTzdLdlh1dzl3LURqU2czZ2E0a09nT3owNXUwX2dLbDNIZlZpa05KQVdTNm1YeDIxSURSbTBRcjg?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-11T16:12:00+07:00",
+      "publishedAt": "2026-12-13T06:20:52+07:00",
       "imageUrl": "",
       "imageAlt": ""
     },
     {
-      "id": "2026-12-10-1542201b4e",
-      "date": "2026-12-10",
+      "id": "2026-12-12-d6ac688ea2",
+      "date": "2026-12-12",
+      "topic": "Infrastructure",
+      "title": "Sabet Predikat Charging Hub Tol Terbaik, HVT Perkuat Ekosistem Kendaraan Listrik Nasional",
+      "summary": "Judul RSS transportasimedia.com: Sabet Predikat Charging Hub Tol Terbaik, HVT Perkuat Ekosistem Kendaraan Listrik Nasional",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Judul menyebut Kendaraan Listrik. Yang perlu diverifikasi: harga final, jadwal distribusi, dan ketentuan insentif. Dampak belum dinilai dari artikel lengkap.",
+      "source": "transportasimedia.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQMXNOYkRFTERXcDZucFllcDUyTnFUNlpiTGZuNzVkckJGbHRDaDJzTGs4cy1XbzVsbVJzRzJENlczUmYxeHdxeC16U1lvVlhoNGtmajR2SHYycXNZa3RVd3lQWlNjSmpKeWhXYThHTnpTZ1o3eGRyYUpBMWFLZmJocUVLR1FPYzgyMTdZeGZOWWZpb3daYnh3U1FXSWkyNDFXeUZMY2k5WmItT3otdlQzT1EzMEg4ZC1jcXMxOU9UVFN0NW1GVDIxdzZzdw?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-12T23:05:25+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-12-6abd7242d9",
+      "date": "2026-12-12",
       "topic": "Startups",
-      "title": "Deep Tech Jadi Peluang Baru bagi Startup Indonesia Menembus Pasar Global",
-      "summary": "Judul RSS Vibizmedia.com: Deep Tech Jadi Peluang Baru bagi Startup Indonesia Menembus Pasar Global",
+      "title": "Usai AI Menyedot Pendanaan Tahap Awal, 2027 Jadi Tahun Penentuan bagi Modal Ventura Kripto",
+      "summary": "Judul RSS CoinDesk: Usai AI Menyedot Pendanaan Tahap Awal, 2027 Jadi Tahun Penentuan bagi Modal Ventura Kripto",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.35,
       "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "Vibizmedia.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPOE9nUHdXLVI3dUZTdmVDYlV6c1ZySzRNLVNMc28tZV9oSlFsdDgzSHp4QmhaZzR3NkF3S0lMcHY5OFdPbnlfOFFxNGJoekZTejBnWXpoZlFNeUVOVVcwTk9ZYlBWRUpPTHdPdXZvZ3VoUTNBVTVsbXpKU1Z4eHJTNUlacmlnZVd4OWxxUFRTYjFSWHYxWnpqQU9lREViTXZYbWFUMVp1YllndXdFNE91MEhYSU12QldVbjBnd1lR?oc=5",
+      "source": "CoinDesk",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPS2RQMlJiM05FSGc4NHVRX1RHV0w2VzBSdDNOTVpLbjF6WjRLTXo2eGwxdFFmVmE2VFFWRFl4LS1wTXNaNmdPZ0lxeXNFUHZ5UFhxb0ltTUQ3SjlnR0luaE44bFVfempyLWJVd1FWS091Ykxuc1JDWk80V3pmb1BadTRRa3Bjc1ZETy0yWkczbGo0NmlOTXk5N3NxUHJsWDhzOXBsUElHX1dnTkhBOXFZcV9IYw?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-10T19:14:56+07:00",
+      "publishedAt": "2026-12-12T06:38:01+07:00",
       "imageUrl": "",
       "imageAlt": ""
     },
     {
-      "id": "2026-12-11-daa8ab69cd",
-      "date": "2026-12-11",
+      "id": "2026-12-12-88c233a756",
+      "date": "2026-12-12",
       "topic": "Regulation",
-      "title": "Dukung Penertiban Tata Kelola Tanpa Ganggu Perusahaan Tertib, Joko Supriyono Dorong Aturan Turunan UU Reforma Agraria Jaga Kepastian Berusaha",
-      "summary": "Judul RSS Sawit Indonesia: Dukung Penertiban Tata Kelola Tanpa Ganggu Perusahaan Tertib, Joko Supriyono Dorong Aturan Turunan UU Reforma Agraria Jaga Kepastian Berusaha",
+      "title": "Pelindo Sinergi Lokaseva Kantongi Izin Kawasan Berikat Tanjung Emas",
+      "summary": "Judul RSS InvestorTrust: Pelindo Sinergi Lokaseva Kantongi Izin Kawasan Berikat Tanjung Emas",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.35,
-      "impact": "Judul menyebut Aturan. Yang perlu diverifikasi: dokumen resmi, tanggal berlaku, dan pihak yang terkena aturan. Dampak belum dinilai dari artikel lengkap.",
-      "source": "Sawit Indonesia",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQUUUtWl9KZkZMdklhTFh0RVZERTZZck8yb19mZEowNUgyTVFBV3BvSmpqTnFPQU04bzZFTlltWEFwNXRvZnJMTjI2d3hFSnY4ejlTanJzRVF0SWJ4MEhqSThrX1JyMVNfTWUySVMtbEt4ZmIyc2xlcjktRlowS0FBZXRodU5yM3dzT2JaQkRXMG9USjhlSmVENmttTUVQQ3c5X0Q1TGtiM2pSQ1czU3RPNTB4ZjZBQjZhNzFvWlNnVmhHLTE1UXAxbEVwVDI2cXUxbzlkUWlVbXo0WFNILU9GbkFfZnR2RmZVdXU3ZndUWWlMWFVvYkNCWEpMcw?oc=5",
+      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
+      "source": "InvestorTrust",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNejVXMzBLbU1SY2x4OUdhVWJrRW5jYTltYVpqdHNqdGFnMC13TDFMRWo3LUZzVGQyUVJ6Rkx1SGpRdEZBay1lX002eXZHSTUzVG1DZlhkWU5VYlNaUnd0eUpLdFRLX0JvOXZoODJxZ0VzOTNET2w3OVJCVnJGUjc3RXczR2ZsVExoVVB1Z3VGOGxHY2RqRHRodVdHcDFxQTJCdTh2SjVVeVg5bXlp?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-11T14:04:35+07:00",
+      "publishedAt": "2026-12-12T13:11:00+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-12-40bd983bd0",
+      "date": "2026-12-12",
+      "topic": "Tech / AI",
+      "title": "Kepastian Regulasi Jadi Kunci Percepatan Investasi Data Center, Kapasitasnya Diproyeksikan Capai 3 GW di 2030",
+      "summary": "Judul RSS SWA.co.id: Kepastian Regulasi Jadi Kunci Percepatan Investasi Data Center, Kapasitasnya Diproyeksikan Capai 3 GW di 2030",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Judul menyebut Data Center. Yang perlu diverifikasi: kapasitas, utilisasi, kontrak pelanggan, dan kebutuhan listrik. Dampak belum dinilai dari artikel lengkap.",
+      "source": "SWA.co.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNUWY2NnJSSjNrWWxLM0RuS0hVTGNmYWJnaWNSTDVGS3ExN3JESmh2dDVGZHZpSnZDcEVhT3VoUnRZMXA2aVdzNy1WMlJoa2Z1RGdNLTlkU1J0NGtvSkV6ZjRLSVVtWnNNM19DVmlrbVJzWUpyMUJUOU5VdC1QTFhPVk9adzBTNjd1enZ4Y1dUTzBXMDFjQjlCMG9UX2NtSktCVjlBUXQyeUVBT1UyN1NLWF9rbHVFeUpyUzIyak9ReDIxTFJtVWY0NV9acE56OFktNTdRSg?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-12T11:00:00+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-12-c44b5f5a66",
+      "date": "2026-12-12",
+      "topic": "Automotive / EV",
+      "title": "Kendaraan Listrik Melesat, Bali Mulai Siapkan Solusi Limbah Baterainya",
+      "summary": "Judul RSS Fajar Bali: Kendaraan Listrik Melesat, Bali Mulai Siapkan Solusi Limbah Baterainya",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Judul menyebut Kendaraan Listrik. Yang perlu diverifikasi: harga final, jadwal distribusi, dan ketentuan insentif. Dampak belum dinilai dari artikel lengkap.",
+      "source": "Fajar Bali",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNc1JrTF9mZjdKdzRzamZQSU1MLTFXM01INlNqcEdscnNXSlJpN25jLXlBUGxRdTJyNFp6TUhfRWFrbWg0Q2JuekZodm9MRU1zSmZrTWk4X3hTdnVQcWtkNUYyQ3ZKck5RdzNVOFhaZXNZeUtwcVI5eTdMMndWNkh5ZUl0cERsRjlUVnltdFJLdjVMcEItbmxz?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-12T21:33:00+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-12-52143716bc",
+      "date": "2026-12-12",
+      "topic": "Markets",
+      "title": "Sebulan IHSG Tanpa Saham HSC, Volatilitas Turun 65 Persen",
+      "summary": "Judul RSS Emitennews.com: Sebulan IHSG Tanpa Saham HSC, Volatilitas Turun 65 Persen",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Judul menyebut IHSG. Yang perlu diverifikasi: tanggal kuotasi, arah perubahan, dan pembanding resmi BI/BEI. Dampak belum dinilai dari artikel lengkap.",
+      "source": "Emitennews.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxORmNPMHREcWdzSVVtUndPVVI0aFkwNmh6LURNaFlud3NKMC0zckFoNHRaY19LaTMtUnU5LUxXUGt0LTJkNUZyNmE3VGZ6NG5wWVdCbHlpc29QcVplUmFOWVdzNTB5WjYxci1GbE55SWJ5MjNjZHVtNDhIdzl1eDN2eTk5LS03M3FlLTQ3Xw?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-12T19:04:00+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-13-94adfe4b8d",
+      "date": "2026-12-13",
+      "topic": "Business / Investment",
+      "title": "Dwi Rahmad Toto Andalkan Properti dan Strategi Buy and Hold untuk Investasi",
+      "summary": "Judul RSS KONTAN: Dwi Rahmad Toto Andalkan Properti dan Strategi Buy and Hold untuk Investasi",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
+      "source": "KONTAN",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPVGFwYjdsVDN5QTNibTJESDByVVd5THkyTWE2RkUzWDNXSWtXSG5NU29OY2JzQkNaTWl0Ykp1aVJhYnlkSHg3NXN1NEFBaEc5Uy0tUHVlOTVYN0Iyd2VWQW13cVdFUjdHa2hQYkhUbk5UYlBjZWJ1V0RZWDRlRVlFdmE3dHNXOGhuRTZNa2tsNTQ5UEF1TFc3ajlnbUt2ZG5QRHQ4REdJWFpMd09sZVE?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-13T05:50:44+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-12-ffa5bbb805",
+      "date": "2026-12-12",
+      "topic": "Infrastructure",
+      "title": "5 Proyek Tol Baru Jakarta Telan Rp74,6 T, Target Operasi mulai 2028",
+      "summary": "Judul RSS CNBC Indonesia: 5 Proyek Tol Baru Jakarta Telan Rp74,6 T, Target Operasi mulai 2028",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
+      "source": "CNBC Indonesia",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNWFRDbVFoUDB6MllyaGlTd2tLREJfdUZJb3NwWXdwbzJvU3dLRWVCVmJpSnpfbjFlNXdXT2JzRE1kZ01Oam13YnlxSnVQcW95Z3F0LWxFdkNWMm1FakpQNk9kLXRrV2pmT1YzaW1vV1pEZlo2RmZISkFXekZHaGJJR0FSbzJsVnhHNW90NUluNVZzeUFlY2ZjRGZENHY0cm9Mck4wQ1o0SXFvLVg4V2g4ZzJnUGFsMDNhZDNnR1UzTWs0d9IBxwFBVV95cUxOZTJCZ05YM29PQUJfVjAxbEVHNFpsYl9Jbzg4LXhVX2lZVmtlTVFPcjFWU2tsX0lvLUJKVWFSek0xbUFqb2lpWHRFVVFveTlkSHB6b0g1M0V5NUdVTGFKaGljNUFSQXFZZ3RXSE51ZlN0OUtoOG5MSkdvb3pSdDlxazFfMWRueUFXeWJpZlNrTnBlNFZVaGNoWU9HMUdnX25EaUIya05WeURwb3ZQYmhMRmNrSUdNNkdrM0pmQ3U1Q0xKTWlOVTN3?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-12T20:25:16+07:00",
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "2026-12-11-47d60570db",
+      "date": "2026-12-11",
+      "topic": "Regulation",
+      "title": "Industri AMDK Hadapi Tekanan Regulasi dan Biaya Operasional",
+      "summary": "Judul RSS Bisnis.com - Ekonomi: Industri AMDK Hadapi Tekanan Regulasi dan Biaya Operasional",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.35,
+      "impact": "Judul menyebut Regulasi. Yang perlu diverifikasi: dokumen resmi, tanggal berlaku, dan pihak yang terkena aturan. Dampak belum dinilai dari artikel lengkap.",
+      "source": "Bisnis.com - Ekonomi",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSmlZa0s1NHlJdFdZTDhYSk5GRVB3YzZaaWl4c1A1Z0hmX2ZiSHJBYVFjeE1wekdmQy1OUkx5SnNESVVrdTVNVm91WkxIcUdnWEl0Q2FhUFFXOGNjUEpVRHNWZUZGaTZEdDU1eXpELUctTGNydWNwQjlqZ25WdV9pTWVBY2E3MExpVndyVnJyei1KNFpZXzl4d0lLN0c0WkN2ZlhKX1hVX2R3dll6MWYxaA?oc=5",
+      "discoverySource": "Google News RSS",
+      "evidenceLevel": "rss-headline",
+      "publishedAt": "2026-12-11T18:10:52+07:00",
       "imageUrl": "",
       "imageAlt": ""
     },
@@ -274,170 +382,62 @@
       "imageAlt": ""
     },
     {
-      "id": "2026-12-11-f8d9389571",
-      "date": "2026-12-11",
+      "id": "2026-12-12-a1585d7c28",
+      "date": "2026-12-12",
       "topic": "Automotive / EV",
-      "title": "Resmi! OMODA O4 EV Meluncur di Indonesia, Harga Mulai Rp329 Jutaan, Jarak Tempuh Tembus 611 Km",
-      "summary": "Judul RSS AFTERMARKETPLUS.id: Resmi! OMODA O4 EV Meluncur di Indonesia, Harga Mulai Rp329 Jutaan, Jarak Tempuh Tembus 611 Km",
+      "title": "Ketentuan Mobil Listrik Naik Kapal Feri: Baterai Harus Segini",
+      "summary": "Judul RSS detikOto: Ketentuan Mobil Listrik Naik Kapal Feri: Baterai Harus Segini",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.35,
-      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "AFTERMARKETPLUS.id",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQeXdYRGFSUkZSRkEzX3hsbG1aN0NXcTFRdjRtWlAyc0o0YUJEeWFLTXRSWlpXOF9lczh2OWl0bXljd2tvQk01NVRndWxtQm5nd05ubmh3S2YxQUhiajhGYmFOLWNtRTl1dU5uM0hRZUUwMWdKNHRsclZpamowVFMzVGtnMTZ4UjhlU1RySkJTbVN5djkxTktVN1k0OGR1S20zT0Q3M3V3QS00ek5jT09lSDNDcjNacVBBOGxkeVhmT0xOUUE?oc=5",
+      "impact": "Judul menyebut Mobil Listrik. Yang perlu diverifikasi: harga final, jadwal distribusi, dan ketentuan insentif. Dampak belum dinilai dari artikel lengkap.",
+      "source": "detikOto",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQeXZFckQ0bHBmYnU0b0NFUEVaTFdnOU81emd5bkgzYnNHaG8wd1NrT3E0d1o1RE9MNUpYX1N4dDBIcF9GTk4teHRTMHNiMERNcFRZcnpWT2Zid3BhSnRhUkRHNXpQMWEyZVd2YUs4bHJuU1ZaMDE4OE5ZdVNXa2F0YjdLNkF2ZEZJNHFPVFNyaEpfWklOdHl2aXdsb2hMVFFyQTRWVUZPTGk5UdIBrwFBVV95cUxOYXR4VU02MEpXSG1UQ05kLVpBX2JqdzVuRE82N2tickRIYkM5UUswdVd3bHBYMEwxMjVfZy16R2tYeWZuNGU5dldHNF81ME1QRmQwZGpwanJQUFpWR2t3Qi0wMjJjMmkwaVB6QUQ2dENHSUNOTVVhVkZJMU1hSUxHZTdKZTVuTF9wUGg3cU1jeDNoeERCMHdNX2JMQ2I4VXYxVVJNbFI2bnBJWUNqUFVV?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-11T22:33:35+07:00",
+      "publishedAt": "2026-12-12T19:02:04+07:00",
       "imageUrl": "",
       "imageAlt": ""
     },
     {
-      "id": "2026-12-11-62e7d00107",
-      "date": "2026-12-11",
+      "id": "2026-12-12-f2103ccb6f",
+      "date": "2026-12-12",
       "topic": "Markets",
-      "title": "Isu Transparansi Pasar Modal Bikin IHSG 'Kebakaran' Sepanjang Jumat",
-      "summary": "Judul RSS JPNN.com: Isu Transparansi Pasar Modal Bikin IHSG 'Kebakaran' Sepanjang Jumat",
+      "title": "Bursa Sepekan: IHSG Turun 4% ke 5.194, Nilai Transaksi Susut 38,01%",
+      "summary": "Judul RSS Validnews.id: Bursa Sepekan: IHSG Turun 4% ke 5.194, Nilai Transaksi Susut 38,01%",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.35,
       "impact": "Judul menyebut IHSG. Yang perlu diverifikasi: tanggal kuotasi, arah perubahan, dan pembanding resmi BI/BEI. Dampak belum dinilai dari artikel lengkap.",
-      "source": "JPNN.com",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNMG1CMGhTVXh0b3VvOVJ0U2pSRUtjejlpMjRkNmJHR1VKZ0FrNEJ2OFdGWTh0eEN2SEdIa1NLVk1Vb1ZwdUVSS1FDVkF1TkM0dmQzSXhiTjhhN2ZIS0p1eXNSVllMX3ZxQjJCdFI5Nm92WkdsQmdJdTRsRzJ1Nzl6WVZfenA5aFZuTVJGVEppN0xHQV9aZkE?oc=5",
+      "source": "Validnews.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMlJCbFVuNUx6YnFLX2F2dDVQdVA5dFYyZU9ZaWRGTHJhaWZQNWJ2aWt5WUZ3QzhIUlltZ2pLNlVKV1lpY3VaelRRNzVydDZPb0dQT2ZSUzZWN1hWdFJqb0dibGotU2JGdEdIMkVUQ0JUTUZCZFE5VHh0TkRGbHJNa3AzYVJVR2N3MVhNRkFfb3ZlcmlUV1MwZENsSzdQWTNhSHhyeWRZTE9fWm95b3VLQQ?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-11T19:01:04+07:00",
+      "publishedAt": "2026-12-12T16:39:35+07:00",
       "imageUrl": "",
       "imageAlt": ""
     },
     {
-      "id": "2026-12-11-61ede72aed",
-      "date": "2026-12-11",
+      "id": "2026-12-12-1ec05efa52",
+      "date": "2026-12-12",
       "topic": "Business / Investment",
-      "title": "Siaran Pers: Kemenpar Tingkatkan Minat Kunjungan Wisman Malaysia dan Brunei Darussalam Lewat Sales Mission",
-      "summary": "Judul RSS Kementerian Pariwisata: Siaran Pers: Kemenpar Tingkatkan Minat Kunjungan Wisman Malaysia dan Brunei Darussalam Lewat Sales Mission",
+      "title": "Sekretaris Kementerian UMKM Loto Srinaita Ginting menjadi Keynote Speaker pada acara Padisera Business Forum and Showcase 2026 yang diselenggarakan oleh Telkom Indonesia, Jakarta",
+      "summary": "Judul RSS Kementerian UMKM Republik Indonesia: Sekretaris Kementerian UMKM Loto Srinaita Ginting menjadi Keynote Speaker pada acara Padisera Business Forum and Showcase 2026 yang diselenggarakan oleh Telkom Indonesia, Jakarta",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.35,
       "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "Kementerian Pariwisata",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOSi1uOWo1TGVvb1ZjNFBPb2pfNGNyczR0cnRjOWw4TmV6Vko3S1AyaTVYVXVWSWN0NEdyQThLckg0d0RkbzN0QkJhb1V1SUNORldXa2VZUVI5b0VJbEJ3MGdteWdfeEF6ZlJUekpxYlFER1FLY0ZDejdBcEVhRmtvbHZtNEZBQzZXLUd5NUJrOUQ3R1R6anhTSXZzbV9vdDVGNXFsNDN5dVFoR3hPNnBoRXZsNkZFSk51eVBOOE5OTDh6dGFFUnF1aUs4dWlmUjJDZUtoN3pCMlZfYkVGdGphaVJNYXJpUQ?oc=5",
+      "source": "Kementerian UMKM Republik Indonesia",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBkWWVkOEU4ekhwWmg2YTBIdjNaSE1WRU5zVXBGeHJ2Z1FBT0RZTDkzUjRxLV80TjQ3eVZadm5kbmxqcG05S1o5c0V5NVNaY1Z6eFNta0JpTU5pZ1B4T0NR?oc=5",
       "discoverySource": "Google News RSS",
       "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-11T19:35:44+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-11-328fed6186",
-      "date": "2026-12-11",
-      "topic": "Infrastructure",
-      "title": "Dini Hari Mencekam di Tol Mojosuro, Bus Haryanto Terguling",
-      "summary": "Judul RSS CBN-Indonesia: Dini Hari Mencekam di Tol Mojosuro, Bus Haryanto Terguling",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "CBN-Indonesia",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOWFcwUXMzNUNuZmZCWXRSMlZLNjJhZmVHbHZSRlZwMWh2SFNvY1NhQW1aTUlPaDVRNHJ6blhpdVFxUXlQQndqRnN3LTdVZGE1Ql8tOTAwbTcyVm1xVlVPTkN0cE9GMzB1T0U3Y0VEM0FBQm9SMjQtaEdGOUVjaURJblNWM3hMV0hlVmQxWkxLLTF1QQ?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-11T15:31:00+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-10-60768486ae",
-      "date": "2026-12-10",
-      "topic": "Startups",
-      "title": "Lucidean Menggalang $44 Juta dalam Pendanaan Seri A untuk Mengomersialkan Teknologi Optik Pusat Data AI",
-      "summary": "Judul RSS Unite.AI: Lucidean Menggalang $44 Juta dalam Pendanaan Seri A untuk Mengomersialkan Teknologi Optik Pusat Data AI",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut Pusat Data. Yang perlu diverifikasi: kapasitas, utilisasi, kontrak pelanggan, dan kebutuhan listrik. Dampak belum dinilai dari artikel lengkap.",
-      "source": "Unite.AI",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObWx3QmR0WFBRMFdXVTNoTXQ2RzdFS3dmaXJlZUFfQkhsV2FIMEozendBRmY0bHl6cExNMDY1aGc2cmh3enpHQTA3M3dKem4zRmZEWWk4aDJ2UkJyNlhFWm94cTc1eWZ5YmlBTjJwcXN2T3dsekJlTEFoRjNNcjF5UEFlajV2bzEzbjVHa3JFZy0wTjNBeGR3?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-10T18:46:04+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-11-f64f9f7805",
-      "date": "2026-12-11",
-      "topic": "Regulation",
-      "title": "Dorong Kepatuhan Perusahaan Demi Kesejahteraan Pekerja",
-      "summary": "Judul RSS BPJS Ketenagakerjaan: Dorong Kepatuhan Perusahaan Demi Kesejahteraan Pekerja",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Dampak belum dinilai: bukti yang tersedia hanya metadata RSS, bukan artikel lengkap.",
-      "source": "BPJS Ketenagakerjaan",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxORU1MUEhFR3A5bXR4MjlORUVEcVNIU2RwNWVLcEtScC1wWGJOOExQVlVMdy1jcE5YWWkyN1VXTEg0dTdsV1M0b1ZxX0xfWGlSWjVzXzYyR3BONFlwNW1sQjlQR3VUWkNYUE9ySXN1UlZvNkhZY3Vval9vT3pOMTZyR0hWMVB4X0lvY2haWjNJM2N4WWF4clFKeUdBLXhtM3p2VFh3ZzFTRjJaaUdmeDZLWS1vcmNrUlFOQ1F2M1RJQk5fM3d4YUZHdmRJLVNfc3JFVU8zeHhFaXRZWW1uX2hqUW1RZnVhaGRHRGI2ZExIOTR6bjJZ?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-11T11:52:40+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-11-3b90e7dd25",
-      "date": "2026-12-11",
-      "topic": "Tech / AI",
-      "title": "Induk Shopee Siapkan Rp 17 Triliun Buat Proyek Data Center AI",
-      "summary": "Judul RSS CNBC Indonesia: Induk Shopee Siapkan Rp 17 Triliun Buat Proyek Data Center AI",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut Data Center. Yang perlu diverifikasi: kapasitas, utilisasi, kontrak pelanggan, dan kebutuhan listrik. Dampak belum dinilai dari artikel lengkap.",
-      "source": "CNBC Indonesia",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOcjlWUW9BWmFpNlJtV05jalVybDY3ZUZSRUpubzU2UFRfd2lMNEJNRnVoMjc1T0tDcTBXQjJ4dUpEQjhzOFNSR0hjcUJiZ1JKLTQ1WVpmREFMNVJKbnhEYUQ5UjJKSEJwU1Q5dmNuUmZsellkUVRyZVZ4OFpkV1pUNUhyMUdRMnJic245NWtSOXFiemVHSU8zX2hUV3dkbEFUdHNGbTFKV1l3WHdDSTJkSkJUd2JHZ2V0N2ZwNUV3?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-11T15:30:00+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-11-2f4a261829",
-      "date": "2026-12-11",
-      "topic": "Automotive / EV",
-      "title": "WRI Dorong Lima Kebijakan Bikin Pertumbuhan Mobil Listrik Makin Ngebut pada 2027, Apa Saja?",
-      "summary": "Judul RSS Ecobiz Asia: WRI Dorong Lima Kebijakan Bikin Pertumbuhan Mobil Listrik Makin Ngebut pada 2027, Apa Saja?",
-      "sentiment": "Positive",
-      "score": 0.25,
-      "confidence": 0.35,
-      "impact": "Judul menyebut Mobil Listrik. Yang perlu diverifikasi: harga final, jadwal distribusi, dan ketentuan insentif. Dampak belum dinilai dari artikel lengkap.",
-      "source": "Ecobiz Asia",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQM3JiR1Y1bXE4UmZucWhWMWxBU3VXUGFkQUk3QjBpZjJMb2hBQmEtemsyYnE0UmI3ZDFvc1FIUjBITEw2R29qS1RiYXVRU01NVTlfeHd4ZzdGakwwNVcwMl8wRmdscm9FYVk1cDhmeGRWQmt0bllIOWcyMGFESEFCckVDTGRNZlZQelJOQjNNYmZXUm1UT2ROdFU0Q05ENkFNQktibDVGOEgza1ZQd1Bv?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-11T22:22:45+07:00",
-      "imageUrl": "",
-      "imageAlt": ""
-    },
-    {
-      "id": "2026-12-11-b374c35a7e",
-      "date": "2026-12-11",
-      "topic": "Markets",
-      "title": "Rupiah-IHSG Loyo di Momentum Pemilihan: Ini Bukan Soal Wapres!",
-      "summary": "Judul RSS CNBC Indonesia: Rupiah-IHSG Loyo di Momentum Pemilihan: Ini Bukan Soal Wapres!",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.35,
-      "impact": "Judul menyebut Rupiah. Yang perlu diverifikasi: tanggal kuotasi, arah perubahan, dan pembanding resmi BI/BEI. Dampak belum dinilai dari artikel lengkap.",
-      "source": "CNBC Indonesia",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNNHA0c2dPVE9NTlZvRzg4Zk5KWFJ6WmNNZ3M5ZkJxX09kaFYySVEwNnRha1FodkdaV2EzMm9icF80UjQ4ZzM5MXdybk1jWE1rODJVVW0ySXAxa3VOOFlCWmZ5eXBrLUY5SE9XVVEwLTFyN0RyOHRzdVB5YTZ4NURHSTB2MVAxT3dFeXZnX1R1aVRCbmhORzV5YkFzejZoWHhtOWFrNnN6aEFUWTFkQjJ5bmxQYlJuaEh4SEpYSjU2RdIBxAFBVV95cUxNTmR6QW9YbXI1T0wwRFFBM2FyM2doX0dZQzJHOTcwVzVlRWtUTWw4LWZkeXBSbHpSeVh5ZHk0U3ZicVk5ZV9DMkYxRzBGSGZnWXVBTXpwNlNlMkVEdnZNRENTWEU1UE12d0tGQW5VRDM4NDZoem5MRmxOQkMyVFZuMmU5b2VILUlSVDhOQVgtSEhBVnd5WHhSZWI0Wk1MQUwtZjFXZUl0R01VZzJIUjlaQkVPcVVoTm9SeVFQdTh6aU0zMnFV?oc=5",
-      "discoverySource": "Google News RSS",
-      "evidenceLevel": "rss-headline",
-      "publishedAt": "2026-12-11T18:59:24+07:00",
+      "publishedAt": "2026-12-12T23:26:38+07:00",
       "imageUrl": "",
       "imageAlt": ""
     }
   ],
   "marketInsights": {
-    "generatedAt": "2026-12-12T07:00:19+07:00",
+    "generatedAt": "2026-12-13T07:00:49+07:00",
     "marketContext": "Indonesia news flow is mapped into business, FX, IDX, and US equity opportunity screens. This is analytical screening, not financial advice. CNY: 1/252 daily observations; excluded from FX ranking",
     "dataWarnings": [
       "CNY: 1/252 daily observations; excluded from FX ranking"
@@ -449,297 +449,297 @@
         "label": "US Dollar",
         "useCase": "Global reserve currency, imports, debt service, and defensive cash proxy",
         "pair": "USD",
-        "last": 18374.0,
-        "date": "2026-12-11",
-        "return1m": 5.06,
-        "return3m": 4.47,
-        "return6m": 2.79,
-        "return1y": 10.14,
+        "last": 18400.0,
+        "date": "2026-12-12",
+        "return1m": 4.35,
+        "return3m": 4.37,
+        "return6m": 2.67,
+        "return1y": 10.29,
         "volatility": 16.31,
         "maxDrawdown": -3.95,
         "sparkline": [
           {
-            "date": "2026-05-31",
-            "value": 17817.0
+            "date": "2026-06-01",
+            "value": 17864.0
           },
           {
-            "date": "2026-06-02",
-            "value": 17858.0
+            "date": "2026-06-03",
+            "value": 18004.1992
           },
           {
-            "date": "2026-06-04",
-            "value": 17955.5
+            "date": "2026-06-07",
+            "value": 18029.0
           },
           {
-            "date": "2026-06-08",
-            "value": 18190.3008
+            "date": "2026-06-09",
+            "value": 18031.0
           },
           {
-            "date": "2026-06-10",
-            "value": 17875.9004
+            "date": "2026-06-11",
+            "value": 17921.0
           },
           {
-            "date": "2026-06-14",
-            "value": 17772.0
+            "date": "2026-06-15",
+            "value": 17716.0
           },
           {
-            "date": "2026-06-16",
-            "value": 17730.0
+            "date": "2026-06-17",
+            "value": 17891.0
           },
           {
-            "date": "2026-06-18",
-            "value": 17794.4004
+            "date": "2026-06-21",
+            "value": 17788.0
           },
           {
-            "date": "2026-06-22",
-            "value": 17862.0
+            "date": "2026-06-23",
+            "value": 17916.0
           },
           {
-            "date": "2026-06-24",
-            "value": 17990.0
+            "date": "2026-06-25",
+            "value": 17995.0
           },
           {
-            "date": "2026-06-28",
-            "value": 17830.0
+            "date": "2026-06-29",
+            "value": 17925.0
           },
           {
-            "date": "2026-06-30",
-            "value": 17935.0
+            "date": "2026-07-01",
+            "value": 17998.0
           },
           {
-            "date": "2026-07-02",
-            "value": 17787.9004
+            "date": "2026-07-05",
+            "value": 17998.0
           },
           {
-            "date": "2026-07-06",
-            "value": 18046.0
+            "date": "2026-07-07",
+            "value": 17979.0
           },
           {
-            "date": "2026-07-08",
+            "date": "2026-07-09",
             "value": 18125.0
           },
           {
-            "date": "2026-07-12",
-            "value": 18065.0
+            "date": "2026-07-13",
+            "value": 18111.0
           },
           {
-            "date": "2026-07-14",
-            "value": 18157.0
+            "date": "2026-07-15",
+            "value": 18068.8008
           },
           {
-            "date": "2026-07-16",
-            "value": 17985.0
+            "date": "2026-07-19",
+            "value": 17934.0
           },
           {
-            "date": "2026-07-20",
-            "value": 17931.0
+            "date": "2026-07-21",
+            "value": 17911.0
           },
           {
-            "date": "2026-07-22",
-            "value": 17917.0
+            "date": "2026-07-23",
+            "value": 17967.0
           },
           {
-            "date": "2026-07-26",
-            "value": 17958.0
-          },
-          {
-            "date": "2026-07-28",
+            "date": "2026-07-27",
             "value": 18053.0
           },
           {
-            "date": "2026-07-30",
-            "value": 18040.0996
+            "date": "2026-07-29",
+            "value": 18079.0
           },
           {
-            "date": "2026-08-03",
-            "value": 17963.3008
+            "date": "2026-08-02",
+            "value": 18030.0
           },
           {
-            "date": "2026-08-05",
-            "value": 17873.0
+            "date": "2026-08-04",
+            "value": 17963.0
           },
           {
-            "date": "2026-08-09",
-            "value": 17794.0
+            "date": "2026-08-06",
+            "value": 17912.0
           },
           {
-            "date": "2026-08-11",
-            "value": 17822.0
+            "date": "2026-08-10",
+            "value": 17791.0
           },
           {
-            "date": "2026-08-13",
-            "value": 17863.0
+            "date": "2026-08-12",
+            "value": 17853.0
           },
           {
-            "date": "2026-08-17",
-            "value": 17824.0
+            "date": "2026-08-16",
+            "value": 17830.0
           },
           {
-            "date": "2026-08-19",
-            "value": 17807.0
+            "date": "2026-08-18",
+            "value": 17768.5
           },
           {
-            "date": "2026-08-23",
-            "value": 17655.0
+            "date": "2026-08-20",
+            "value": 17755.0
           },
           {
-            "date": "2026-08-25",
-            "value": 17695.0
+            "date": "2026-08-24",
+            "value": 17714.5996
           },
           {
-            "date": "2026-08-27",
+            "date": "2026-08-26",
+            "value": 17778.0
+          },
+          {
+            "date": "2026-08-30",
             "value": 17749.0
           },
           {
-            "date": "2026-08-31",
-            "value": 17689.9004
+            "date": "2026-09-01",
+            "value": 17697.1992
           },
           {
-            "date": "2026-09-02",
-            "value": 17723.0
+            "date": "2026-09-03",
+            "value": 17618.0996
           },
           {
-            "date": "2026-09-06",
-            "value": 17638.0
+            "date": "2026-09-07",
+            "value": 17664.0
           },
           {
-            "date": "2026-09-08",
-            "value": 17588.0
+            "date": "2026-09-09",
+            "value": 17501.0
           },
           {
-            "date": "2026-09-10",
-            "value": 17588.0996
+            "date": "2026-09-13",
+            "value": 17630.0
           },
           {
-            "date": "2026-09-14",
-            "value": 17636.0
+            "date": "2026-09-15",
+            "value": 17665.0
           },
           {
-            "date": "2026-09-16",
-            "value": 17718.0
+            "date": "2026-09-17",
+            "value": 17757.0
           },
           {
-            "date": "2026-09-20",
-            "value": 17806.0
+            "date": "2026-09-21",
+            "value": 17846.0
           },
           {
-            "date": "2026-09-22",
-            "value": 17805.0
+            "date": "2026-09-23",
+            "value": 17837.3008
           },
           {
-            "date": "2026-09-24",
-            "value": 17559.5
+            "date": "2026-09-27",
+            "value": 17950.0
           },
           {
-            "date": "2026-09-28",
-            "value": 17980.3008
+            "date": "2026-09-29",
+            "value": 17736.4004
           },
           {
-            "date": "2026-09-30",
-            "value": 17884.8008
+            "date": "2026-10-01",
+            "value": 17922.8008
           },
           {
-            "date": "2026-10-04",
-            "value": 17909.0
+            "date": "2026-10-05",
+            "value": 17887.9004
           },
           {
-            "date": "2026-10-06",
-            "value": 17829.0
+            "date": "2026-10-07",
+            "value": 17877.5
           },
           {
-            "date": "2026-10-08",
-            "value": 17807.5
+            "date": "2026-10-11",
+            "value": 17910.0
           },
           {
-            "date": "2026-10-12",
-            "value": 17913.0
+            "date": "2026-10-13",
+            "value": 17866.5
           },
           {
-            "date": "2026-10-14",
-            "value": 17823.6992
+            "date": "2026-10-15",
+            "value": 18020.0996
           },
           {
-            "date": "2026-10-18",
-            "value": 18056.0
+            "date": "2026-10-19",
+            "value": 18041.0
           },
           {
-            "date": "2026-10-20",
-            "value": 17985.4004
+            "date": "2026-10-21",
+            "value": 18008.0
           },
           {
-            "date": "2026-10-22",
-            "value": 18053.0
+            "date": "2026-10-26",
+            "value": 18081.0
           },
           {
-            "date": "2026-10-27",
-            "value": 18144.0
+            "date": "2026-10-28",
+            "value": 18139.5
           },
           {
-            "date": "2026-10-29",
-            "value": 18065.4004
+            "date": "2026-10-30",
+            "value": 18070.4004
           },
           {
-            "date": "2026-11-02",
-            "value": 18113.9004
+            "date": "2026-11-03",
+            "value": 17472.1992
           },
           {
-            "date": "2026-11-04",
-            "value": 17536.0996
+            "date": "2026-11-05",
+            "value": 17509.1992
           },
           {
-            "date": "2026-11-06",
-            "value": 17479.1992
+            "date": "2026-11-09",
+            "value": 18095.4004
           },
           {
-            "date": "2026-11-10",
-            "value": 18058.3008
+            "date": "2026-11-11",
+            "value": 18140.0
           },
           {
-            "date": "2026-11-12",
-            "value": 17489.5
+            "date": "2026-11-13",
+            "value": 17633.0996
           },
           {
-            "date": "2026-11-16",
-            "value": 18222.4004
+            "date": "2026-11-17",
+            "value": 17595.4004
           },
           {
-            "date": "2026-11-18",
-            "value": 17660.0
+            "date": "2026-11-19",
+            "value": 17637.1992
           },
           {
-            "date": "2026-11-20",
-            "value": 18254.0
+            "date": "2026-11-23",
+            "value": 18286.0
           },
           {
-            "date": "2026-11-24",
-            "value": 18182.0
+            "date": "2026-11-25",
+            "value": 18214.0
           },
           {
-            "date": "2026-11-26",
-            "value": 18242.8008
+            "date": "2026-11-27",
+            "value": 17708.0
           },
           {
-            "date": "2026-11-30",
-            "value": 18349.9004
+            "date": "2026-12-01",
+            "value": 18249.0
           },
           {
-            "date": "2026-12-02",
-            "value": 17852.4004
+            "date": "2026-12-03",
+            "value": 18396.0
           },
           {
-            "date": "2026-12-04",
-            "value": 18020.3008
+            "date": "2026-12-07",
+            "value": 18378.6992
           },
           {
-            "date": "2026-12-08",
-            "value": 18381.0996
+            "date": "2026-12-09",
+            "value": 18379.0
           },
           {
-            "date": "2026-12-10",
-            "value": 18364.0996
+            "date": "2026-12-11",
+            "value": 18374.0
           }
         ],
-        "profitScore": 2.52,
+        "profitScore": 2.3,
         "view": "strongest IDR return screen"
       },
       {
@@ -1940,297 +1940,297 @@
       "label": "US Dollar",
       "useCase": "Global reserve currency, imports, debt service, and defensive cash proxy",
       "pair": "USD",
-      "last": 18374.0,
-      "date": "2026-12-11",
-      "return1m": 5.06,
-      "return3m": 4.47,
-      "return6m": 2.79,
-      "return1y": 10.14,
+      "last": 18400.0,
+      "date": "2026-12-12",
+      "return1m": 4.35,
+      "return3m": 4.37,
+      "return6m": 2.67,
+      "return1y": 10.29,
       "volatility": 16.31,
       "maxDrawdown": -3.95,
       "sparkline": [
         {
-          "date": "2026-05-31",
-          "value": 17817.0
+          "date": "2026-06-01",
+          "value": 17864.0
         },
         {
-          "date": "2026-06-02",
-          "value": 17858.0
+          "date": "2026-06-03",
+          "value": 18004.1992
         },
         {
-          "date": "2026-06-04",
-          "value": 17955.5
+          "date": "2026-06-07",
+          "value": 18029.0
         },
         {
-          "date": "2026-06-08",
-          "value": 18190.3008
+          "date": "2026-06-09",
+          "value": 18031.0
         },
         {
-          "date": "2026-06-10",
-          "value": 17875.9004
+          "date": "2026-06-11",
+          "value": 17921.0
         },
         {
-          "date": "2026-06-14",
-          "value": 17772.0
+          "date": "2026-06-15",
+          "value": 17716.0
         },
         {
-          "date": "2026-06-16",
-          "value": 17730.0
+          "date": "2026-06-17",
+          "value": 17891.0
         },
         {
-          "date": "2026-06-18",
-          "value": 17794.4004
+          "date": "2026-06-21",
+          "value": 17788.0
         },
         {
-          "date": "2026-06-22",
-          "value": 17862.0
+          "date": "2026-06-23",
+          "value": 17916.0
         },
         {
-          "date": "2026-06-24",
-          "value": 17990.0
+          "date": "2026-06-25",
+          "value": 17995.0
         },
         {
-          "date": "2026-06-28",
-          "value": 17830.0
+          "date": "2026-06-29",
+          "value": 17925.0
         },
         {
-          "date": "2026-06-30",
-          "value": 17935.0
+          "date": "2026-07-01",
+          "value": 17998.0
         },
         {
-          "date": "2026-07-02",
-          "value": 17787.9004
+          "date": "2026-07-05",
+          "value": 17998.0
         },
         {
-          "date": "2026-07-06",
-          "value": 18046.0
+          "date": "2026-07-07",
+          "value": 17979.0
         },
         {
-          "date": "2026-07-08",
+          "date": "2026-07-09",
           "value": 18125.0
         },
         {
-          "date": "2026-07-12",
-          "value": 18065.0
+          "date": "2026-07-13",
+          "value": 18111.0
         },
         {
-          "date": "2026-07-14",
-          "value": 18157.0
+          "date": "2026-07-15",
+          "value": 18068.8008
         },
         {
-          "date": "2026-07-16",
-          "value": 17985.0
+          "date": "2026-07-19",
+          "value": 17934.0
         },
         {
-          "date": "2026-07-20",
-          "value": 17931.0
+          "date": "2026-07-21",
+          "value": 17911.0
         },
         {
-          "date": "2026-07-22",
-          "value": 17917.0
+          "date": "2026-07-23",
+          "value": 17967.0
         },
         {
-          "date": "2026-07-26",
-          "value": 17958.0
-        },
-        {
-          "date": "2026-07-28",
+          "date": "2026-07-27",
           "value": 18053.0
         },
         {
-          "date": "2026-07-30",
-          "value": 18040.0996
+          "date": "2026-07-29",
+          "value": 18079.0
         },
         {
-          "date": "2026-08-03",
-          "value": 17963.3008
+          "date": "2026-08-02",
+          "value": 18030.0
         },
         {
-          "date": "2026-08-05",
-          "value": 17873.0
+          "date": "2026-08-04",
+          "value": 17963.0
         },
         {
-          "date": "2026-08-09",
-          "value": 17794.0
+          "date": "2026-08-06",
+          "value": 17912.0
         },
         {
-          "date": "2026-08-11",
-          "value": 17822.0
+          "date": "2026-08-10",
+          "value": 17791.0
         },
         {
-          "date": "2026-08-13",
-          "value": 17863.0
+          "date": "2026-08-12",
+          "value": 17853.0
         },
         {
-          "date": "2026-08-17",
-          "value": 17824.0
+          "date": "2026-08-16",
+          "value": 17830.0
         },
         {
-          "date": "2026-08-19",
-          "value": 17807.0
+          "date": "2026-08-18",
+          "value": 17768.5
         },
         {
-          "date": "2026-08-23",
-          "value": 17655.0
+          "date": "2026-08-20",
+          "value": 17755.0
         },
         {
-          "date": "2026-08-25",
-          "value": 17695.0
+          "date": "2026-08-24",
+          "value": 17714.5996
         },
         {
-          "date": "2026-08-27",
+          "date": "2026-08-26",
+          "value": 17778.0
+        },
+        {
+          "date": "2026-08-30",
           "value": 17749.0
         },
         {
-          "date": "2026-08-31",
-          "value": 17689.9004
+          "date": "2026-09-01",
+          "value": 17697.1992
         },
         {
-          "date": "2026-09-02",
-          "value": 17723.0
+          "date": "2026-09-03",
+          "value": 17618.0996
         },
         {
-          "date": "2026-09-06",
-          "value": 17638.0
+          "date": "2026-09-07",
+          "value": 17664.0
         },
         {
-          "date": "2026-09-08",
-          "value": 17588.0
+          "date": "2026-09-09",
+          "value": 17501.0
         },
         {
-          "date": "2026-09-10",
-          "value": 17588.0996
+          "date": "2026-09-13",
+          "value": 17630.0
         },
         {
-          "date": "2026-09-14",
-          "value": 17636.0
+          "date": "2026-09-15",
+          "value": 17665.0
         },
         {
-          "date": "2026-09-16",
-          "value": 17718.0
+          "date": "2026-09-17",
+          "value": 17757.0
         },
         {
-          "date": "2026-09-20",
-          "value": 17806.0
+          "date": "2026-09-21",
+          "value": 17846.0
         },
         {
-          "date": "2026-09-22",
-          "value": 17805.0
+          "date": "2026-09-23",
+          "value": 17837.3008
         },
         {
-          "date": "2026-09-24",
-          "value": 17559.5
+          "date": "2026-09-27",
+          "value": 17950.0
         },
         {
-          "date": "2026-09-28",
-          "value": 17980.3008
+          "date": "2026-09-29",
+          "value": 17736.4004
         },
         {
-          "date": "2026-09-30",
-          "value": 17884.8008
+          "date": "2026-10-01",
+          "value": 17922.8008
         },
         {
-          "date": "2026-10-04",
-          "value": 17909.0
+          "date": "2026-10-05",
+          "value": 17887.9004
         },
         {
-          "date": "2026-10-06",
-          "value": 17829.0
+          "date": "2026-10-07",
+          "value": 17877.5
         },
         {
-          "date": "2026-10-08",
-          "value": 17807.5
+          "date": "2026-10-11",
+          "value": 17910.0
         },
         {
-          "date": "2026-10-12",
-          "value": 17913.0
+          "date": "2026-10-13",
+          "value": 17866.5
         },
         {
-          "date": "2026-10-14",
-          "value": 17823.6992
+          "date": "2026-10-15",
+          "value": 18020.0996
         },
         {
-          "date": "2026-10-18",
-          "value": 18056.0
+          "date": "2026-10-19",
+          "value": 18041.0
         },
         {
-          "date": "2026-10-20",
-          "value": 17985.4004
+          "date": "2026-10-21",
+          "value": 18008.0
         },
         {
-          "date": "2026-10-22",
-          "value": 18053.0
+          "date": "2026-10-26",
+          "value": 18081.0
         },
         {
-          "date": "2026-10-27",
-          "value": 18144.0
+          "date": "2026-10-28",
+          "value": 18139.5
         },
         {
-          "date": "2026-10-29",
-          "value": 18065.4004
+          "date": "2026-10-30",
+          "value": 18070.4004
         },
         {
-          "date": "2026-11-02",
-          "value": 18113.9004
+          "date": "2026-11-03",
+          "value": 17472.1992
         },
         {
-          "date": "2026-11-04",
-          "value": 17536.0996
+          "date": "2026-11-05",
+          "value": 17509.1992
         },
         {
-          "date": "2026-11-06",
-          "value": 17479.1992
+          "date": "2026-11-09",
+          "value": 18095.4004
         },
         {
-          "date": "2026-11-10",
-          "value": 18058.3008
+          "date": "2026-11-11",
+          "value": 18140.0
         },
         {
-          "date": "2026-11-12",
-          "value": 17489.5
+          "date": "2026-11-13",
+          "value": 17633.0996
         },
         {
-          "date": "2026-11-16",
-          "value": 18222.4004
+          "date": "2026-11-17",
+          "value": 17595.4004
         },
         {
-          "date": "2026-11-18",
-          "value": 17660.0
+          "date": "2026-11-19",
+          "value": 17637.1992
         },
         {
-          "date": "2026-11-20",
-          "value": 18254.0
+          "date": "2026-11-23",
+          "value": 18286.0
         },
         {
-          "date": "2026-11-24",
-          "value": 18182.0
+          "date": "2026-11-25",
+          "value": 18214.0
         },
         {
-          "date": "2026-11-26",
-          "value": 18242.8008
+          "date": "2026-11-27",
+          "value": 17708.0
         },
         {
-          "date": "2026-11-30",
-          "value": 18349.9004
+          "date": "2026-12-01",
+          "value": 18249.0
         },
         {
-          "date": "2026-12-02",
-          "value": 17852.4004
+          "date": "2026-12-03",
+          "value": 18396.0
         },
         {
-          "date": "2026-12-04",
-          "value": 18020.3008
+          "date": "2026-12-07",
+          "value": 18378.6992
         },
         {
-          "date": "2026-12-08",
-          "value": 18381.0996
+          "date": "2026-12-09",
+          "value": 18379.0
         },
         {
-          "date": "2026-12-10",
-          "value": 18364.0996
+          "date": "2026-12-11",
+          "value": 18374.0
         }
       ],
-      "profitScore": 2.52,
+      "profitScore": 2.3,
       "view": "strongest IDR return screen"
     },
     "stockBasis": "Theme-based IDX watchlist derived from the current Indonesia news mix; not a buy/sell recommendation.",
@@ -2239,7 +2239,7 @@
         "ticker": "BBCA",
         "name": "Bank Central Asia",
         "theme": "Banking / quality liquidity",
-        "opportunityScore": 83,
+        "opportunityScore": 87,
         "rationale": "Benefits from resilient credit quality and digital transaction volume, but sensitive to rate and consumption slowdown.",
         "risk": "Screening only, not financial advice; validate valuation, liquidity, earnings, and personal risk profile before trading."
       },
@@ -2247,7 +2247,7 @@
         "ticker": "BMRI",
         "name": "Bank Mandiri",
         "theme": "Banking / SOE credit",
-        "opportunityScore": 83,
+        "opportunityScore": 87,
         "rationale": "Proxy for corporate loan growth and government-linked investment cycles; watch NIM compression risk.",
         "risk": "Screening only, not financial advice; validate valuation, liquidity, earnings, and personal risk profile before trading."
       },

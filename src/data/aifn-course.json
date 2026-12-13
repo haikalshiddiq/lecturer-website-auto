@@ -1650,9 +1650,9 @@
         "K-means berulang kali menempatkan baris ke centroid terdekat lalu memperbarui centroid sampai stabil atau batas iterasi tercapai. Praktikum memakai tiga cluster dan mencatat jumlah iterasi serta aturan berhenti. Satu langkah assignment bukan hasil akhir model yang sudah konvergen."
       ],
       "assumptions": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi. Eksplorasi k-means k=3 pada amount dan duration seluruh arsip yang dinyatakan; risk dan age tidak masuk jarak atau proses fit. Skala dipelajari dari populasi eksplorasi ini, bukan evaluasi supervised test.",
-      "worked": "Dosen menunjukkan scatter plot amount-duration. Mahasiswa memilih satu titik, memperkirakan centroid terdekat, lalu membaca assignment final setelah update berulang. Bandingkan hasil mentah dan terskala serta ringkasan ukuran/durasi/jumlah tiap cluster. Tidak ada klaim enam titik, dua cluster, atau hasil satu langkah sebagai model final.",
+      "worked": "Suplemen sintetis, bukan baris UCI atau hasil fit: A=(amount 100, durasi 6 bulan), B=(300,18), maksimum amount 400 dan durasi 24. Pada sumbu asli A=(100,6), B=(300,18); pada sumbu relatif A=(0,25;0,25), B=(0,75;0,75). Jika rentang asli 0–400/0–24 ikut menjadi 0–1/0–1, A tetap seperempat dan B tiga perempat rentang, sehingga piksel dapat sama. Anggap assignment awal A=0/B=1; kontrol sumbu mempertahankannya, bukan menemukan cluster baru. Pembagian maksimum adalah aturan layar, bukan standardisasi fit (nilai−mean)/skala. Di browser cocokkan tiga baris sumber, maksimum, parameter fit, jumlah iterasi dan status berhenti. Tidak ada eksperimen fit mentah-versus-terskala yang dijalankan kontrol ini.",
       "practice": "Simpan scatter plot dan tabel tiga cluster: ukuran, pusat dalam satuan yang dijelaskan, jumlah iterasi, dan status berhenti. Di rumah jalankan notebook dan tulis nama deskriptif setiap segmen tanpa memakainya sebagai kelas risiko.",
-      "misconception": "Id cluster hanyalah penanda arbitrer. Cluster 0 bukan lebih baik dari cluster 1, dan segmentasi amount-duration bukan model credit scoring.",
+      "misconception": "Sumbu asli tidak berarti model fit mentah. Titik berpiksel sama setelah sumbu dan rentangnya dibagi maksimum tidak membuktikan skala tak memengaruhi fit. Id cluster arbitrer, bukan rating; tanpa fit baru tidak ada bukti perubahan anggota atau inertia.",
       "quiz": {
         "question": "Mengapa skala amount dan duration perlu diperiksa pada k-means?",
         "options": [
@@ -1668,14 +1668,14 @@
         ]
       },
       "teacher": {
-        "flow": "6 menit: Sketsa beberapa pinjaman pada sumbu amount-duration di kertas. 10 menit: Bandingkan scatter plot mentah dan terskala di browser. 11 menit: Dosen menelusuri assignment, update, dan iterasi sampai aturan berhenti. 8 menit: Namai tiga segmen secara deskriptif dan tulis tugas rumah. Tugas rumah: jalankan ulang bagian notebook terkait dan jelaskan hasilnya dengan kalimat keuangan, bukan salinan angka.",
+        "flow": "35 menit: 6 menit prediksi A/B sintetis sebelum memilih sumbu; 10 menit cocokkan tick, tiga baris sumber dan parameter fit pada kedua tampilan; 11 menit transfer individu P/Q dan audit kesimpulan teman; 8 menit bahas batas bukti serta tugas rumah notebook. Kunci P/Q: maksimum 800/40 memberi P=(0,25;0,5), Q=(0,75;0,25), piksel tetap pada rentang yang ikut berubah, assignment asumsi 2/0 tetap; inertia fit tidak dihitung ulang. Sumbu asli bukan fit mentah, pembagi maksimum bukan skala fit. Jangan meminta perubahan anggota yang tidak dijalankan simulator. Di rumah jalankan bagian k-means notebook, laporkan inisialisasi/iterasi/status dan bedakan eksperimen itu dari kontrol layar.",
         "rubric": [
-          "Fitur, populasi, dan skala dinyatakan (30)",
-          "Iterasi dan status berhenti dapat diperiksa (30)",
-          "Ukuran serta pusat tiga cluster dijelaskan (25)",
-          "Nama tidak menyamakan cluster dengan risiko (15)"
+          "Bedakan unit asli, rasio layar dan standardisasi fit dengan tiga baris sumber (30)",
+          "Koordinat P/Q dan posisi relatif dihitung, bukan menyalin A/B (30)",
+          "Assignment, inertia, iterasi dan status tetap dibuktikan; tidak mengarang fit baru (25)",
+          "Nama segmen deskriptif dan batas kredit/risiko dinyatakan (15)"
         ],
-        "probe": "Jika hanya satuan amount diubah, mengapa cluster mentah bisa berubah? Minta mahasiswa menghubungkan bobot jarak, skala, dan makna segmen bagi analis."
+        "probe": "Mahasiswa berkata titik tidak bergerak, jadi skala tidak penting. Minta ia menyebut nilai sumbu, rentang, parameter fit dan operasi yang benar-benar dijalankan. Diagnosis: mengaku anggota berubah = mengira redraw sebagai fit; mengaku rasio layar adalah z-score = mencampur dua pembagi."
       },
       "financeLab": {
         "caseTitle": "Segmentasi pinjaman berdasarkan jumlah dan durasi",
@@ -1710,32 +1710,33 @@
         "guidedMinutes": 35,
         "steps": [
           {
-            "action": "Sketsa beberapa pinjaman pada sumbu amount-duration di kertas",
-            "why": "Mengawali segmentasi dari bentuk finansial",
-            "expectedEvidence": "Sumbu dan satuan tanpa label risk",
+            "action": "Prediksi koordinat A/B pada dua tampilan sebelum membuka audit",
+            "why": "Memisahkan nilai fitur, rasio layar dan posisi piksel",
+            "expectedEvidence": "A=(0,25;0,25), B=(0,75;0,75) pada rentang 0–1; angka asumsi, bukan UCI",
             "minutes": 6
           },
           {
-            "action": "Bandingkan scatter plot mentah dan terskala di browser",
-            "why": "Melihat dampak skala pada kedekatan",
-            "expectedEvidence": "Catatan perubahan keanggotaan yang terlihat",
+            "action": "Ubah sumbu dan telusuri tiga baris sumber pada audit",
+            "why": "Kontrol hanya redraw; parameter fit dan assignment tidak berubah",
+            "expectedEvidence": "Dua set x/y, pembagi layar, mean/skala fit, N/iterasi/status/inertia tetap, serta pernyataan tidak ada fit ulang",
             "minutes": 10
           },
           {
-            "action": "Dosen menelusuri assignment, update, dan iterasi sampai aturan berhenti",
-            "why": "Membedakan algoritme final dan satu langkah demo",
-            "expectedEvidence": "Jumlah iterasi, status berhenti, dan pusat akhir",
+            "action": "Kerjakan transfer individu P/Q dengan pembagi baru",
+            "why": "Menguji alasan, bukan hafalan koordinat A/B",
+            "expectedEvidence": "Asumsi sintetis: P=(200 unit,20 bulan), Q=(600,10), maksimum 800/40, assignment awal 2/0. Tulis x/y asli dan relatif, posisi rentang, hal tetap dan eksperimen yang belum dijalankan",
             "minutes": 11
           },
           {
             "action": "Namai tiga segmen secara deskriptif dan tulis tugas rumah",
             "why": "Mencegah stigma dan penyamaan cluster dengan risiko",
-            "expectedEvidence": "Ringkasan ukuran segmen dan nama berbasis fitur",
+            "expectedEvidence": "s13-transfer.md dengan P/Q, jejak sumber dan batas klaim; tugas rumah notebook terpisah tetap memakai bukti iterasi/berhenti",
             "minutes": 8
           }
         ],
         "deliverable": {
           "files": [
+            "s13-transfer.md (individu: P/Q, tiga baris sumber, parameter fit, batas bukti)",
             "s13-segmentasi.ipynb",
             "s13-cluster.csv",
             "s13-scatter.png"
@@ -1748,7 +1749,7 @@
           ]
         },
         "notebookSection": "Sesi 13: k-means iteratif dan segmentasi pinjaman",
-        "coreTask": "Bandingkan clustering mentah/terskala dan telusuri hasil iteratif k=3.",
+        "coreTask": "Suplemen audit sumbu: bandingkan koordinat tampilan asli/relatif pada satu hasil k=3 yang sama. Tulis s13-transfer.md: hitung P/Q sintetis, jelaskan mengapa piksel dapat tetap, cocokkan tiga baris UCI dan pisahkan maksimum layar dari mean/skala fit. Jangan mengarang perubahan anggota. Tugas rumah notebook k-means tetap terpisah, bukan dijalankan tombol browser.",
         "extension": "Jalankan inisialisasi alternatif dan bandingkan stabilitas, tanpa memilih hasil hanya karena tampak menarik.",
         "dataUse": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi.",
         "limitations": "Segmentasi seluruh arsip bersifat eksploratif, bukan uji prediksi holdout. Cluster bergantung pada skala, inisialisasi, dan pilihan k; tidak ada kategori nasabah alami yang dijamin."

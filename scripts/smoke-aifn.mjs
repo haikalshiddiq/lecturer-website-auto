@@ -167,6 +167,17 @@ export async function runAifnSmoke(browser,baseUrl,profile={name:'desktop',viewp
      assert.ok(feedback[value==='honest'?0:1].startsWith('Alasan pilihan tepat.'));
      await page.locator('#af-setting').dispatchEvent('input');assert.ok(await audit.evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
     }
+    if(l.kind==='cluster'){
+     const c=expected.clustering,scaled=value==='scaled',maxA=Math.max(...c.points.map(p=>p.amount)),maxD=Math.max(...c.points.map(p=>p.duration));
+     const audit=page.locator('#af-viz [data-aifn-cluster-audit]');if(!await audit.evaluate(el=>el.open))await audit.locator('summary').click();
+     const trace=await audit.locator('[data-aifn-cluster-trace]').evaluate(el=>({...el.dataset}));
+     assert.equal(trace.mode,value);assert.equal(Number(trace.count),c.points.length);assert.equal(Number(trace.inertia),c.inertia);assert.equal(Number(trace.iterations),c.iterations);assert.equal(trace.converged,String(c.converged));
+     const format=x=>x.toLocaleString('id-ID',{maximumFractionDigits:6});
+     const rows=await audit.locator('table').nth(0).locator('tbody tr').evaluateAll(xs=>xs.map(r=>[...r.querySelectorAll('td')].map(x=>x.textContent)));
+     assert.deepEqual(rows,c.points.slice(0,3).map((p,i)=>[source.records[i].sourceRow,p.amount,p.duration,format(p.amount/(scaled?maxA:1)),format(p.duration/(scaled?maxD:1)),p.cluster].map(String)));
+     assert.ok(feedback[scaled?1:0].startsWith('Alasan pilihan tepat.'));
+     await page.locator('#af-setting').dispatchEvent('input');assert.ok(await audit.evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
+    }
     if(l.kind==='fairness'){
      const groups=auditAt(expected.classification.scores,.2+Number(value)*.1).groups;
      const audit=page.locator('#af-viz [data-aifn-fairness-audit]');if(!await audit.evaluate(el=>el.open))await audit.locator('summary').click();

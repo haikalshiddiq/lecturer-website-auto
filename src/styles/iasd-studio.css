@@ -2,6 +2,8 @@
 /* Grid children must shrink before their internal table scrolls. */
 .grid2>*,.concept-grid>*,.panel,.table-wrap{min-width:0}.panel{overflow-wrap:anywhere}.viz svg{overflow:visible}
 #sim-controls:has(#control-s1Decision) select{min-height:44px}
+[data-iasd-s1-audit] table{min-width:0;width:100%;table-layout:fixed}
+[data-iasd-s1-audit] th,[data-iasd-s1-audit] td{white-space:normal;overflow-wrap:anywhere}
 #control-s5Outcome,#sim-controls:has(#control-s5Outcome) #control-join,#sim-controls:has(#control-s5Outcome) .check{min-height:44px}
 #sim-controls:has([data-iasd-recovery]) select{min-height:44px}
 #sim-controls:has([data-iasd-object-contract]) select,#sim-controls:has([data-iasd-object-contract]) .check,#sim-controls:has([data-iasd-object-contract]) input[type=range]{min-height:44px}

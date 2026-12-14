@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { assertIasdKeyboardTarget } from './test-iasd-focus-helpers.mjs';
+import { checkStockEvidence } from './test-iasd-stock-evidence.mjs';
 
 const course = JSON.parse(await fs.readFile('src/data/iasd-course.json', 'utf8'));
 const key = `hicall-iasd-studio-${course.version}`;
@@ -41,17 +42,19 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
             await feedback(expected === 'bertahap' ? 'Aturan stabil bukan data stok mutakhir' : expected === 'iterasi' ? 'stok terkonfirmasi' : 'test kandidat tetap dapat disusun');
           }
         }
+        assert.equal((await checkStockEvidence(page)).answers, 18);
         await page.locator('[data-iasd-supplement="1"] summary').focus();
         await page.locator('[data-iasd-supplement="1"] summary').press('Enter');
         const example1 = await page.locator('[data-iasd-supplement="1"]').innerText();
-        for (const text of ['FR-STOK-v1', 'TC-STOK', 'tanpa reservasi baru', 'bukti belum tersedia', 'implementasi kelak', 'operasi kelak', 'bukan mode stok']) assert.ok(example1.includes(text), `S01 worked example lacks ${text}`);
+        for (const text of ['FR-STOK-v1', 'TC-STOK', 'tanpa reservasi baru', 'bukti belum tersedia', 'implementasi kelak', 'operasi kelak', 'bukan mode stok', 'AC-BUKTI', '1 - 2 = -1', '2 - 2 = 0']) assert.ok(example1.includes(text), `S01 worked example lacks ${text}`);
         await checkOverflow('S01 expanded nightly-stock example');
         for (const field of ['change', 'access', 's1Decision']) assert.ok(await page.locator(`[data-setting="${field}"]`).evaluate(el => el.getBoundingClientRect().height >= 44), `S01 tap target: ${field}`);
         await select('change', 'sering'); await select('access', 'ada'); await select('s1Decision', 'iterasi'); await action('s1review');
         await page.reload({ waitUntil: 'networkidle' });
         assert.equal(await page.locator('[data-setting="s1Decision"]').inputValue(), 'iterasi');
         await feedback('Tepat untuk asumsi latihan.');
-        await tab('reflect'); assert.ok((await page.locator('[data-iasd-transfer="1"]').innerText()).includes('ruang rapat'));
+        await tab('reflect');
+        for (const text of ['ruang rapat', 'P/Q/R', 'P bukan otomatis ditolak', 'R bukan reservasi berhasil']) assert.ok((await page.locator('[data-iasd-transfer="1"]').innerText()).includes(text));
         await tab('teach'); await page.locator('[data-iasd-facilitation="1"] summary').click(); assert.ok((await page.locator('[data-iasd-facilitation="1"]').innerText()).includes('Rubrik diagnostik'));
         await tab('concept');
         break;
@@ -1059,6 +1062,9 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
     await select('join', 'parallel'); for (let i = 0; i < 4; i++) await action('token'); await feedback('MACET');
     await select('s3Outcome', 'tunggu'); await action('s3review'); await feedback('Prediksi tepat.');
     await session(1); await select('access', 'sulit'); await select('s1Decision', 'klarifikasi'); await action('s1review'); await feedback('Tepat untuk asumsi latihan.');
+    if (await page.locator('[data-iasd-stock-evidence]').getAttribute('open') === null) await page.locator('[data-iasd-stock-evidence] summary').press('Enter');
+    await select('s1Evidence','one'); await select('s1StockDecision','reject'); await action('s1stockreview');
+    assert.ok((await page.locator('[data-iasd-s1-stock-feedback]').innerText()).includes('Kesimpulan stok tepat.'));
     await session(2); if (await page.locator('[data-iasd-elicitation]').getAttribute('open') === null) await page.locator('[data-iasd-elicitation] summary').click();
     await select('s2Stock', '1'); await select('s2Approval', 'belum'); await select('s2Outcome', 'tolak'); await select('s2Status', 'usulan'); await action('s2review'); await feedback('Kedua prediksi tepat.');
     await session(4); await select('actor', 'Pelanggan'); await select('s4Stock', '3'); await select('s4Role', 'eksternal'); await select('s4Outcome', 'reservasi'); await action('s4review'); await feedback('Kedua prediksi tepat.');

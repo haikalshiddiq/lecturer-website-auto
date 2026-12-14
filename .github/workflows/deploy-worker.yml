@@ -1,9 +1,14 @@
 name: Deploy Cloudflare Worker
 
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
+  # Worker CI is self-contained below; lesson/news commits are not backend releases.
+  push:
+    branches: [main]
+    paths:
+      - 'worker/contact-form/**'
+      - 'scripts/worker-*.py'
+      - 'scripts/test-worker-*.py'
+      - '.github/workflows/deploy-worker.yml'
   workflow_dispatch:
     inputs:
       force_deploy:
@@ -22,14 +27,14 @@ concurrency:
 
 jobs:
   deploy-worker:
-    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository) }}
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - name: Checkout verified source
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 1
 
       - name: Refuse a superseded queued revision
@@ -56,6 +61,7 @@ jobs:
         run: |
           python3 scripts/test-worker-health.py
           python3 scripts/test-worker-cloudflare-access.py
+          python3 scripts/test-worker-workflow.py
 
       - name: Probe all production labs and source build
         if: steps.freshness.outputs.current == 'true'
@@ -72,7 +78,7 @@ jobs:
         if: steps.probe.outputs.needs_deploy == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKER_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_WORKER_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: python3 scripts/worker-cloudflare-access.py --output artifacts/worker-access.json
 
       - name: Setup Node
@@ -98,7 +104,7 @@ jobs:
         working-directory: worker/contact-form
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKER_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_WORKER_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
           WORKER_BUILD_ID: ${{ steps.probe.outputs.build }}
         # Strict mode refuses conflicting dashboard configuration; Wrangler preserves
         # secret_text and secret_key bindings without needing their secret values.
@@ -110,7 +116,7 @@ jobs:
         working-directory: worker/contact-form
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKER_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_WORKER_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
           CONTACT_WEBHOOK_URL: ${{ secrets.CONTACT_WEBHOOK_URL }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
         run: |
@@ -141,6 +147,8 @@ jobs:
             echo 'A green CI/Pages run is not proof this Worker is live. Three lab APIs and the source build must match.'
             echo 'Read-only API 403 does not prove upload denial; inspect the exact failed Wrangler operation. No direct-API overwrite fallback is permitted for an inaccessible Worker.'
             echo 'If Wrangler is blocked, verify token account/resource scope: existing lecturer-materials needs Editor; creating a genuinely absent Worker needs Workers product-level Admin. No permission changes are automated. Never paste tokens into logs or chat.'
+            echo 'Owner runbook: automation/worker-access-recovery.md. Use dedicated CLOUDFLARE_WORKER_API_TOKEN and optional CLOUDFLARE_WORKER_ACCOUNT_ID; do not replace working Pages credentials.'
+            echo 'Lesson/news-only pushes do not trigger this backend workflow. Its six-hour health schedule remains authoritative and stays red until actual runtime health passes.'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Retain sanitized health evidence

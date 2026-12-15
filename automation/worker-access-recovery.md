@@ -6,6 +6,14 @@ Run [49303203764](https://github.com/haikalshiddiq/lecturer-website-auto/actions
 
 This proves the credential/account combination cannot complete Wrangler's required remote-read path. It does not prove PUT was denied, that the Worker was deleted, or which account/role is correct. Retrying the unchanged token is not a code repair.
 
+## Verified OAuth bootstrap and one-time CI adoption
+
+Owner-approved OAuth established the correct account and restored the complete missing Worker. A dedicated account-owned token with **Individual Workers Editor** is scoped to the existing Worker tag only; it was transferred to GitHub using an encrypted, memory-only handoff. Working Pages secrets were not replaced. The service token has no scheduled expiry and remains revocable; it cannot create/delete Workers or manage API tokens.
+
+Wrangler strict mode correctly rejects a Worker last updated through the script API even when its content matches. The manual-only `adopt_verified_bootstrap` input handles this one handoff, not arbitrary remote drift. Its guard requires the exact known account, Worker tag, bootstrap etag, remote and local source checksum, build ID, compatibility settings, complete binding set, empty secret inventory and public routing. It rejects changed code/configuration and already-adopted Workers. Only after those checks may that single invocation acknowledge the known provenance warning. Normal push, schedule and force-deploy runs still use `--strict`. Verify a subsequent forced strict deployment before closing the incident.
+
+Tests cover the exact synthetic fixture and rejection of wrong identity/etag/provenance, modified code/modules, added bindings/secrets, changed runtime/routing and unexpected content type. Synthetic fixture results are not production deployment evidence.
+
 ## Owner action, once
 
 1. Open the Cloudflare account intended to serve `lecturer-materials.hicall.workers.dev`. Verify the account and Workers subdomain `hicall`; do not infer account identity from a same-named Pages project.

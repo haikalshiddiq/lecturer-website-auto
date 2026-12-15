@@ -66,6 +66,13 @@ class WorkerWorkflowContract(unittest.TestCase):
         self.assertIn('concurrency:', self.text)
         self.assertIn('cancel-in-progress: false', self.text)
 
+    def test_bootstrap_adoption_is_explicit_manual_and_guarded(self):
+        self.assertIn('adopt_verified_bootstrap:', self.text)
+        self.assertIn("ADOPT_BOOTSTRAP: ${{ github.event_name == 'workflow_dispatch' && inputs.adopt_verified_bootstrap || false }}", self.text)
+        self.assertIn('python3 ../../scripts/worker-adopt-bootstrap.py --output', self.text)
+        self.assertLess(self.text.index('python3 ../../scripts/worker-adopt-bootstrap.py --output'),self.text.index('npx --no-install wrangler deploy --var'))
+        self.assertIn('else\n            npx --no-install wrangler deploy --strict', self.text)
+
 
 if __name__ == '__main__':
     unittest.main()

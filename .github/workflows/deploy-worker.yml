@@ -15,6 +15,10 @@ on:
         description: Redeploy even when the exact Worker build is already healthy
         type: boolean
         default: false
+      adopt_verified_bootstrap:
+        description: One-time adoption of the exact audited OAuth bootstrap only
+        type: boolean
+        default: false
   schedule:
     - cron: '17 */6 * * *'
 
@@ -62,12 +66,13 @@ jobs:
           python3 scripts/test-worker-health.py
           python3 scripts/test-worker-cloudflare-access.py
           python3 scripts/test-worker-workflow.py
+          python3 scripts/test-worker-adopt-bootstrap.py
 
       - name: Probe all production labs and source build
         if: steps.freshness.outputs.current == 'true'
         id: probe
         env:
-          FORCE_DEPLOY: ${{ github.event_name == 'workflow_dispatch' && inputs.force_deploy || false }}
+          FORCE_DEPLOY: ${{ github.event_name == 'workflow_dispatch' && (inputs.force_deploy || inputs.adopt_verified_bootstrap) || false }}
         run: |
           set -euo pipefail
           args=()
@@ -106,9 +111,18 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKER_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_WORKER_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
           WORKER_BUILD_ID: ${{ steps.probe.outputs.build }}
+          ADOPT_BOOTSTRAP: ${{ github.event_name == 'workflow_dispatch' && inputs.adopt_verified_bootstrap || false }}
         # Strict mode refuses conflicting dashboard configuration; Wrangler preserves
         # secret_text and secret_key bindings without needing their secret values.
-        run: npx --no-install wrangler deploy --strict --var "WORKER_BUILD_ID:$WORKER_BUILD_ID"
+        run: |
+          set -euo pipefail
+          if [ "$ADOPT_BOOTSTRAP" = 'true' ]; then
+            # Only the pinned code, etag, identity, bindings and routing can pass.
+            python3 ../../scripts/worker-adopt-bootstrap.py --output ../../artifacts/worker-bootstrap-adoption.json
+            npx --no-install wrangler deploy --var "WORKER_BUILD_ID:$WORKER_BUILD_ID"
+          else
+            npx --no-install wrangler deploy --strict --var "WORKER_BUILD_ID:$WORKER_BUILD_ID"
+          fi
 
       # The Worker must exist before optional secrets can be synchronized safely.
       - name: Sync optional contact delivery secrets

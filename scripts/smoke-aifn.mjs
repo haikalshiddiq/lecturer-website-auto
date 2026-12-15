@@ -63,6 +63,17 @@ export async function runAifnSmoke(browser,baseUrl,profile={name:'desktop',viewp
      assert.ok(feedback[value==='after'?1:0].startsWith('Alasan pilihan tepat.'));
      assert.match(feedback[0],value==='after'?/Hapus risk dari input/:/tanggal dan horizon UCI tidak diketahui/);
     }
+    if(l.kind==='refine'){
+     const valid=value==='validation',chosen=valid?'A':'B',values=valid?[20,60]:[40,10];
+     const trace=await page.locator('#af-viz [data-aifn-selection-trace]').evaluate(el=>({...el.dataset}));
+     assert.deepEqual([trace.rule,trace.chosen,Number(trace.validation),Number(trace.test)],[value,chosen,...values]);
+     assert.deepEqual(await page.locator('#af-viz [data-course-visual] rect').evaluateAll(xs=>xs.map(x=>Number(x.getAttribute('width')))),values.map(x=>x/Math.max(...values)*250));
+     assert.ok(feedback[valid?0:1].startsWith('Alasan pilihan tepat.'));assert.match(text,/Fixture sintetis/);
+     const audit=page.locator('#af-viz [data-aifn-selection-audit]');if(!await audit.evaluate(el=>el.open))await audit.locator('summary').click();
+     const rows=await audit.locator('tbody tr').evaluateAll(xs=>xs.map(r=>[...r.querySelectorAll('td')].map(x=>x.textContent)));
+     assert.deepEqual(rows,[['validation 1',100,120,20,140,40],['validation 2',300,280,20,260,40],['test 1',200,260,60,210,10],['test 2',400,340,60,390,10]].map(r=>r.map(String)));
+     await page.locator('#af-setting').evaluate(el=>el.dispatchEvent(new Event('input',{bubbles:true})));assert.ok(await audit.evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
+    }
     if(l.kind==='data'){
      assert.ok(feedback[value==='valid'?0:1].startsWith('Alasan pilihan tepat.'));
      assert.match(feedback[0],value==='valid'?/400 unit latihan/:value==='empty'?/COUNT = 0/:/1000 \/ 3/);

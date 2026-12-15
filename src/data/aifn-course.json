@@ -1781,11 +1781,11 @@
       },
       "concept": [
         "Penyempurnaan dimulai dengan keputusan apa yang akan dibandingkan, misalnya kekuatan regularisasi atau ambang. Train mempelajari model, validation di dalam bagian latih memilih kandidat, dan test bukan papan skor untuk mencoba sampai menang. Peran data ditentukan oleh pemakaian, bukan nama file.",
-        "Praktikum mempertahankan holdout luar acak berstrata 80/20; bagian train dibagi lagi menjadi train internal dan validation dengan aturan tetap. Parameter normalisasi untuk perbandingan kandidat hanya berasal dari train internal. Setelah kandidat dipilih lewat validation, model dapat difit ulang pada train luar sesuai prosedur terdokumentasi.",
+        "Praktikum notebook mempertahankan holdout luar acak berstrata 80/20; bagian train dibagi lagi menjadi train internal dan validation dengan aturan tetap. Parameter normalisasi untuk perbandingan kandidat hanya berasal dari train internal. Setelah kandidat dipilih lewat validation, model dapat difit ulang pada train luar sesuai prosedur terdokumentasi. Suplemen browser terpisah memakai empat baris sintetis dengan prediksi yang telah ditetapkan untuk mengaudit aturan seleksi, bukan menjalankan tuning UCI.",
         "Holdout luar telah terlihat pada sesi sebelumnya untuk belajar, sehingga hasilnya tidak boleh disebut evaluasi final yang sepenuhnya belum pernah dilihat mahasiswa. Model card mencatat keterbatasan ini, asal data, fitur, metrik, biaya hipotetis, dan penggunaan terlarang. Pengujian produksi memerlukan data independen baru."
       ],
-      "assumptions": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi. Perbandingan kandidat memakai validation internal, bukan angka validation/test buatan. Test luar tidak dipakai memilih kandidat; paparan test dalam sesi sebelumnya tetap diungkap.",
-      "worked": "Dosen membuka log kandidat yang memuat konfigurasi, metrik validation, dan alasan pilihan. Mahasiswa menutup kolom test saat memilih. Setelah pilihan dibekukan, hasil holdout dilaporkan tanpa mengganti pilihan karena kecewa. Jika test sudah memengaruhi keputusan mahasiswa, model card mencatat evaluasi terkontaminasi dan kebutuhan data independen.",
+      "assumptions": "Suplemen browser: empat baris sintetis, dua validation dan dua test, unit latihan tanpa mata uang; kandidat A/B dan prediksi diasumsikan tersedia, tidak difit browser. Dua skor MAE dihitung dari baris terungkap dan tidak digabung. Semua test terlihat untuk diagnosis, bukan klaim evaluasi independen. Notebook UCI terpisah mempertahankan validation internal dan data historis bersatuan asli, tanpa tanggal atau horizon kejadian terverifikasi. Kontrol browser tidak mengubah model UCI.",
+      "worked": "Suplemen sintetis, unit latihan bukan mata uang. Kandidat diasumsikan telah dibuat: validation aktual [100,300], A [120,280], B [140,260]; test aktual [200,400], A [260,340], B [210,390]. MAE validation A=(20+20)/2=20, B=(40+40)/2=40: aturan minimum validation memilih A. Setelah dibekukan, laporkan test A=(60+60)/2=60, bukan mengganti ke B karena test B=10. Kontrol test sengaja menunjukkan pelanggaran yang memilih B. Seluruh test terlihat di kelas; ini diagnosis prosedur, bukan evaluasi independen atau hasil tuning UCI. Prediksi ditetapkan sebagai input, tidak difit browser.",
       "practice": "Bandingkan kandidat yang disediakan menggunakan validation internal, simpan aturan pemilihan sebelum melihat hasil holdout, lalu lengkapi model card. Di rumah jalankan log eksperimen dari awal dan tulis eksplisit bahwa holdout telah dieksplorasi pada sesi terdahulu.",
       "misconception": "Holdout yang sudah dilihat berulang tidak kembali menjadi murni hanya karena notebook di-restart. Pemisahan kode membantu reproduksi, bukan menghapus riwayat pemilihan manusia.",
       "quiz": {
@@ -1803,14 +1803,14 @@
         ]
       },
       "teacher": {
-        "flow": "6 menit: Tuliskan aturan pemilihan sebelum membuka hasil kandidat. 9 menit: Dosen menunjukkan split internal dan asal parameter normalisasi. 11 menit: Bandingkan log validation di browser dan bekukan pilihan. 9 menit: Baca hasil pelaporan dan lengkapi batas model card. Tugas rumah: jalankan ulang bagian notebook terkait dan jelaskan hasilnya dengan kalimat keuangan, bukan salinan angka.",
+        "flow": "6 menit: prediksi pilihan dari aturan minimum validation sebelum demonstrasi. 9 menit: hitung ulang empat baris sintetis dan dua MAE tiap kandidat. 11 menit: ubah aturan validation/test, tunjuk kandidat berubah tanpa fit ulang dan diagnosis pemilihan B. 9 menit: transfer individu durasi dan tinjau model card. Kunci transfer: validation P=2, Q=4 bulan memilih P; test P=5, Q=1 bulan tetap laporkan P=5, bukan ganti Q. Nilai jejak prosedur, bukan skor test paling kecil. Tugas rumah: jalankan notebook UCI dari awal dan ungkap paparan holdout; hasil browser sintetis tidak mengganti eksperimen itu.",
         "rubric": [
           "Split internal dan train-only benar (30)",
           "Pilihan didasarkan validation bukan test (30)",
           "Log dan model card dapat ditelusuri (25)",
           "Paparan holdout terdahulu diungkap (15)"
         ],
-        "probe": "Jika kandidat pilihan validation juga terbaik di test, apakah boleh mengatakan test dipakai memilih? Minta mahasiswa menilai prosedur dan riwayat keputusan, bukan kebetulan hasil."
+        "probe": "Jika mahasiswa memilih B karena MAE test=10 lalu menyebutnya validation, apa yang berubah? Kunci: peran ditentukan pemakaian, bukan nama. Cek SUM/2, pilihan A sebelum test, laporan test A=60 tanpa pindah kandidat, serta paparan test dan kebutuhan evaluasi baru. Untuk transfer, P dipilih dari MAE validation=2, laporkan test=5 bulan. Pisahkan kesalahan denominator, seleksi dan klaim independensi."
       },
       "financeLab": {
         "caseTitle": "Menyempurnakan model tanpa mengejar skor test",
@@ -1851,21 +1851,21 @@
             "minutes": 6
           },
           {
-            "action": "Dosen menunjukkan split internal dan asal parameter normalisasi",
-            "why": "Menjaga validation tidak ikut mengajari transformasi",
-            "expectedEvidence": "Diagram train-internal, validation, holdout",
+            "action": "Telusuri empat baris sintetis dan hitung MAE masing-masing bagian",
+            "why": "Memisahkan hasil hitungan fixture dari eksperimen validation UCI",
+            "expectedEvidence": "Residual absolut A/B, SUM/2 dan asal setiap nilai",
             "minutes": 9
           },
           {
-            "action": "Bandingkan log validation di browser dan bekukan pilihan",
-            "why": "Mempraktikkan pemilihan yang dapat diaudit",
-            "expectedEvidence": "Tabel kandidat dan alasan pilih tanpa test",
+            "action": "Ubah aturan pemilihan dan diagnosis kandidat yang terpilih",
+            "why": "Skor test lebih kecil tidak membenarkan memilih lewat test",
+            "expectedEvidence": "Validation memilih A, test memilih B; data dan prediksi tetap",
             "minutes": 11
           },
           {
-            "action": "Baca hasil pelaporan dan lengkapi batas model card",
-            "why": "Mencatat paparan test dan ketidakpastian",
-            "expectedEvidence": "Draf model card dan tugas rerun notebook",
+            "action": "Selesaikan transfer durasi individu dan batas model card",
+            "why": "Menguji transfer aturan, bukan menyalin kandidat A",
+            "expectedEvidence": "s14-transfer.md, aturan pilihan dan status test sudah terlihat",
             "minutes": 9
           }
         ],
@@ -1883,10 +1883,10 @@
           ]
         },
         "notebookSection": "Sesi 14: validasi internal dan model card",
-        "coreTask": "Pilih kandidat dari validation dan dokumentasikan keputusan serta paparan test.",
+        "coreTask": "Transfer individu sintetis, satuan bulan: validation aktual [6,18], P [8,16], Q [10,14]; test aktual [12,24], P [17,19], Q [13,23]. Tulis s14-transfer.md berisi empat residual absolut per kandidat, SUM/2 tiap bagian, aturan pilihan sebelum test, kandidat terpilih dan hasil test yang tetap harus dilaporkan. Jelaskan mengapa mengganti ke kandidat test terbaik mengubah peran test; usulkan evaluasi baru yang belum dijalankan. Di rumah jalankan notebook validation UCI terpisah, bukan menyalin angka fixture sebagai hasil model.",
         "extension": "Rancang protokol data independen baru dengan tanggal terverifikasi; jangan mengklaim data itu sudah dimiliki.",
-        "dataUse": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi.",
-        "limitations": "Tidak menyediakan holdout produksi yang belum pernah dilihat. Skor kelas hanya bukti pembelajaran, bukan estimasi netral setelah eksplorasi berulang."
+        "dataUse": "Browser: empat baris sintetis dengan prediksi kandidat yang ditetapkan untuk latihan hitung dan audit seleksi, bukan observasi atau tuning UCI. Transfer durasi juga sintetis. Notebook terpisah memakai arsip German Credit UCI historis bersatuan asli; tidak ada tanggal keputusan atau horizon kejadian terverifikasi.",
+        "limitations": "Tidak menyediakan holdout produksi yang belum pernah dilihat. Fixture bukan fit model atau bukti perbaikan akurasi UCI. Semua test di browser sengaja terlihat; skor kelas bukan estimasi netral setelah eksplorasi berulang. Test terbaik tidak otomatis menjadi pilihan yang sah."
       }
     },
     {

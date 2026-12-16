@@ -117,6 +117,12 @@ function s2Scenario(s){
   const outcome=pick(s,'s2Outcome','reservasi',['tolak','reservasi']),status=pick(s,'s2Status','disepakati',['usulan','disepakati']);
   return {stock,approval,limit,outcome,status,signature:[stock,approval,limit,outcome,status].join(':')};
 }
+function s2Evidence(s){
+  const card=pick(s,'s2Card','A',['A','B']),limit=pick(s,'s2Limit','2',['2','5']),decision=pick(s,'s2EvidenceDecision','both',['fr','time','both','neither']);
+  const duration=card==='A'?3:1,fr=card==='A',within=duration<=Number(limit);
+  const expected=fr?(within?'both':'fr'):(within?'time':'neither');
+  return {card,limit,decision,duration,fr,within,expected,signature:[card,limit,decision].join(':')};
+}
 function s6Scenario(s){
   const status=pick(s,'s6Status','unknown',['unknown','paid','rejected']),identity=pick(s,'s6Identity','match',['match','mismatch']),decision=pick(s,'s6Decision','record',['query','record','review']);
   const expected=identity==='mismatch'?'review':status==='unknown'?'query':status==='paid'?'record':'review';
@@ -310,6 +316,21 @@ if(type==='elicitation'&&view===2&&supplements[2]){
     +selectControl('s2Outcome','Prediksi hasil FR01',[['tolak','Tolak tanpa reservasi'],['reservasi','Reservasi dua unit']],x.outcome)
     +selectControl('s2Status','Prediksi status NFR01',[['usulan','Masih usulan'],['disepakati','Disepakati']],x.status)
     +simButton('s2review','Periksa dua prediksi')+'</details>';
+  const e=s2Evidence(s);
+  controls+=`<details data-iasd-s2-evidence-controls ${s.s2Card||s.s2EvidenceDecision?'open':''}><summary>Audit hasil dan durasi A/B</summary><p class="small">Dua kartu sintetis independen: stok satu, diminta dua, tanpa checkout bersamaan. Berbeda dari kontrol stok di atas. Batas waktu mengikuti NFR01; persetujuan tidak mengubah isi bukti.</p>`
+    +selectControl('s2Card','Kartu bukti',[['A','A: penolakan pada detik tiga'],['B','B: reservasi salah pada detik satu']],e.card)
+    +selectControl('s2EvidenceDecision','Prediksi dua pemeriksaan',[['fr','FR saja sesuai'],['time','Durasi saja dalam batas'],['both','Keduanya sesuai'],['neither','Keduanya tidak sesuai']],e.decision)
+    +simButton('s2evidencereview','Periksa hasil dan durasi')+'</details>';
+  viz+=`<section data-iasd-s2-evidence><h3>Mana yang selesai, mana yang benar?</h3><p>Kartu ${e.card}, asumsi sintetis: stok satu, diminta dua. Baca urutan detik sejak klik, lalu bandingkan hasil akhir dengan FR01 dan batas ${e.limit} detik secara terpisah.</p>`
+    +table(['Jejak / pemeriksaan','Bukti kartu'],[
+      ['Klik checkout','0 detik'],
+      ['Spinner / hasil akhir',e.card==='A'?'Spinner 1 detik; penolakan benar 3 detik':'Hasil akhir 1 detik: reservasi dua diklaim berhasil'],
+      ['FR01: stok satu, diminta dua',e.fr?'Sesuai: penolakan tanpa reservasi baru (asumsi kartu)':'Tidak sesuai: mengaku reservasi dua'],
+      ['Durasi ke hasil akhir',`${e.duration} - 0 = ${e.duration} detik`],
+      ['Bandingkan dengan batas',`${e.duration} <= ${e.limit}: ${e.within?'dalam batas':'melampaui batas'}`],
+      ['Bukti beban sepuluh checkout','Belum diuji pada kedua kartu']
+    ])+'<p class="small">Tabel adalah visual jejak, bukan log backend atau stopwatch website. Prediksi tidak mengubah data kartu; ganti batas bukan mempercepat hasil.</p></section>';
+  viz+=s.s2EvidenceReviewed===e.signature?`<section data-iasd-s2-evidence-feedback>${feedback(`<b>${e.decision===e.expected?'Audit bukti tepat.':'Revisi audit dua pemeriksaan.'}</b><p>${e.fr?'A benar terhadap FR01 dalam asumsi kartu.':'B salah terhadap FR01 meskipun cepat.'} Durasi ${e.duration} detik ${e.within?'dalam':'melampaui'} batas ${e.limit}. Keduanya sesuai berarti dua pemeriksaan kartu saja, bukan NFR keseluruhan lulus: beban belum diuji dan status persetujuan tetap terpisah. AC-HASIL meminta hasil benar DAN durasi dalam batas pada kondisi yang disepakati; actual backend belum diuji.</p>`,e.decision===e.expected?'':'warn')}</section>`:'<p data-iasd-s2-evidence-prediction>Audit bukti belum diperiksa. Prediksi ketepatan FR dan perbandingan durasi secara terpisah.</p>';
   const stockReason=x.stock==='1'?'FR01 menolak dua unit, menampilkan stok tersedia satu dan tidak membuat reservasi: permintaan melebihi stok.':'FR01 mencatat reservasi dua dan sisa tersedia satu: stok tiga mencukupi permintaan dua pada model ini.';
   const statusReason=x.approval==='belum'?'NFR01 tetap usulan: belum ada persetujuan, meskipun batasnya terukur.':'NFR01 disepakati hanya menurut asumsi persetujuan pada batas terpilih; simpan pihak, versi dan konteks uji.';
   const timeReason=x.limit==='2'?'Hasil contoh tiga detik belum memenuhi batas dua detik.':'Hasil contoh tiga detik memenuhi batas lima detik.';
@@ -497,6 +518,7 @@ if(action==='s1stockreview'&&view===1)s.s1StockReviewed=[pick(s,'s1Evidence','ni
 if(action==='s1review'&&view===1)s.s1Reviewed=[pick(s,'change','sering',['sering','stabil']),pick(s,'access','ada',['ada','sulit']),pick(s,'s1Decision','iterasi',['iterasi','bertahap','klarifikasi'])].join(':');
 if(action==='classify'){s.checked=true;s.s2Classified=[val(s,'quote',0,0,3),pick(s,'category','asumsi',['fakta','asumsi','kebutuhan','pertanyaan'])].join(':');}
 if(action==='s2review'&&view===2)s.s2Reviewed=s2Scenario(s).signature;
+if(action==='s2evidencereview'&&view===2)s.s2EvidenceReviewed=s2Evidence(s).signature;
 if(action==='s6review'&&view===6)s.s6Reviewed=s6Scenario(s).signature;
 if(action==='s7review'&&view===7)s.s7Reviewed=s7Scenario(s).signature;
 if(action==='s8review'&&view===8)s.s8Reviewed=s8Scenario(s).signature;

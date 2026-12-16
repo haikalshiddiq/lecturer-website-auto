@@ -14,3 +14,6 @@
 #sim-controls:has([data-iasd-lifecycle-contract]) select{min-height:44px}
 #sim-controls:has([data-iasd-pickup-contract]) select,#sim-controls:has([data-iasd-pickup-contract]) input[type=range],#sim-controls:has([data-iasd-pickup-contract]) .check{min-height:44px}
 [data-iasd-pickup-contract]>label{display:block;margin-top:12px}
+#sim-controls:has([data-iasd-s2-evidence-controls]) select{min-height:44px}
+[data-iasd-s2-evidence] table{min-width:0;width:100%;table-layout:fixed}
+[data-iasd-s2-evidence] th,[data-iasd-s2-evidence] td{white-space:normal;overflow-wrap:anywhere}

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { assertIasdKeyboardTarget } from './test-iasd-focus-helpers.mjs';
 import { checkStockEvidence } from './test-iasd-stock-evidence.mjs';
+import { checkElicitationEvidence } from './test-iasd-elicitation-evidence.mjs';
 
 const course = JSON.parse(await fs.readFile('src/data/iasd-course.json', 'utf8'));
 const key = `hicall-iasd-studio-${course.version}`;
@@ -96,9 +97,10 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
         await page.reload({ waitUntil: 'networkidle' });
         await feedback('memenuhi batas');
         assert.equal(await page.locator('[data-setting="s2Limit"]').inputValue(), '5');
+        assert.equal((await checkElicitationEvidence(page)).answers, 32);
         await page.locator('[data-iasd-supplement="2"] summary').click();
         const example2 = await page.locator('[data-iasd-supplement="2"]').innerText();
-        for (const text of ['FR01-v0', 'Kartu bukti A', 'Kartu lawan B', 'AC-WAKTU-v0', 'hasil akhir', 'actual test beban']) assert.ok(example2.includes(text), `S02 worked example lacks ${text}`);
+        for (const text of ['FR01-v0', 'Kartu bukti A', 'Kartu lawan B', 'AC-WAKTU-v0', 'hasil akhir', 'actual test beban', 'AC-HASIL', 'Audit dinamis']) assert.ok(example2.includes(text), `S02 worked example lacks ${text}`);
         await checkOverflow('session 2 expanded example');
         await tab('reflect');
         const transfer2 = await page.locator('[data-iasd-transfer="2"]').innerText();
@@ -113,7 +115,7 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
             const rgb = value => (value.match(/[\d.]+/g) || []).map(Number);
             const luminance = color => rgb(color).slice(0, 3).map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
             const failures = [];
-            const nodes = document.querySelectorAll('[data-iasd-supplement="2"] *, [data-iasd-elicitation] *, #sim-viz .feedback *');
+            const nodes = document.querySelectorAll('[data-iasd-supplement="2"] *, [data-iasd-elicitation] *, [data-iasd-s2-evidence-controls] *, [data-iasd-s2-evidence] *, #sim-viz .feedback *');
             for (const el of nodes) {
               if (!el.checkVisibility() || ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || el.tagName === 'OPTION') continue;
               const style = getComputedStyle(el); let ancestor = el, bg;

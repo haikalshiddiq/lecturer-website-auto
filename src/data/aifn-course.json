@@ -1905,7 +1905,11 @@
         "options": [
           [
             "complete",
-            "Data, notebook, evaluasi, dan batasan"
+            "Baris, rumus precision, dan batas tersedia"
+          ],
+          [
+            "denominator",
+            "Berkas lengkap, recall disebut precision"
           ],
           [
             "missing",
@@ -1918,10 +1922,10 @@
         "Proyek mengikuti pilihan RPS: credit scoring atau model sentimen. Jalur kredit membawa kamus data, baseline, prediksi holdout, ambang, dan audit kelompok; jalur sentimen membawa teks sintetis, aturan anotasi, kutipan, disagreement, dan status penggunaan Claude yang sebenarnya.",
         "Serah terima menjelaskan apa yang telah diuji, apa yang diasumsikan, dan apa yang belum diketahui. Rekan harus dapat menjalankan notebook tanpa variabel tersembunyi. Paket tidak menjadi layanan kredit atau rekomendasi investasi; dosen menilai transfer pemahaman dan keterlacakan, bukan janji keuntungan."
       ],
-      "assumptions": "Paket proyek memakai hasil mahasiswa dari data historis UCI atau judul sintetis sesi 9. Angka presentasi hanya diambil dari eksekusi sendiri dan diberi identitas eksperimen; tidak ada paket performa buatan.",
-      "worked": "Penyaji menunjuk satu klaim, misalnya precision pada ambang yang dipilih. Rekan membuka prediksi holdout, memeriksa TP dan FP, lalu menghitung ulang pembaginya. Pada jalur sentimen, rekan memeriksa apakah kutipan ada persis dan respons Claude benar-benar tersimpan atau jujur ditandai tidak dijalankan.",
+      "assumptions": "Suplemen browser memakai prediksi holdout UCI yang dihitung oleh engine tetap. Tiga kartu menyimulasikan pelaporan: benar, recall salah nama, atau angka tanpa bukti. Kartu bukan paket proyek mahasiswa atau catatan rerun rekan. Contoh A–E dan transfer P–T adalah asumsi sintetis terpisah; tidak diklaim sebagai hasil UCI. Proyek utama memakai hasil eksekusi sendiri dengan identitas eksperimen; jalur sentimen memakai judul sintetis sesi 9 dan status Claude manual yang jujur.",
+      "worked": "Suplemen sintetis, bukan hasil UCI: A Bad skor 0,80; B Good 0,70; C Good 0,60; D Bad 0,20; E Good 0,10. Positif = Bad; review bila skor ≥ 0,50. A TP, B/C FP, D FN, E TN, sehingga TP/FP/TN/FN = 1/2/1/1. Precision = 1/(1+2) = 1/3, recall = 1/(1+1) = 1/2. Kartu mengklaim precision 1/2: berkas lengkap tetapi klaim salah penyebut. Koreksi menjadi 1/3 tanpa mengganti skor/label. Bila hanya angka 1/2 disertakan, statusnya belum dapat diperiksa dari paket, bukan otomatis nol atau pasti salah. Browser memakai hasil UCI terpisah; buka seluruh ID holdout untuk memeriksa sel. Catatan rerun rekan belum diamati, meski notebook tersedia. Contoh bukan prediksi gagal bayar atau izin kredit.",
       "practice": "Siapkan presentasi singkat dan tabel tiga klaim: klaim, bukti file/sel, serta batas. Di rumah serahkan notebook yang dapat dijalankan, data beserta asalnya, model card, dan catatan rerun oleh rekan. Tidak perlu memoles angka yang lemah menjadi klaim keberhasilan.",
-      "misconception": "Bukti gagal dijalankan tetap harus dilaporkan. Jangan mengganti output error dengan angka ketikan atau menyebut respons manual Claude sebagai hasil API otomatis.",
+      "misconception": "Berkas lengkap tidak berarti klaim benar; TP/(TP+FN) tetap recall meski diberi judul precision. Angka tanpa baris belum dapat diverifikasi, bukan nol. Notebook tersedia tidak membuktikan rerun rekan berhasil. Laporkan error atau belum dijalankan, jangan menggantinya dengan angka ketikan atau mengaku memakai API Claude.",
       "quiz": {
         "question": "Bukti terkuat untuk klaim precision proyek kredit adalah apa?",
         "options": [
@@ -1937,14 +1941,14 @@
         ]
       },
       "teacher": {
-        "flow": "5 menit: Pilih jalur proyek dan tiga klaim yang benar-benar didukung. 8 menit: Dosen mendemokan penelusuran satu angka atau kutipan. 10 menit: Presentasi berpasangan tujuh menit dan tanya jawab tiga menit. 12 menit: Silang audit paket browser/notebook dan tulis perbaikan. Tugas rumah: jalankan ulang bagian notebook terkait dan jelaskan hasilnya dengan kalimat keuangan, bukan salinan angka.",
+        "flow": "5 menit: Prediksi apakah paket lengkap menjamin precision benar. 8 menit: Bandingkan tiga kartu, buka ID holdout dan pisahkan salah penyebut dari bukti tidak tersedia. 10 menit: Transfer individu P–T: P Bad 0,85; Q Good 0,65; R Bad 0,55; S Good 0,25; T Good 0,10; ambang 0,50 lalu 0,90. 12 menit: Silang audit ledger dan presentasi klaim-bukti-batas. Kunci transfer: pada 0,50 TP/FP/TN/FN = 2/1/2/0, precision 2/3, recall 1; klaim precision 1 salah. Pada 0,90 = 0/0/3/2: precision 0/0 tidak terdefinisi, recall 0, bukan precision sempurna. Kunci contoh A–E: precision 1/3, recall 1/2. Tugas rumah tetap notebook proyek dari kernel baru; catat eksekusi aktual atau error, jangan menandai rerun rekan hanya dari keberadaan file.",
         "rubric": [
           "Pertanyaan dan jalur proyek sesuai RPS (25)",
           "Tiga klaim dapat ditelusuri ke artefak (30)",
           "Reproduksi dan batas data dilaporkan (25)",
           "Penjelasan dan jawaban review berbukti (20)"
         ],
-        "probe": "Pilih satu kalimat paling kuat di slide lalu minta penyaji membuka bukti dan menyebut satu batas. Apakah klaim perlu dipersempit setelah denominator terlihat?"
+        "probe": "Rubrik diagnostik: minta ID setiap TP/FP/FN, rumus serta penyebut, bedakan salah dengan belum dapat diperiksa, dan periksa status rerun. Pada P–T, jawaban precision 1 menunjukkan penyebut Bad tertukar; precision 0 atau 1 pada ambang 0,90 menunjukkan 0/0 dipaksakan. Paket lengkap hanya lolos keterlacakan, bukan kelayakan kredit. Pertahankan bobot rubrik latihan dan penilaian aktif RPS."
       },
       "financeLab": {
         "caseTitle": "Serah terima analis: klaim mana yang dapat diperiksa?",
@@ -1979,27 +1983,27 @@
         "guidedMinutes": 35,
         "steps": [
           {
-            "action": "Pilih jalur proyek dan tiga klaim yang benar-benar didukung",
-            "why": "Menghindari presentasi terlalu luas tanpa bukti",
-            "expectedEvidence": "Tabel awal klaim-bukti-batas",
+            "action": "Prediksi apakah paket lengkap menjamin precision benar",
+            "why": "Memisahkan kelengkapan artefak dari kebenaran klaim",
+            "expectedEvidence": "Prediksi beralasan sebelum membuka jejak, bukan tebakan dari warna batang",
             "minutes": 5
           },
           {
-            "action": "Dosen mendemokan penelusuran satu angka atau kutipan",
-            "why": "Mencontohkan standar audit yang konkret",
-            "expectedEvidence": "Satu klaim ditautkan ke file dan sel",
+            "action": "Bandingkan tiga kartu dan telusuri ID serta penyebut",
+            "why": "Salah penyebut berbeda dari bukti yang tidak disertakan",
+            "expectedEvidence": "TP/FP/FN, alarm TP+FP, klaim terkoreksi dan status rerun belum diamati",
             "minutes": 8
           },
           {
-            "action": "Presentasi berpasangan tujuh menit dan tanya jawab tiga menit",
-            "why": "Memberi waktu setiap mahasiswa menunjukkan transfer pemahaman",
-            "expectedEvidence": "Catatan pertanyaan dan bukti yang berhasil dibuka",
+            "action": "Kerjakan transfer individu P–T pada dua ambang",
+            "why": "Memeriksa pemahaman pada baris baru termasuk penyebut nol",
+            "expectedEvidence": "s15-transfer.md: ledger, precision/recall, pembagi dan batas pada 0,50/0,90",
             "minutes": 10
           },
           {
-            "action": "Silang audit paket browser/notebook dan tulis perbaikan",
-            "why": "Menguji kegunaan paket bagi penerima",
-            "expectedEvidence": "Checklist rerun dan daftar perbaikan rumah",
+            "action": "Silang audit ledger dan presentasikan klaim-bukti-batas",
+            "why": "Meminta bukti yang dapat dibuka tanpa mengarang hasil rerun",
+            "expectedEvidence": "Koreksi penyebut, status diketahui/belum diperiksa serta rencana notebook rumah",
             "minutes": 12
           }
         ],
@@ -2008,7 +2012,8 @@
             "s15-deck.pdf",
             "s15-klaim-bukti.csv",
             "s15-proyek.ipynb",
-            "s15-model-card.md"
+            "s15-model-card.md",
+            "s15-transfer.md (individu: ledger P–T, dua ambang, klaim-bukti-batas, status rerun)"
           ],
           "rubric": [
             "Pertanyaan dan jalur proyek sesuai RPS (25)",
@@ -2018,7 +2023,7 @@
           ]
         },
         "notebookSection": "Sesi 15: presentasi dan serah terima bukti",
-        "coreTask": "Presentasikan tiga klaim dengan bukti yang bisa diperiksa rekan.",
+        "coreTask": "Suplemen individu P–T (sintetis): P Bad 0,85; Q Good 0,65; R Bad 0,55; S Good 0,25; T Good 0,10. Positif Bad; review skor ≥ ambang. Buat ledger ID→TP/FP/TN/FN pada 0,50 dan 0,90, hitung precision/recall beserta penyebut dan koreksi kartu yang menyebut precision = 1 pada 0,50. Jelaskan 0/0 pada 0,90 tanpa memberi nilai rekaan. Serahkan s15-transfer.md dengan klaim, bukti baris/rumus, batas serta status rerun belum diamati atau log eksekusi nyata. Bandingkan dengan tiga kartu UCI di browser; mengganti kartu tidak melatih ulang model. Lanjutkan presentasi tiga klaim proyek kredit atau sentimen; pada sentimen cek kutipan literal dan penggunaan Claude yang benar-benar terjadi. Tugas rumah terpisah: notebook proyek dari kernel baru beserta hasil atau error, bukan sekadar keberadaan file.",
         "extension": "Minta rekan lain melakukan rerun tanpa penjelasan lisan dan catat hambatan pemakaian paket.",
         "dataUse": "Jalur kredit: Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi. Jalur sentimen: judul buatan sesi 9, berlabel sintetis; hasil Claude hanya bila benar-benar digunakan manual.",
         "limitations": "Tidak mengklaim sertifikasi, persetujuan regulator, keuntungan, atau kebijakan Indonesia. Gunakan hanya data publik atau teks sintetis yang tercatat asalnya."

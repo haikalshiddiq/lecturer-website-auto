@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import { assertIasdKeyboardTarget } from './test-iasd-focus-helpers.mjs';
 import { checkStockEvidence } from './test-iasd-stock-evidence.mjs';
 import { checkElicitationEvidence } from './test-iasd-elicitation-evidence.mjs';
+import { checkTaskEvidence } from './test-iasd-task-evidence.mjs';
 
 const course = JSON.parse(await fs.readFile('src/data/iasd-course.json', 'utf8'));
 const key = `hicall-iasd-studio-${course.version}`;
@@ -150,19 +151,21 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
             for (const text of ['End bukan bukti pesanan diterima', 'bukan bukti rollback', 'FR-STOK-03', 'Actual backend belum diuji']) await feedback(text);
           }
         }
-        await select('stock', 'cukup');
+        assert.equal((await checkTaskEvidence(page)).answers, 24);
+        await select('stock', 'cukup'); await select('join', 'parallel');
         assert.ok(await page.locator('[data-iasd-s3-prediction]').isVisible(), 'Changed stock must invalidate BPMN prediction');
         await select('s3Outcome', 'tunggu'); await action('s3review');
         await page.reload({ waitUntil: 'networkidle' }); await feedback('Prediksi tepat.');
         await page.locator('[data-iasd-supplement="3"] summary').press('Enter');
         const example3 = await page.locator('[data-iasd-supplement="3"]').innerText();
-        for (const text of ['jejak A', 'Kartu lawan C', 'AC-KURANG', 'actual backend belum diuji', 'diagram tidak menunjukkan rollback']) assert.ok(example3.includes(text), `S03 example lacks ${text}`);
+        for (const text of ['jejak A', 'Kartu lawan C', 'Kartu D', '1 - 2 = -1', 'jangan mengisi cadangan nol', 'AC-KURANG', 'actual backend belum diuji', 'diagram tidak menunjukkan rollback']) assert.ok(example3.includes(text), `S03 example lacks ${text}`);
         await checkOverflow('S03 expanded task-contract example');
         await tab('reflect');
         const transfer3 = await page.locator('[data-iasd-transfer="3"]').innerText();
-        for (const text of ['perpustakaan', 'P/Q', 'Kartu R', 'kontrak task', 'belum membuktikan buku diserahkan']) assert.ok(transfer3.includes(text), `S03 transfer lacks ${text}`);
+        for (const text of ['perpustakaan', 'P/Q', 'Kartu R', 'Kartu S', 'ledger tidak dicatat', 'kontrak task', 'belum membuktikan buku diserahkan']) assert.ok(transfer3.includes(text), `S03 transfer lacks ${text}`);
         await tab('teach'); await page.locator('[data-iasd-facilitation="3"] summary').click();
         assert.ok((await page.locator('[data-iasd-facilitation="3"]').innerText()).includes('Rubrik diagnostik'));
+        for (const text of ['35 menit', 'P/Q/R/S', 'belum dapat dihitung', 'pemilik peminjaman']) assert.ok((await page.locator('[data-iasd-facilitation="3"]').innerText()).includes(text));
         await tab('concept');
         for (const dark of [false, true]) {
           if ((await page.locator('html').evaluate(el => el.classList.contains('dark'))) !== dark) await page.locator('[data-act="theme"]').click();

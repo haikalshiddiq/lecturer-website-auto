@@ -63,6 +63,17 @@ export async function runAifnSmoke(browser,baseUrl,profile={name:'desktop',viewp
      assert.ok(feedback[value==='after'?1:0].startsWith('Alasan pilihan tepat.'));
      assert.match(feedback[0],value==='after'?/Hapus risk dari input/:/tanggal dan horizon UCI tidak diketahui/);
     }
+    if(l.kind==='synthesis'){
+     const audit=value==='audit',trace=await page.locator('#af-viz [data-aifn-synthesis-trace]').evaluate(el=>({...el.dataset}));
+     assert.deepEqual([trace.package,trace.n,trace.accuracy,trace.fprP,trace.fprQ],[value,'8','0.75',audit?'0.5':'unavailable',audit?'0':'unavailable']);
+     assert.deepEqual(await page.locator('#af-viz [data-course-visual] rect').evaluateAll(xs=>xs.map(x=>Number(x.getAttribute('width')))),audit?[250,0,0,250]:[250,250/3,250,250/3]);
+     assert.ok(feedback[audit?0:1].startsWith('Alasan pilihan tepat.'));
+     const detail=page.locator('#af-viz [data-aifn-synthesis-audit]');if(!await detail.evaluate(el=>el.open))await detail.locator('summary').click();
+     if(audit){
+      const cells=await detail.locator('tbody tr td:last-child').allTextContents();assert.deepEqual(cells,['FP','TN','TP','TP','TN','TN','TP','FN']);
+     }else{assert.equal(await detail.locator('table').count(),0);assert.match(await detail.innerText(),/Minta jejak ID/);}
+     await page.locator('#af-setting').evaluate(el=>el.dispatchEvent(new Event('input',{bubbles:true})));assert.ok(await detail.evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
+    }
     if(l.kind==='trace'){
      const available=value!=='missing',wrong=value==='denominator',m=metricsAt(expected.classification.scores,.5),trace=await page.locator('#af-viz [data-aifn-handoff-trace]').evaluate(el=>({...el.dataset}));
      assert.deepEqual([trace.package,trace.available,trace.tp,trace.fp,trace.fn,trace.denominator,trace.precision,trace.claim,trace.match],[value,String(available),...['TP','FP','FN'].map(k=>available?String(m[k]):'unavailable'),available?String(m.TP+m.FP):'unavailable',available?String(m.precision):'unavailable',String(wrong?m.recall:m.precision),String(available&&!wrong)]);

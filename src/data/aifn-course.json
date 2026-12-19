@@ -2047,11 +2047,11 @@
         "options": [
           [
             "audit",
-            "Metrik, provenance, fairness, dan batasan"
+            "Paket audit: baris P/Q dan batas kesimpulan"
           ],
           [
             "score",
-            "Hanya accuracy agregat tinggi"
+            "Paket agregat: kelompok tidak disertakan"
           ]
         ]
       },
@@ -2060,10 +2060,10 @@
         "Audit lengkap memeriksa asal dan satuan data, label historis, pembagian data, praproses train-only, baseline, model aktual, matriks, ROC/AUC, penjelasan, dan dampak kelompok. Sentimen menambahkan pemeriksaan konteks dan status respons Claude, bukan menyamar sebagai ramalan pasar.",
         "Kesimpulan harus sebanding dengan bukti: hasil berlaku untuk arsip dan prosedur yang dijalankan, dengan horizon tidak diketahui dan holdout yang telah dieksplorasi dalam pembelajaran. Fairness, kalibrasi, keuntungan, dan kelayakan operasional belum otomatis terbukti. Kebutuhan validasi lanjutan ditulis jelas, bukan ditutup skor tinggi."
       ],
-      "assumptions": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi. Paket sintesis menggunakan artefak nyata sesi sebelumnya; judul sentimen dan biaya skenario tetap dilabeli sintetis/hipotetis. Tidak ada delapan skor atau angka AUC tetap sebagai jawaban UAS.",
-      "worked": "Mahasiswa menerima paket sendiri dan lembar audit kosong. Ambil satu klaim performa, cocokkan data dan denominator, telusuri satu transformasi model, lalu periksa satu tabel usia dan satu kutipan sentimen. Jika suatu hasil belum dijalankan, tulis belum diuji. Memo akhir memutuskan layak untuk demonstrasi terbatas atau perlu perbaikan, bukan layak menyalurkan kredit.",
+      "assumptions": "Suplemen P/Q dan transfer R/S masing-masing delapan baris sintetis dengan label/skor yang diasumsikan untuk latihan hitung, bukan prediksi model atau atribut demografis nyata. Ambang ≥ 0,5; Bad positif; kelompok hanya label kelas. Hasil UCI historis tetap terpisah: duration bulan, amount satuan asli sumber bukan rupiah, risk 1=Bad dan 0=Good, tanpa tanggal atau horizon terverifikasi. Skor fixture tidak menjadi AUC atau jawaban UAS resmi; latihan publik tidak mengubah bobot UAS 25%.",
+      "worked": "Suplemen sintetis, bukan baris UCI: ambang alarm ≥ 0,5. P1 Good 0,8; P2 Good 0,2; P3 Bad 0,9; P4 Bad 0,7. Q1 Good 0,3; Q2 Good 0,1; Q3 Bad 0,6; Q4 Bad 0,4. Telusuri setiap ID: P memberi TP/FP/TN/FN 2/1/1/0, Q 1/0/2/1. Agregat 3/1/3/1 sehingga accuracy (3+3)/8 = 0,75; kedua kelompok juga 3/4. Tetapi FPR P 1/2 versus Q 0/2, recall P 2/2 versus Q 1/2. Accuracy sama menutupi jenis kesalahan berbeda. Kartu agregat tidak menyertakan kelompok; jangan mengisi metriknya dengan nol. Memo boleh menyatakan perhitungan fixture terlacak, bukan adil di populasi atau layak kredit. Hasil UCI di disclosure terpisah dan tidak memakai N=8.",
       "practice": "Latihan kelas 35 menit menghasilkan matriks audit dan memo penggunaan. Tugas rumah melengkapi notebook dari kernel baru serta lampiran kontrak data, baseline/model, metrik, audit usia, dan batas. Penilaian latihan memakai rubrik publik; hasil lokal tidak menjadi nilai UAS resmi.",
-      "misconception": "Paket dengan akurasi tinggi saja belum cukup, dan kumpulan grafik tidak membuktikan semua klaim. Penguji perlu jejak data, definisi label, prosedur, denominator, serta batas yang bisa diperiksa.",
+      "misconception": "Accuracy sama, bahkan per kelompok, tidak berarti FP dan FN terbagi sama. FPR membagi FP dengan Good, recall membagi TP dengan Bad. Bukti kelompok yang tidak disertakan bukan FPR nol dan bukan otomatis bukti diskriminasi. Perbedaan kecil pada fixture sintetis tidak membuktikan fairness populasi; tulis apa yang dihitung dan apa yang belum diuji.",
       "quiz": {
         "question": "Kesimpulan UAS latihan yang paling dapat dipertanggungjawabkan adalah apa?",
         "options": [
@@ -2079,14 +2079,14 @@
         ]
       },
       "teacher": {
-        "flow": "4 menit: Dosen mengingatkan latihan publik dan keputusan penggunaan terbatas. 12 menit: Audit mandiri kontrak, fitur, baseline, dan satu metrik di kertas. 10 menit: Periksa tabel usia, penjelasan model, dan konteks sentimen di browser. 9 menit: Tulis memo komite dan silang periksa rencana notebook rumah. Tugas rumah: jalankan ulang bagian notebook terkait dan jelaskan hasilnya dengan kalimat keuangan, bukan salinan angka.",
+        "flow": "35 menit, latihan UAS publik: 4 menit prediksi apakah accuracy 3/4 di kedua kelompok cukup; 12 menit petakan delapan ID ke matriks P/Q, hitung Good/Bad dan FPR/recall sebelum membuka jejak; 10 menit tiap mahasiswa menyelesaikan transfer R/S tanpa menyalin; 9 menit silang periksa memo, unknown versus nol dan batas penggunaan. Kunci transfer R: TP/FP/TN/FN 2/1/0/1, Good 1, Bad 3, accuracy 1/2, FPR 1, recall 2/3. S: 0/1/2/1, Good 3, Bad 1, accuracy 1/2, FPR 1/3, recall 0. Agregat 2/2/2/2, accuracy 1/2. Sama accuracy tidak menyamakan jenis atau proporsi kesalahan. Tugas rumah notebook seluruh semester tetap terpisah; catat eksekusi sebenarnya, bukan asumsi Run All sukses.",
         "rubric": [
           "Data, label, split, dan baseline terlacak (30)",
           "Metrik dan penjelasan konsisten dengan model aktual (30)",
           "Audit kelompok, privasi, dan review dibahas (25)",
           "Reproduksi, batas, dan status latihan publik jelas (15)"
         ],
-        "probe": "Minta mahasiswa menyebut satu hal yang notebook belum dapat membuktikan dan data atau rancangan baru yang diperlukan. Nilai ketepatan batas, bukan seberapa percaya diri jawabannya."
+        "probe": "Diagnosis: jika FPR R ditulis 1/4, mahasiswa memakai N bukan Good; jika recall S tidak nol, telusuri S3 Bad 0,4 yang menjadi FN; jika kartu agregat diberi FPR kelompok nol, minta bukti yang hilang. Rubrik diagnostik: setiap ID tepat satu sel; dua penyebut dijelaskan; accuracy sama tidak disamakan dengan fairness; memo membedakan hasil fixture, bukti belum tersedia dan validasi independen yang belum dikerjakan. Jangan ubah rubrik ini menjadi bobot nilai resmi."
       },
       "financeLab": {
         "caseTitle": "UAS publik: komite audit paket model keuangan",
@@ -2121,32 +2121,33 @@
         "guidedMinutes": 35,
         "steps": [
           {
-            "action": "Dosen mengingatkan latihan publik dan keputusan penggunaan terbatas",
-            "why": "Menjaga konteks ujian dan kewenangan analisis",
-            "expectedEvidence": "Lembar audit dengan tujuan yang tepat",
+            "action": "Prediksi apa yang disembunyikan accuracy 3/4 di kedua kelompok",
+            "why": "Memisahkan ketepatan agregat dari jenis kesalahan dan batas penggunaan",
+            "expectedEvidence": "Prediksi tertulis sebelum membuka jejak; status latihan UAS publik",
             "minutes": 4
           },
           {
-            "action": "Audit mandiri kontrak, fitur, baseline, dan satu metrik di kertas",
-            "why": "Menguji hubungan konsep dengan hasil yang nyata",
-            "expectedEvidence": "Empat tautan klaim ke bukti",
+            "action": "Petakan delapan ID fixture lalu bandingkan kartu audit dan agregat",
+            "why": "Setiap FP/FN harus berasal dari label, skor dan aturan ≥ 0,5",
+            "expectedEvidence": "Matriks P/Q, Good/Bad, dua accuracy, FPR/recall dan status bukti kartu agregat",
             "minutes": 12
           },
           {
-            "action": "Periksa tabel usia, penjelasan model, dan konteks sentimen di browser",
-            "why": "Menggabungkan evaluasi, etika, dan bahasa finansial",
-            "expectedEvidence": "Daftar terbukti, asumsi, belum diuji",
+            "action": "Kerjakan transfer R/S secara individu tanpa menyalin tabel P/Q",
+            "why": "Penyebut berbeda menguji pemahaman, bukan ingatan posisi opsi",
+            "expectedEvidence": "Delapan ID baru, matriks dan pecahan per kelompok di s16-transfer.md",
             "minutes": 10
           },
           {
-            "action": "Tulis memo komite dan silang periksa rencana notebook rumah",
-            "why": "Menghasilkan keputusan penggunaan yang dapat dibela",
-            "expectedEvidence": "Memo akhir dan daftar perbaikan prioritas",
+            "action": "Tulis memo penggunaan terbatas dan silang periksa bukti yang belum ada",
+            "why": "Hasil hitung fixture tidak memberi izin kredit atau bukti fairness populasi",
+            "expectedEvidence": "Satu klaim terlacak, satu unknown, satu rencana evaluasi independen; notebook rumah terpisah",
             "minutes": 9
           }
         ],
         "deliverable": {
           "files": [
+            "s16-transfer.md (ID, matriks, penyebut, memo dan status eksekusi nyata)",
             "s16-audit-uas.csv",
             "s16-memo-penggunaan.md",
             "s16-sintesis.ipynb"
@@ -2159,7 +2160,7 @@
           ]
         },
         "notebookSection": "Sesi 16: sintesis dan audit UAS publik",
-        "coreTask": "Serahkan keputusan penggunaan terbatas yang ditopang paket bukti seluruh semester.",
+        "coreTask": "Suplemen individu sintetis: ambang ≥ 0,5; R1 Bad 0,9, R2 Bad 0,7, R3 Bad 0,2, R4 Good 0,8; S1 Good 0,9, S2 Good 0,3, S3 Bad 0,4, S4 Good 0,1. Buat ledger tiap ID, matriks R/S dan agregat; hitung accuracy, FPR dan recall dengan penyebut tertulis. Jelaskan mengapa accuracy sama tidak menyamakan kesalahan. Tulis ulang memo saat paket hanya menyertakan agregat: apa yang belum dapat diperiksa dan bukti apa yang diminta? Simpan s16-transfer.md lokal; tidak dikirim otomatis. P/Q/R/S bukan demografi nyata. Lanjutkan tugas rumah s16-sintesis.ipynb dengan artefak seluruh semester, tanpa mencampur N fixture dan UCI atau mengaku eksekusi yang belum dilakukan.",
         "extension": "Rancang studi lanjutan dengan data Indonesia yang sah dan definisi kejadian/tanggal terverifikasi, tanpa menyatakan data itu telah tersedia.",
         "dataUse": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi. Seluruh artefak membedakan hasil teramati, biaya hipotetis, dan teks sintetis.",
         "limitations": "Latihan UAS publik bukan ujian resmi. Tidak ada klaim keuntungan, fairness universal, validasi masa depan, atau izin penggunaan operasional."

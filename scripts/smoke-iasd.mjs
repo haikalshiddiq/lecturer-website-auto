@@ -4,6 +4,7 @@ import { assertIasdKeyboardTarget } from './test-iasd-focus-helpers.mjs';
 import { checkStockEvidence } from './test-iasd-stock-evidence.mjs';
 import { checkElicitationEvidence } from './test-iasd-elicitation-evidence.mjs';
 import { checkTaskEvidence } from './test-iasd-task-evidence.mjs';
+import { checkUsecaseEvidence } from './test-iasd-usecase-evidence.mjs';
 
 const course = JSON.parse(await fs.readFile('src/data/iasd-course.json', 'utf8'));
 const key = `hicall-iasd-studio-${course.version}`;
@@ -203,6 +204,7 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
             await feedback('jangan menghapus alternatif lewat precondition');
           }
         }
+        assert.equal((await checkUsecaseEvidence(page)).answers, 24);
         await select('s4Stock', '1');
         assert.ok(await page.locator('[data-iasd-s4-prediction]').isVisible(), 'Stock change must invalidate S04 feedback');
         await select('s4Role', 'internal'); await select('s4Outcome', 'tolak'); await action('s4review');

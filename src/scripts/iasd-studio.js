@@ -500,6 +500,25 @@ if(type==='usecase'&&view===4&&supplements[4]){
   const stockReason=stock==='1'?'UC01-A pada pemeriksaan stok: permintaan dua melebihi satu. Tolak, tampilkan stok satu, tanpa reservasi baru dan tanpa permintaan pembayaran baru. Stok tersedia tetap satu pada model ini. Jejak expected U4: reservasi 0 → 0; permintaan pembayaran 0 → 0; histori lain tetap.':'UC01-M: stok tiga mencukupi, reservasi dua unit, sisa tersedia satu, status menunggu pembayaran. Hasil ini bukan status lunas. Jejak expected U4: reservasi 0 → 2; tersedia 3 → 1; permintaan pembayaran 0 → 0 pada lingkup ini.';
   viz+=s.s4Reviewed===signature?feedback(`<b>${correct?'Kedua prediksi tepat.':'Revisi prediksi dengan kontrak.'}</b><p>${actorReason}</p><p>${stockReason}</p><p>Jejak FR01: AC-A menguji penolakan tanpa efek baru, AC-M menguji reservasi dan sisa stok. Kartu lawan C pada contoh: pesan ditolak tetapi reservasi bertambah tetap melanggar AC-A. Screenshot pesan tidak membaca ledger; actual backend belum diuji. Keranjang valid bukan stok pasti cukup, jadi jangan menghapus alternatif lewat precondition. Tampilan sukses atau reservasi belum membuktikan pembayaran berhasil; perlu bukti verifikasi terpisah. Tidak ada transaksi nyata di sini.</p>`,correct?'':'warn'):'<p data-iasd-s4-prediction>Prediksi belum diperiksa untuk kontrak ini. Tentukan peran dan postcondition, lalu Periksa kontrak UC01.</p>';
 }
+if(type==='usecase'&&view===4&&supplements[4]){
+  const card=pick(s,'s4Evidence','B',['B','C','D','E']),decision=pick(s,'s4EvidenceDecision','unknown',['valid','violation','unknown']);
+  const signature=[card,decision].join(':'),expected=card==='B'?'valid':card==='C'?'violation':'unknown';
+  const recordId=card==='D'?null:card==='E'?'U5':'U4',after=card==='D'?null:card==='C'?2:0;
+  const usable=recordId==='U4';
+  controls+=`<details data-iasd-s4-evidence-controls ${$('#sim-controls [data-iasd-s4-evidence-controls]')?.open||s.s4Evidence||s.s4EvidenceDecision?'open':''}><summary>Audit bukti penolakan B–E</summary><p class="small">Snapshot sintetis independen dari aktor/stok/prediksi dasar. Target U4 meminta dua, stok satu, reservasi awal nol; semua layar berkata Ditolak, satu tersedia. Bukti ledger diasumsikan sah jika tersedia, bukan hasil API.</p>`
+    +selectControl('s4Evidence','Kartu bukti reservasi',[['B','B: U4, nol menjadi nol'],['C','C: U4, nol menjadi dua'],['D','D: ledger belum dicatat'],['E','E: U5, nol menjadi nol']],card)
+    +selectControl('s4EvidenceDecision','Kesimpulan jaminan tanpa reservasi baru',[['valid','Terpenuhi pada kartu'],['violation','Dilanggar pada kartu'],['unknown','Belum dapat diperiksa']],decision)
+    +simButton('s4evidencereview','Periksa bukti per U4')+'</details>';
+  viz+=`<details data-iasd-s4-evidence ${$('#sim-viz [data-iasd-s4-evidence]')?.open?'open':''}><summary>Telusuri identitas, ledger dan delta</summary><p>Kartu ${card}: target → pesan → ID bukti → sebelum/sesudah → delta yang dapat dikaitkan. Ini audit jaminan reservasi, bukan seluruh AC-A atau pembayaran.</p>`
+    +table(['Bagian audit','Bukti kartu'],[
+      ['Target / stok / diminta','U4 / 1 / 2 unit'],['Pesan untuk U4','Ditolak, satu tersedia'],
+      ['Identitas pada ledger',recordId??'Belum dicatat'],
+      ['Reservasi pada ledger',after===null?'Belum dicatat':`0 → ${after} unit`],
+      ['Delta yang terbukti untuk U4',usable?`${after} - 0 = ${after} unit`:'Belum dapat dihitung untuk U4']
+    ])+'<p class="small">D bukan nol. E menunjukkan nol milik U5, bukan bukti U4. Histori lain tetap; actual backend belum diuji.</p></details>';
+  const reason=card==='B'?'B: ID U4 cocok, delta 0 - 0 = 0 unit. Jaminan tanpa reservasi baru terpenuhi pada kartu, bukan bukti seluruh AC-A atau pembayaran.':card==='C'?'C: ID U4 cocok, delta 2 - 0 = 2 unit. Pesan benar, efek salah; jaminan dilanggar. Perbaiki alur cek dan penjagaan efek, jangan mengubah precondition agar stok kurang hilang.':card==='D'?'D: screenshot penolakan ada, ledger belum dicatat. Minta bukti sebelum/sesudah per U4 kepada owner reservasi; jangan mengisi nol atau menyebut efek pasti gagal.':'E: ledger U5 memiliki delta nol, tetapi target U4. Minta bukti terkorelasi U4 kepada owner reservasi; jangan mengganti label U5 menjadi U4 atau menyimpulkan reservasi U4 nol.';
+  viz+=s.s4EvidenceReviewed===signature?`<section data-iasd-s4-evidence-feedback>${feedback(`<b>${decision===expected?'Audit bukti tepat.':'Revisi kesimpulan bukti.'}</b><p>${reason}</p><p>AC-A → FR01: stok satu, minta dua, penolakan serta tanpa reservasi dan permintaan pembayaran baru. Audit ini hanya memeriksa jaminan reservasi; bukti pembayaran tetap diperlukan terpisah. Expected berbeda dari actual backend belum diuji. Menolak bukan bukti rollback.</p>`,decision===expected?'':'warn')}</section>`:'<p data-iasd-s4-evidence-prediction>Bukti reservasi belum diperiksa. Baca identitas/ledger, prediksi, lalu Periksa bukti per U4.</p>';
+}
 if(type==='bpmn'&&view===3&&supplements[3]){
   const card=pick(s,'s3Card','A',['A','B','C','D']),decision=pick(s,'s3TaskDecision','unknown',['valid','violation','unknown']);
   const taskSignature=[card,decision].join(':'),taskExpected=card==='D'?'unknown':card==='C'?'violation':'valid';
@@ -552,6 +571,7 @@ if(action==='s9review'&&view===9)s.s9Reviewed=s9Scenario(s).signature;
 if(action==='s9recordreview'&&view===9)s.s9RecordReviewed=s9Record(s).signature;
 if(action==='s5review'&&view===5)s.s5Reviewed=[pick(s,'join','join',['join','merge']),!!s.address,!!s.label,pick(s,'s5Outcome','sah',['tunggu','sah','dini'])].join(':');
 if(action==='s4review'&&view===4)s.s4Reviewed=[pick(s,'actor','Pelanggan',['Pelanggan','Penyedia bayar','Database internal']),pick(s,'s4Stock','1',['1','3']),pick(s,'s4Role','eksternal',['eksternal','internal']),pick(s,'s4Outcome','reservasi',['tolak','reservasi','lunas'])].join(':');
+if(action==='s4evidencereview'&&view===4)s.s4EvidenceReviewed=[pick(s,'s4Evidence','B',['B','C','D','E']),pick(s,'s4EvidenceDecision','unknown',['valid','violation','unknown'])].join(':');
 if(action==='s3taskreview'&&view===3)s.s3TaskReviewed=[pick(s,'s3Card','A',['A','B','C','D']),pick(s,'s3TaskDecision','unknown',['valid','violation','unknown'])].join(':');
 if(action==='s3review'&&view===3)s.s3Reviewed=[pick(s,'stock','cukup',['cukup','kurang']),pick(s,'join','exclusive',['exclusive','parallel']),pick(s,'s3Outcome','akhir',['akhir','tunggu'])].join(':');
 if(action==='token')s.step=s.join==='parallel'&&val(s,'step',0,0,5)>=4?4:(val(s,'step',0,0,5)+1)%6;

@@ -1,0 +1,395 @@
+{
+  "generatedAt": "2026-12-20T07:00:56+07:00",
+  "period": {
+    "start": "2026-12-14",
+    "end": "2026-12-20",
+    "label": "14 Dec - 20 Dec 2026"
+  },
+  "status": {
+    "level": "monitor",
+    "label": "Pantau",
+    "conditionIndex": 46,
+    "confidence": "Low",
+    "dataSufficiency": "Insufficient",
+    "dataQualifier": "Data belum cukup",
+    "missingCriticalTopics": [
+      "Economy & Jobs",
+      "Health & Family",
+      "Public Safety"
+    ],
+    "summary": "Cakupan bidang kritis belum memadai untuk memberi kesimpulan kondisi nasional. Periksa sumber tambahan dan gunakan laporan ini hanya sebagai daftar hal yang perlu dipantau.",
+    "drivers": [
+      {
+        "kind": "pressure",
+        "topic": "Climate & Disaster",
+        "score": -0.064
+      },
+      {
+        "kind": "support",
+        "topic": "Markets",
+        "score": 0.053
+      }
+    ],
+    "caveat": "Data bidang kritis belum lengkap: Economy & Jobs, Health & Family, Public Safety. Status ini adalah sinyal risiko berita berbasis judul dan sumber, bukan penilaian keselamatan pribadi atau rekomendasi pindah negara."
+  },
+  "metrics": {
+    "articles": 11,
+    "sources": 7,
+    "categoriesCovered": 5,
+    "categoriesTracked": 13,
+    "positive": 1,
+    "neutral": 8,
+    "negative": 2,
+    "averageScore": -0.022,
+    "criticalNegativeSignals": 2
+  },
+  "dailyTrend": [
+    {
+      "date": "2026-12-14",
+      "score": 0.0,
+      "articles": 2
+    },
+    {
+      "date": "2026-12-15",
+      "score": -0.16,
+      "articles": 1
+    },
+    {
+      "date": "2026-12-16",
+      "score": 0.0,
+      "articles": 3
+    },
+    {
+      "date": "2026-12-17",
+      "score": 0.047,
+      "articles": 3
+    },
+    {
+      "date": "2026-12-18",
+      "score": -0.16,
+      "articles": 1
+    },
+    {
+      "date": "2026-12-19",
+      "score": 0.0,
+      "articles": 1
+    },
+    {
+      "date": "2026-12-20",
+      "score": null,
+      "articles": 0
+    }
+  ],
+  "topicScores": [
+    {
+      "topic": "Climate & Disaster",
+      "count": 5,
+      "score": -0.064,
+      "sentiment": "Neutral",
+      "positive": 0,
+      "neutral": 3,
+      "negative": 2,
+      "highlightId": "2026-12-18-5712147bc3d4"
+    },
+    {
+      "topic": "Public Safety",
+      "count": 0,
+      "score": 0,
+      "sentiment": "No coverage",
+      "positive": 0,
+      "neutral": 0,
+      "negative": 0,
+      "highlightId": null
+    },
+    {
+      "topic": "Economy & Jobs",
+      "count": 0,
+      "score": 0,
+      "sentiment": "No coverage",
+      "positive": 0,
+      "neutral": 0,
+      "negative": 0,
+      "highlightId": null
+    },
+    {
+      "topic": "Business & Investment",
+      "count": 0,
+      "score": 0,
+      "sentiment": "No coverage",
+      "positive": 0,
+      "neutral": 0,
+      "negative": 0,
+      "highlightId": null
+    },
+    {
+      "topic": "Tech & AI",
+      "count": 0,
+      "score": 0,
+      "sentiment": "No coverage",
+      "positive": 0,
+      "neutral": 0,
+      "negative": 0,
+      "highlightId": null
+    },
+    {
+      "topic": "Health & Family",
+      "count": 0,
+      "score": 0,
+      "sentiment": "No coverage",
+      "positive": 0,
+      "neutral": 0,
+      "negative": 0,
+      "highlightId": null
+    },
+    {
+      "topic": "Infrastructure",
+      "count": 0,
+      "score": 0,
+      "sentiment": "No coverage",
+      "positive": 0,
+      "neutral": 0,
+      "negative": 0,
+      "highlightId": null
+    },
+    {
+      "topic": "Education & Talent",
+      "count": 0,
+      "score": 0,
+      "sentiment": "No coverage",
+      "positive": 0,
+      "neutral": 0,
+      "negative": 0,
+      "highlightId": null
+    },
+    {
+      "topic": "Automotive & EV",
+      "count": 0,
+      "score": 0,
+      "sentiment": "No coverage",
+      "positive": 0,
+      "neutral": 0,
+      "negative": 0,
+      "highlightId": null
+    },
+    {
+      "topic": "Governance",
+      "count": 1,
+      "score": 0.0,
+      "sentiment": "Neutral",
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "highlightId": "2026-12-19-87c06d8b8913"
+    },
+    {
+      "topic": "Energy",
+      "count": 1,
+      "score": 0.0,
+      "sentiment": "Neutral",
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "highlightId": "2026-12-14-f7cfe539c107"
+    },
+    {
+      "topic": "Telecom",
+      "count": 1,
+      "score": 0.0,
+      "sentiment": "Neutral",
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "highlightId": "2026-12-16-f0595b594fd6"
+    },
+    {
+      "topic": "Markets",
+      "count": 3,
+      "score": 0.053,
+      "sentiment": "Neutral",
+      "positive": 1,
+      "neutral": 2,
+      "negative": 0,
+      "highlightId": "2026-12-17-bfaceb1ae072"
+    }
+  ],
+  "highlights": [
+    {
+      "id": "2026-12-18-5712147bc3d4",
+      "date": "2026-12-18",
+      "topic": "Climate & Disaster",
+      "title": "Jelang Libur Akhir Tahun, BMKG Antisipasi Risiko Cuaca di Jalur Transportasi - BMKG",
+      "source": "BMKG - Badan Meteorologi, Klimatologi, dan Geofisika",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZ1k3bXpONHpYM2NGbWlSbEVCM1dSRGxHbjF2aWk0ZlhidU5tSnpGNWt2b1owSWxodzRrSEpYOTB2MjF1a0MzSm1EQmpvUW9sSkRsX2xJMDdTOHRTRDE0dFhhS0pSYmdJbXNYWjlDb0NKcnJJR0lWUU5nUTd5YzdOWDRXLWlCR2dqM2pfUWRHY0VfUHBhMlVmYlBPYzExNEx0SXJ6bEdnMEM3UFo4YnlpOQ?oc=5",
+      "sentiment": "Negative",
+      "score": -0.16,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-12-17-bfaceb1ae072",
+      "date": "2026-12-17",
+      "topic": "Markets",
+      "title": "IHSG Rebound ke Level 5.085, Pasar Masih Cermati Dampak Kenaikan BI-Rate",
+      "source": "Infobanknews",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZHdKMEZSYTdud0ZxTzJwSUUxNWxDZGppMXBqcWx3cmZGQ0lQNmN3aHdITVR4RG9jdmRqd055Mk5FdGFFTW1jUEpJVnNpS2FmOWVudnRBRGh2SkVmTnp6OWVweGJVQWczUy1GSVI1UVNPbnI2V1FjSzlmeEc1T1JqY1FVME5CY1RjX3YtQ3d1bm1RUlIyRUJXODdmWXY?oc=5",
+      "sentiment": "Positive",
+      "score": 0.16,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-12-19-87c06d8b8913",
+      "date": "2026-12-19",
+      "topic": "Governance",
+      "title": "Opini Bamsoet: Menata Ulang Demokrasi Indonesia",
+      "source": "detikNews",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNTHpEUWEtVDltMHN4T1gyUVRaVzhTQ2owd2Nvc1F4WXp6TTgyWDRrQzU3cWljM2ExTWp3amhWTjJSVE8xSk0yNnNmYWoxNVk4UURuSkVvczYwOWozNlpSRDRvS01aYzBwcmFtNWt3M3QzbUgySUVudldnVUF4MUtqa2RIczlBaUs4bUdrcjNB0gGTAUFVX3lxTE9zU243UVp4eDI4bTBleXBOekdTOG9HUnNMcVZKMTRBbjdMbjEwT3RCaXM5TzFPcEF5QTlKU2pWVzRlWGZCdTAwYzVWWDdUMDNNcDNEUEs3cU1nS0NEZnZ5YmFBc2tGOEdELURwU212NEVnd04xLUh6bXR1SkNPVFRmU094UmhEMllmNGFUYW5WTXkwcw?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-12-14-f7cfe539c107",
+      "date": "2026-12-14",
+      "topic": "Energy",
+      "title": "Kemenkeu Cairkan Kompensasi Rp100 T ke Pertamina & PLN Bulan Ini",
+      "source": "Bloomberg Technoz",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ2ZjMnNJRWs3clViMzYxRlZ1WG9UeHVIb3RkY3piSktQRjdvcmNIUUVDbkNld2EzV21HUXVFbTEtdlpJaUFmenpqZzQyTWV6cFRPY2VkRWxoeUN3aWZRQU1YM1JpTll1NzN4YWpzTlphbHlzTGR6blNzM2dseGJJOGJ1SzlKSWZMa09oVGllRWNPMUlrMnZzeG9Vd09FekZMNkw3RmU0b1NkLWpFcGZnc1ZWb3E?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-12-16-f0595b594fd6",
+      "date": "2026-12-16",
+      "topic": "Telecom",
+      "title": "Belanja Pulsa HP Warga RI Makin Besar, Cek Perbandingannya",
+      "source": "CNBC Indonesia",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOMFFFdkdKWjNmN1RxMjUwbzZoODBma3YwMi16X2VEbVREeGpFSlZnTjc1WlhOaTFBNkEyTE9vNF9lTmVINVhyX01ibXoxQWtYc1hOMi1udjFUWS1lMVFIaHVzc25fVVhSaEptU0UzY0hTekJZdHp1SUhjd2x1bUlOeXpxWmQyblVOTzVKcFhQM0JwSlZLeDU2am9iTEVFWVZ6UWxUSHNTV1N4dldCaFRvWG9KWUh1WEhz?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-12-15-a0ce7e052667",
+      "date": "2026-12-15",
+      "topic": "Climate & Disaster",
+      "title": "BPBD: Ada 41 bencana dalam sepekan di Bali, banjir hingga longsor",
+      "source": "ANTARA News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOOU4xbjUybWk4X2drTTBVVFk1N0hBajBZdnB6aUtBblNzZFRWZGFkNzJRUnN1cmpfVnU0R3BHaHQzNFBtZUYxdkVqai11ZnlnUy1OdHJnN0U4WHkxcGdKbl9uTGZpaFN4cUNnWXM3SmtBMXVpNVRmTk9yUUhrZUhBeXNrblNhNXFEaE5UQ21tVWRvYkVGRkhDTmFndEVIWnBIZF9iN3FQc3nSAasBQVVfeXFMT1doVTRucGNiQjBxVlZBX0lVUW9uR1J4NV9DRmI3Q3NHRjdEM0ZQcUdzYmFucVV6dzRDdmQzcU5lTDMzMHlKdEFHQXZwWENod3lsUmFqeXFQYTNoM05FeWw3RFlUWmNjZEhmd2NURzZmZWxQdk1oOUlWLXJPOEV4OHhQeXpYd0ZqdmJQQTVYR01MWng3TlFMUGE2NTVXRmZROVM4QUVQUUl5VjdR?oc=5",
+      "sentiment": "Negative",
+      "score": -0.16,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-12-17-e88e461bb41a",
+      "date": "2026-12-17",
+      "topic": "Climate & Disaster",
+      "title": "Prakiraan Cuaca Indonesia Sepekan Periode 11–17 Desember 2026: Waspada Potensi Hujan Signifikan Seiring Meluasnya Musim Hujan",
+      "source": "BMKG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQaEFydW1aV0F4TEFBM3NOdndLR09wTUtYY0RvUnJPcXVLbm1tTWV4S1QtaGg2cEV0d1dMcUI4Q3FtakoxWV9wdmxVNXdvX2l1QUhNSTc0eHFGbUc2dGUtSkl5MTZycTJ1dDhxQnA0c1J3enZQdC1lM1BrU2t5QWhqYXlkS3k2X1RwRWtqUjBPSmQ3V3lpaVlrbzN0VXN4N21JdmpMemdLWXBNZ09LblRJMmNkRkNYLUl2RnpuMkd5dWZWMjhUN2NHLTE4and0T08tSDkwdHRQUW1IM2R3V044YS01MG1sdUR2ZFJDMnQ0SGliTHdNWjMycE5hLWY0T3F1UktSN2V3?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-12-16-ad30ac3b1df5",
+      "date": "2026-12-16",
+      "topic": "Climate & Disaster",
+      "title": "BMKG Perkuat Kesiapsiagaan Cuaca dan Mitigasi Bencana Hadapi Nataru 2026/2027 - BMKG",
+      "source": "BMKG - Badan Meteorologi, Klimatologi, dan Geofisika",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOdkx5dFljd05qMml5ZE5QS1FTbEZOUEd6Vmxyc3FCTUpKekF5U0E1eUNqUTZHRDFDZHhzYzA0Z0pHR2J2V0JRYzhmT2FTX29VY0xKajJrT195TF8zekU0UEtKekNFQlZvZm9IRFpQV0F1ZTFpdlpwZmxPcEFTMmlGYi1OckxialhvTS1UM0k4RTNfNUM1LXo2d2oyaU05NVhBdENFUUxrbWk2TjlpMHFqSEtLUQ?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-12-16-6df113d35f92",
+      "date": "2026-12-16",
+      "topic": "Climate & Disaster",
+      "title": "Iklim 2027 Bersifat Normal hingga Lebih Basah, BMKG Dorong Optimalkan Potensi di Berbagai Sektor",
+      "source": "BMKG",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSTBTRjRBbDRPcTNlNndMLTdwc19RNktGYUxWdkFNc19wM28zS3E5cDFieWQyaTN2UU01Mjk3MWRMbUEwc1hkXzFEdmxpODFnVmtoQ2M1LXpxQzF6TEgxVHFIeml2YTk4b2pxVlZ5REx6NDB0UWo2cXlvRkgxNUNEN3VfcUw4VVdHaVlieEdRTmhHMVMzeUNscVNIWVRKNTdPUlM1b0V4UEZTX2VOdlhjTFlzUVlENG1uTjc0Q3MyNnBpSW1wYVE?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-12-17-bf6362493d72",
+      "date": "2026-12-17",
+      "topic": "Markets",
+      "title": "Cek Emiten Saham yang Untung dan Buntung dari Kejatuhan Rupiah - Market",
+      "source": "Bloomberg Technoz",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaENaNkNIcGJrTzRpLU0xVHFELXEtdkVUWHdkZDd6Y201RnN4QUpJUlZGdVp3azdfSnpHZk1tdm9OSzZMQklIZjV5LU0taDl0ZDF3MmxWRjJhWEZUSnVpZGRxcHdBTTBUbFZmUWlvN08xMHUtVDhZSjhpWGgxWGxTcFc1S3hJQUhkU2htTXZQbEtyVmNTVHBoUTdja2NmWTFrX1RwZ1FaQVdhczd6R0o3dTBmT0s?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-12-14-a94859f49e36",
+      "date": "2026-12-14",
+      "topic": "Markets",
+      "title": "RI Dihujani 13 Kabar Genting Pekan Ini: BI Rate, Nasib APBN - KTT G20",
+      "source": "CNBC Indonesia",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNeHo4QjRQckhCTFlLX3pCYW1PeWRzLWZBRFpGU05GU01NeVNTRzFXeWR4R0E0TmNWeFNqZm9NTzNZTlBoVzAtSllwRTRTUmRSNGs2NFprRlUtQWk3UEJVem9QMEFHTlNBS0ZjVzhMODg2blN5dmlLTmJMdEpUd0ZQMUxadUFtZ29kUkFkeDlZLXVHWFBDOGlJcm9vZkJoVzhBMkRzV25OWXkzemZvMm1RQkhpZUxRRXlUOHRHbV9LMEJUMkVjY1ZiYnRXSQ?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    }
+  ],
+  "decisionTriggers": [
+    {
+      "title": "Karier dan pendapatan",
+      "state": "Unknown",
+      "instruction": "Periksa tren PHK, lowongan bidang Anda, daya beli, dan cadangan dana keluarga. Jangan bertindak dari sentimen pasar saja."
+    },
+    {
+      "title": "Keamanan dan tata kelola",
+      "state": "Unknown",
+      "instruction": "Cari konfirmasi dari sumber resmi dan beberapa media untuk gangguan keamanan, perubahan hukum, atau pembatasan yang berdampak langsung."
+    },
+    {
+      "title": "Kesehatan ibu dan anak",
+      "state": "Unknown",
+      "instruction": "Pisahkan sinyal nasional dari kondisi lokal. Verifikasi fasilitas persalinan, BPJS atau asuransi, dokter, dan dukungan keluarga secara langsung."
+    },
+    {
+      "title": "Pemicu keputusan keluarga",
+      "state": "Plan",
+      "instruction": "Tetapkan pemicu tertulis, misalnya kehilangan pendapatan, gangguan keamanan lokal berulang, atau akses kesehatan yang tidak memadai, lalu tinjau bersama pasangan."
+    }
+  ],
+  "relocationRadar": [
+    {
+      "country": "Malaysia",
+      "careerSignal": "Peluang regional di pendidikan, teknologi, dan jasa dengan jarak budaya serta perjalanan yang relatif dekat dari Indonesia.",
+      "familySignal": "Kedekatan geografis dapat memudahkan kunjungan keluarga dan masa transisi.",
+      "planningFocus": "Pastikan jalur kerja bersponsor, kelayakan tanggungan, layanan kesehatan, dan biaya hidup kota tujuan.",
+      "officialLabel": "Malaysia Expatriate Services Division",
+      "officialUrl": "https://esd.imi.gov.my/portal/"
+    },
+    {
+      "country": "Taiwan",
+      "careerSignal": "Ekosistem teknologi, semikonduktor, AI, dan universitas kuat; kecocokan peran sangat bergantung pada spesialisasi.",
+      "familySignal": "Layanan kesehatan dan status tanggungan harus diperiksa sesuai izin kerja dan jalur tinggal yang dipilih.",
+      "planningFocus": "Validasi sponsor pemberi kerja, kebutuhan bahasa Mandarin, izin tinggal tanggungan, dan akses penitipan anak.",
+      "officialLabel": "EZ Work Taiwan",
+      "officialUrl": "https://ezworktaiwan.wda.gov.tw/"
+    },
+    {
+      "country": "Japan",
+      "careerSignal": "Pasar riset, AI, teknik, dan pendidikan tinggi besar dengan kategori status tinggal yang spesifik terhadap pekerjaan.",
+      "familySignal": "Kecocokan jangka panjang bergantung pada bahasa, hunian, penitipan anak, dan cakupan tanggungan pada status yang dipilih.",
+      "planningFocus": "Cocokkan kualifikasi dengan status kerja, periksa kebutuhan bahasa Jepang, dan siapkan anggaran enam bulan pertama.",
+      "officialLabel": "Ministry of Foreign Affairs of Japan visa guidance",
+      "officialUrl": "https://www.mofa.go.jp/j_info/visit/visa/index.html"
+    }
+  ],
+  "methodology": {
+    "sentiment": "Penilaian kata kunci pada judul berbahasa Indonesia dari -1 sampai +1. Netral berarti tidak ada kata yang memberi arah kuat.",
+    "status": "Indeks kondisi berjalan dari 0 (tekanan negatif lebih kuat) sampai 100 (judul lebih suportif). Perhitungan menggabungkan sentimen berbobot dan porsi sinyal negatif. Level tertinggi juga memerlukan konfirmasi lintas bidang kritis dan sumber independen.",
+    "limitations": "Pemilihan berita, ketersediaan penerbit, pembingkaian berulang, dan bahasa judul dapat menimbulkan bias. Keamanan lokal, akses kesehatan, keuangan, kelayakan visa, dan pilihan keluarga harus diverifikasi terpisah.",
+    "queryErrors": [
+      "Tech & AI: HTTP Error 429: Too Many Requests",
+      "Automotive & EV: HTTP Error 429: Too Many Requests"
+    ]
+  }
+}

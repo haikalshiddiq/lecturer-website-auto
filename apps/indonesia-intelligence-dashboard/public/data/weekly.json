@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T07:00:56+07:00",
+  "generatedAt": "2026-12-20T09:28:32+07:00",
   "period": {
     "start": "2026-12-14",
     "end": "2026-12-20",
@@ -22,7 +22,7 @@
       {
         "kind": "pressure",
         "topic": "Climate & Disaster",
-        "score": -0.064
+        "score": -0.08
       },
       {
         "kind": "support",
@@ -33,14 +33,14 @@
     "caveat": "Data bidang kritis belum lengkap: Economy & Jobs, Health & Family, Public Safety. Status ini adalah sinyal risiko berita berbasis judul dan sumber, bukan penilaian keselamatan pribadi atau rekomendasi pindah negara."
   },
   "metrics": {
-    "articles": 11,
-    "sources": 7,
-    "categoriesCovered": 5,
+    "articles": 13,
+    "sources": 10,
+    "categoriesCovered": 6,
     "categoriesTracked": 13,
     "positive": 1,
-    "neutral": 8,
+    "neutral": 10,
     "negative": 2,
-    "averageScore": -0.022,
+    "averageScore": -0.02,
     "criticalNegativeSignals": 2
   },
   "dailyTrend": [
@@ -57,22 +57,22 @@
     {
       "date": "2026-12-16",
       "score": 0.0,
-      "articles": 3
+      "articles": 5
     },
     {
       "date": "2026-12-17",
-      "score": 0.047,
-      "articles": 3
+      "score": 0.16,
+      "articles": 1
     },
     {
       "date": "2026-12-18",
-      "score": -0.16,
-      "articles": 1
+      "score": -0.096,
+      "articles": 2
     },
     {
       "date": "2026-12-19",
       "score": 0.0,
-      "articles": 1
+      "articles": 2
     },
     {
       "date": "2026-12-20",
@@ -83,11 +83,11 @@
   "topicScores": [
     {
       "topic": "Climate & Disaster",
-      "count": 5,
-      "score": -0.064,
+      "count": 4,
+      "score": -0.08,
       "sentiment": "Neutral",
       "positive": 0,
-      "neutral": 3,
+      "neutral": 2,
       "negative": 2,
       "highlightId": "2026-12-18-5712147bc3d4"
     },
@@ -122,16 +122,6 @@
       "highlightId": null
     },
     {
-      "topic": "Tech & AI",
-      "count": 0,
-      "score": 0,
-      "sentiment": "No coverage",
-      "positive": 0,
-      "neutral": 0,
-      "negative": 0,
-      "highlightId": null
-    },
-    {
       "topic": "Health & Family",
       "count": 0,
       "score": 0,
@@ -152,7 +142,7 @@
       "highlightId": null
     },
     {
-      "topic": "Education & Talent",
+      "topic": "Energy",
       "count": 0,
       "score": 0,
       "sentiment": "No coverage",
@@ -162,7 +152,7 @@
       "highlightId": null
     },
     {
-      "topic": "Automotive & EV",
+      "topic": "Education & Talent",
       "count": 0,
       "score": 0,
       "sentiment": "No coverage",
@@ -182,14 +172,14 @@
       "highlightId": "2026-12-19-87c06d8b8913"
     },
     {
-      "topic": "Energy",
+      "topic": "Tech & AI",
       "count": 1,
       "score": 0.0,
       "sentiment": "Neutral",
       "positive": 0,
       "neutral": 1,
       "negative": 0,
-      "highlightId": "2026-12-14-f7cfe539c107"
+      "highlightId": "2026-12-18-6c0496e382a2"
     },
     {
       "topic": "Telecom",
@@ -200,6 +190,16 @@
       "neutral": 1,
       "negative": 0,
       "highlightId": "2026-12-16-f0595b594fd6"
+    },
+    {
+      "topic": "Automotive & EV",
+      "count": 3,
+      "score": 0.0,
+      "sentiment": "Neutral",
+      "positive": 0,
+      "neutral": 3,
+      "negative": 0,
+      "highlightId": "2026-12-19-9592da8a7c8f"
     },
     {
       "topic": "Markets",
@@ -247,12 +247,12 @@
       "confidence": 0.68
     },
     {
-      "id": "2026-12-14-f7cfe539c107",
-      "date": "2026-12-14",
-      "topic": "Energy",
-      "title": "Kemenkeu Cairkan Kompensasi Rp100 T ke Pertamina & PLN Bulan Ini",
-      "source": "Bloomberg Technoz",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ2ZjMnNJRWs3clViMzYxRlZ1WG9UeHVIb3RkY3piSktQRjdvcmNIUUVDbkNld2EzV21HUXVFbTEtdlpJaUFmenpqZzQyTWV6cFRPY2VkRWxoeUN3aWZRQU1YM1JpTll1NzN4YWpzTlphbHlzTGR6blNzM2dseGJJOGJ1SzlKSWZMa09oVGllRWNPMUlrMnZzeG9Vd09FekZMNkw3RmU0b1NkLWpFcGZnc1ZWb3E?oc=5",
+      "id": "2026-12-18-6c0496e382a2",
+      "date": "2026-12-18",
+      "topic": "Tech & AI",
+      "title": "Keterbatasan Pasokan Listrik Bayangi Ambisi Indonesia Jadi Produsen AI Regional",
+      "source": "Katadata.co.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPMTFaY0h3YWZKQVpwYzVCT3V3ZEViOVZmcGZzTzJiY0UxbGRTXy1QMFF2SjJvM3NuQ1RLMmZnWDlFV3RkYkZIWGVrdDNwRV8yM3lnTTZ6dXZwbjU2bFo2YWQ5QktaMi15Tkc5d3hpYndGN3NWRE1za2h2eEg1TTlSajJDQ2l1T1hCY2hVR2lkdkI1SndEYXlYc2QtNGtPWUpQRUpIZWliQW5qaG1DMmJmeGNsbGl2Tk5US1hrdVhLY1lGNkRCYnRTVEZBTkVObU3SAdQBQVVfeXFMT0JiOUpQUWNsRjA1LWp4T2NTTHRDemhkdzByX18xYXItRUE5djFwUUtzMVNrMzBXbUc3R01IWk1CbnJiSVdTa2haR2dIMUFPOHRaNUJSQ3pLRm9SVFhnTHB5QW42OElsWW91djVDcGppRFRHR2pLb1hLSXM5X0FKMDhmRUcyODBGRzA3MmliSDltVDN6VnVhWFhpdjF2eGMtdWQtc3NDVi1SYTVEd293OEVnblA3UzlqNE05T2pxWXJEMGlpVDBlV2RMVEdhVElIZlRFQUE?oc=5",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.68
@@ -269,6 +269,17 @@
       "confidence": 0.68
     },
     {
+      "id": "2026-12-19-9592da8a7c8f",
+      "date": "2026-12-19",
+      "topic": "Automotive & EV",
+      "title": "Populasi Mobil Listrik Melonjak, Target Pembangunan SPKLU Masih Jauh",
+      "source": "Liputan6.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUEFhY2lRVnhHSUEtajk4ZExCVGtiS05UZDhpWnYtU2pyQXF2Y3MxblFuSkhVNnp2U1F0Mkhna1d3RDR5S2NNbUNWM1VpVGJrYjJGaTZiTWkzZFo0SzRhb1oteU1zY0JOUm83ZVp1dFNVNWVDaVl2MkpsRDBXc2hic19TY2pyLVliOV9RZlNpajlvVGQ4TXE1d091QnRTNzk4bW42UU5XT3AtQUcwMG1JbjlNaGPSAacBQVVfeXFMTlJXbm1kSGh3c1Rra1lQRUUyNUxucE4yTDNIZU16UDZYTHFFajJKWHlWS2tfSWlic29Cem5NckkyX3YyQkxsSmtVNTU5V1YxR2oxbDd4R0lZZ04tamZRWnVmQndhUjd0b08wR01pQnU1OFBzVUNGNnQ5UmJNN2NIbTMtUmFZMzQ4WmZTeFhGX0xKLUV2SXh1eUdNWTNlWlNNNXQ2Q0RaVGs?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
       "id": "2026-12-15-a0ce7e052667",
       "date": "2026-12-15",
       "topic": "Climate & Disaster",
@@ -277,17 +288,6 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOOU4xbjUybWk4X2drTTBVVFk1N0hBajBZdnB6aUtBblNzZFRWZGFkNzJRUnN1cmpfVnU0R3BHaHQzNFBtZUYxdkVqai11ZnlnUy1OdHJnN0U4WHkxcGdKbl9uTGZpaFN4cUNnWXM3SmtBMXVpNVRmTk9yUUhrZUhBeXNrblNhNXFEaE5UQ21tVWRvYkVGRkhDTmFndEVIWnBIZF9iN3FQc3nSAasBQVVfeXFMT1doVTRucGNiQjBxVlZBX0lVUW9uR1J4NV9DRmI3Q3NHRjdEM0ZQcUdzYmFucVV6dzRDdmQzcU5lTDMzMHlKdEFHQXZwWENod3lsUmFqeXFQYTNoM05FeWw3RFlUWmNjZEhmd2NURzZmZWxQdk1oOUlWLXJPOEV4OHhQeXpYd0ZqdmJQQTVYR01MWng3TlFMUGE2NTVXRmZROVM4QUVQUUl5VjdR?oc=5",
       "sentiment": "Negative",
       "score": -0.16,
-      "confidence": 0.68
-    },
-    {
-      "id": "2026-12-17-e88e461bb41a",
-      "date": "2026-12-17",
-      "topic": "Climate & Disaster",
-      "title": "Prakiraan Cuaca Indonesia Sepekan Periode 11–17 Desember 2026: Waspada Potensi Hujan Signifikan Seiring Meluasnya Musim Hujan",
-      "source": "BMKG",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQaEFydW1aV0F4TEFBM3NOdndLR09wTUtYY0RvUnJPcXVLbm1tTWV4S1QtaGg2cEV0d1dMcUI4Q3FtakoxWV9wdmxVNXdvX2l1QUhNSTc0eHFGbUc2dGUtSkl5MTZycTJ1dDhxQnA0c1J3enZQdC1lM1BrU2t5QWhqYXlkS3k2X1RwRWtqUjBPSmQ3V3lpaVlrbzN0VXN4N21JdmpMemdLWXBNZ09LblRJMmNkRkNYLUl2RnpuMkd5dWZWMjhUN2NHLTE4and0T08tSDkwdHRQUW1IM2R3V044YS01MG1sdUR2ZFJDMnQ0SGliTHdNWjMycE5hLWY0T3F1UktSN2V3?oc=5",
-      "sentiment": "Neutral",
-      "score": 0.0,
       "confidence": 0.68
     },
     {
@@ -313,12 +313,12 @@
       "confidence": 0.68
     },
     {
-      "id": "2026-12-17-bf6362493d72",
-      "date": "2026-12-17",
+      "id": "2026-12-16-a0eb3b23b683",
+      "date": "2026-12-16",
       "topic": "Markets",
-      "title": "Cek Emiten Saham yang Untung dan Buntung dari Kejatuhan Rupiah - Market",
-      "source": "Bloomberg Technoz",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaENaNkNIcGJrTzRpLU0xVHFELXEtdkVUWHdkZDd6Y201RnN4QUpJUlZGdVp3azdfSnpHZk1tdm9OSzZMQklIZjV5LU0taDl0ZDF3MmxWRjJhWEZUSnVpZGRxcHdBTTBUbFZmUWlvN08xMHUtVDhZSjhpWGgxWGxTcFc1S3hJQUhkU2htTXZQbEtyVmNTVHBoUTdja2NmWTFrX1RwZ1FaQVdhczd6R0o3dTBmT0s?oc=5",
+      "title": "Jika Bursa Turun ke Standalone Market, Rupiah dan Pasar Obligasi Bisa Ikut Terseret",
+      "source": "Kompas.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPOGxxVHowMlQyZGhQbTJkOE1CUHNZRk5oMVZUVUFNYk9GQXhkSm9yODlzZGJvLWJGZmcwSlJBOS1EZGUxRDBaU0hGWmNUT2xFT01IZUI2ZmZpVlRhcTh6YXJCYmZqUFFTRG9XaDBKaDVOcUpYNWhSU2NmeWRhQS1vby1fU2FTTXNab3llZ3RBUDJldWZmRzlRdzE0TzB5d2pVbXRJZGhIcWJMSFg1aUF2ME1iTXZRWEhXZGItSVVjc2xFZw?oc=5",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.68
@@ -330,6 +330,17 @@
       "title": "RI Dihujani 13 Kabar Genting Pekan Ini: BI Rate, Nasib APBN - KTT G20",
       "source": "CNBC Indonesia",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNeHo4QjRQckhCTFlLX3pCYW1PeWRzLWZBRFpGU05GU01NeVNTRzFXeWR4R0E0TmNWeFNqZm9NTzNZTlBoVzAtSllwRTRTUmRSNGs2NFprRlUtQWk3UEJVem9QMEFHTlNBS0ZjVzhMODg2blN5dmlLTmJMdEpUd0ZQMUxadUFtZ29kUkFkeDlZLXVHWFBDOGlJcm9vZkJoVzhBMkRzV25OWXkzemZvMm1RQkhpZUxRRXlUOHRHbV9LMEJUMkVjY1ZiYnRXSQ?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-12-16-326880c5ced2",
+      "date": "2026-12-16",
+      "topic": "Automotive & EV",
+      "title": "Baterai mobil listrik disarankan cukup diisi 80 persen saat liburan",
+      "source": "ANTARA News",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOV1pxSmZEY3p2VHRTc0pzZ25TckJxSXl6VXpBel81SWRiWVdLa2gwbV81UjN4Z1lsLWE4UWJjbF9HeTVZaDJTNi1hekc4bDZzdFd4a3lKVElnQUFzeTR5R053SC0xU2hNSmFJSnZYUTN6bGxZVERWeWVsdDZOd2VkVTRSZG5MVXRKeDlFUTZBRU00MkRCdXVCWFRMa2RFdEV3U21GZ1hieE55Sm1IYmfSAbABQVVfeXFMUFFaUG5SYXk0V1BvV0VZeXBaVU5yLTBhX0VTX1hRcWRmLXNwSjdCUHdKSE5BOFZzRXJHNk9pYXU4S3R2dTdlQVdzOUVmZWJLQmVxWmFTeFhJbXJoaTROTkNLZXZiSDM3UGZDRVJiSmpBQi1jTHpjSm1mMEtlVjdzT2d4cXdwRkxibHZ4N3VTQ3JIRjJaTHN2V0NKcGxfU0ladlIyUkdaMmVpY3QyaEtnaTQ?oc=5",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.68
@@ -387,9 +398,6 @@
     "sentiment": "Penilaian kata kunci pada judul berbahasa Indonesia dari -1 sampai +1. Netral berarti tidak ada kata yang memberi arah kuat.",
     "status": "Indeks kondisi berjalan dari 0 (tekanan negatif lebih kuat) sampai 100 (judul lebih suportif). Perhitungan menggabungkan sentimen berbobot dan porsi sinyal negatif. Level tertinggi juga memerlukan konfirmasi lintas bidang kritis dan sumber independen.",
     "limitations": "Pemilihan berita, ketersediaan penerbit, pembingkaian berulang, dan bahasa judul dapat menimbulkan bias. Keamanan lokal, akses kesehatan, keuangan, kelayakan visa, dan pilihan keluarga harus diverifikasi terpisah.",
-    "queryErrors": [
-      "Tech & AI: HTTP Error 429: Too Many Requests",
-      "Automotive & EV: HTTP Error 429: Too Many Requests"
-    ]
+    "queryErrors": []
   }
 }

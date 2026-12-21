@@ -38,11 +38,14 @@ export async function runAifnSmoke(browser,baseUrl,profile={name:'desktop',viewp
     if(l.control.options)await page.locator('#af-setting').selectOption(String(value));else await page.locator('#af-setting').evaluate((el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));},value);
     const text=await page.locator('[data-aifn-equivalent]').innerText();if(previous&&text!==previous)changed=true;previous=text;
     if(l.kind==='workflow'){
-     const leaked=value==='after';
+     const leaked=value!=='before',alias=value==='alias';
      assert.ok(text.includes(`${leaked?5:4} kolom dikirim sebagai input, 4 fitur kandidat dan ${leaked?1:0} target terlarang`));
      assert.match(text,/tidak dilatih ulang/);
-     const rows=await page.locator('#af-viz tbody tr').allTextContents();assert.equal(rows.length,5);
-     assert.match(rows[4],leaked?/SALAH: target masuk input/:/Target terpisah/);
+     const rows=await page.locator('#af-viz tbody tr').allTextContents();assert.equal(rows.length,alias?6:5);
+     assert.match(rows[4],value==='after'?/SALAH: target masuk input/:/Target terpisah/);
+     const trace=await page.locator('#af-viz [data-aifn-alias-trace]').evaluate(el=>({...el.dataset}));
+     assert.deepEqual([trace.package,trace.inputs,trace.forbidden,trace.risk,trace.code],[value,leaked?'5':'4',leaked?'1':'0',String(source.records[0].risk),alias?String(2*source.records[0].risk+1):'unavailable']);
+     if(alias)assert.match(rows[5],/kodeArsip.*turunan sintetis.*SALAH/);
      assert.deepEqual(await page.locator('#af-viz [data-course-visual] rect').evaluateAll(xs=>xs.map(x=>Number(x.getAttribute('width')))),[250,leaked?62.5:0]);
     }
     if(l.kind==='data'){
@@ -60,8 +63,11 @@ export async function runAifnSmoke(browser,baseUrl,profile={name:'desktop',viewp
     const feedback=[];for(const answer of ['safe','revise']){await page.locator('#af-prediction').selectOption(answer);await page.locator('#af-reason').click();feedback.push(await page.locator('#af-reason-result').innerText());}
     assert.equal(feedback.filter(s=>s.startsWith('Alasan pilihan tepat.')).length,1);assert.equal(feedback.filter(s=>s.startsWith('Tinjau pilihan Anda.')).length,1);
     if(l.kind==='workflow'){
-     assert.ok(feedback[value==='after'?1:0].startsWith('Alasan pilihan tepat.'));
-     assert.match(feedback[0],value==='after'?/Hapus risk dari input/:/tanggal dan horizon UCI tidak diketahui/);
+     assert.ok(feedback[value==='before'?0:1].startsWith('Alasan pilihan tepat.'));
+     assert.match(feedback[0],value==='alias'?/Hapus kodeArsip dari input/:value==='after'?/Hapus risk dari input/:/tanggal dan horizon UCI tidak diketahui/);
+     const audit=page.locator('#af-viz [data-aifn-alias-audit]');await audit.evaluate(el=>el.open=true);
+     await page.locator('#af-setting').evaluate(el=>el.dispatchEvent(new Event('input',{bubbles:true})));
+     assert.ok(await audit.evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
     }
     if(l.kind==='synthesis'){
      const audit=value==='audit',trace=await page.locator('#af-viz [data-aifn-synthesis-trace]').evaluate(el=>({...el.dataset}));

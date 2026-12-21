@@ -55,6 +55,10 @@
           [
             "after",
             "B: empat fitur ditambah risk sebagai input (bocor)"
+          ],
+          [
+            "alias",
+            "C: risk terpisah, tetapi kodeArsip = 2 × risk + 1 masuk input"
           ]
         ]
       },
@@ -64,9 +68,9 @@
         "Skor adalah keluaran model, sedangkan keputusan penggunaan adalah tanggung jawab manusia. Kasus semester ini menilai apakah analisis cukup dapat diperiksa untuk pembelajaran; data asing historis tidak menjadi dasar kebijakan kredit Indonesia atau keputusan terhadap pemohon nyata."
       ],
       "assumptions": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi.",
-      "worked": "Suplemen pedagogis hipotetis, bukan baris UCI: duration=12 bulan, amount=2000 satuan latihan, installmentRate=2 (kode tanpa ambang persentase yang dibuat-buat), existingCredits=1, risk=1. Rancangan A mengirim empat fitur kandidat ke input dan menyimpan risk terpisah sebagai target: 4 input, 0 target bocor. Rancangan B menambahkan risk ke input: 5 input, 1 target bocor. B memberi jawaban historis kepada model; koreksinya keluarkan risk dari input, bukan hapus seluruh target pelatihan. Hasil audit A hanya membuktikan pemisahan kolom. Tanggal dan horizon tetap tidak diketahui; tidak ada skor, keuntungan atau kelayakan kredit yang dihitung dari contoh ini. Tabel simulator terpisah memakai baris pertama UCI nyata, bukan angka hipotetis ini.",
-      "practice": "Transfer individu: tulis s01-kartu-kasus.md untuk target jumlah pinjaman (amount), bukan risk. Pindahkan amount dari input ke target; calonkan duration, installmentRate, existingCredits sebagai input, tandai risk belum layak menjadi fitur tanpa bukti waktu. Sertakan tabel kolom/input/target/alasan, satuan, waktu dan horizon tidak diketahui, peninjau penggunaan, serta satu bukti yang masih diperlukan. Di rumah jalankan bagian pengenalan notebook dari kernel kosong dan cocokkan kolom; tidak perlu melatih model bocor.",
-      "misconception": "Mengeluarkan risk dari input bukan berarti menghapus label dari pelatihan. Target tetap diperlukan untuk belajar dan mengevaluasi supervised learning. Lulus pemisahan kolom juga tidak membuktikan fitur diketahui saat pengajuan. Label Bad bukan otomatis gagal bayar 90 hari; waktu dan horizon sumber tetap tidak diketahui.",
+      "worked": "Suplemen pedagogis hipotetis, bukan baris UCI: duration=12 bulan, amount=2000 satuan latihan, installmentRate=2 (kode tanpa ambang persentase yang dibuat-buat), existingCredits=1, risk=1. Rancangan A mengirim empat fitur kandidat ke input dan menyimpan risk terpisah sebagai target: 4 input, 0 target bocor. Rancangan B menambahkan risk ke input: 5 input, 1 target bocor. B memberi jawaban historis kepada model; koreksinya keluarkan risk dari input, bukan hapus seluruh target pelatihan. C menyimpan risk terpisah tetapi mengirim kodeArsip=2×risk+1=3 sebagai input: 5 input, 1 turunan target bocor. (3−1)/2 mengembalikan risk=1 tepat; kode 1 mengembalikan risk=0. Mengganti nama tidak mengubah asal jawaban. Hapus kodeArsip dari input/pipeline fitur, pertahankan risk sebagai target. Tidak ada model bocor yang dilatih. Hasil audit A hanya membuktikan pemisahan dua jalur yang diperiksa. Tanggal dan horizon tetap tidak diketahui; tidak ada skor, keuntungan atau kelayakan kredit yang dihitung dari contoh ini. Tabel simulator terpisah memakai baris pertama UCI nyata, bukan angka hipotetis ini.",
+      "practice": "Transfer individu s01-kartu-kasus.md: target amount; P amount=100/salinan=210, Q amount=300/salinan=610 (sintetis, unit latihan), salinan=2×amount+10. Balikkan rumus untuk membuktikan asal jawaban. Keluarkan amount dan salinan dari input; calonkan duration/installmentRate/existingCredits, tahan risk tanpa bukti waktu. Tulis asal/rumus/jalur/satuan per kolom, waktu/horizon tidak diketahui, peninjau dan satu bukti yang diperlukan. Di rumah jalankan pengenalan notebook dari kernel kosong, catat hasil sebenarnya; tidak perlu melatih model bocor.",
+      "misconception": "Tidak ada header risk di input belum berarti bebas kebocoran: kodeArsip = 2 × risk + 1 tetap membawa jawaban, walaupun nama terdengar administratif. Pada C, risk terpisah tetapi turunannya masuk input. Hapus keduanya dari input, bukan dari seluruh pelatihan. Target tetap diperlukan untuk belajar/evaluasi. Audit asal kolom juga belum membuktikan waktu ketersediaan fitur. Label Bad bukan otomatis gagal bayar 90 hari.",
       "quiz": {
         "question": "Apa pernyataan yang sah tentang label risk=1 dalam praktikum?",
         "options": [
@@ -82,14 +86,14 @@
         ]
       },
       "teacher": {
-        "flow": "35 menit terpandu: 6 menit mahasiswa memprediksi jumlah input A/B sebelum kontrol diubah; 9 menit demonstrasikan kedua rancangan dan cocokkan lima kolom dengan tabel baris sumber; 10 menit mahasiswa menjelaskan mengapa target harus terpisah tetapi tetap disimpan, lalu bedakan audit struktur dari bukti waktu; 10 menit transfer individu ke target amount dan silang periksa alasan. Dosen meminta bukti yang belum ada, bukan menyatakan A siap dipakai. Tugas rumah: jalankan bagian pengenalan notebook dari kernel kosong; simpan catatan hasil dan batasnya.",
+        "flow": "35 menit terpandu: 6 menit prediksi A/B/C, termasuk C tanpa header risk di input; 9 menit ubah tiga kartu, buka audit asal dan balikkan kode 1/3 menjadi label 0/1; 10 menit perbaiki input/pipeline tanpa membuang target, lalu bedakan bukti asal dari bukti waktu; 10 menit transfer individu P/Q ke target amount dan audit salinan=2×amount+10. Silang periksa rumus, jalur dan batas, bukan hanya angka akhir. Dosen meminta bukti yang belum ada, bukan menyatakan A siap dipakai. Tugas rumah: jalankan bagian pengenalan notebook dari kernel kosong; simpan catatan hasil dan batasnya.",
         "rubric": [
-          "Jejak A=4 input/0 target bocor, B=5/1 dengan koreksi risk tetap target (30)",
-          "Transfer amount keluar input; risk tanpa bukti waktu tidak dinyatakan sah (25)",
+          "Jejak A=4/0, B=5/1, C=5/1; balikkan kode 1/3, hapus turunan dari input, risk tetap target (30)",
+          "Transfer P/Q: (210−10)/2=100 dan (610−10)/2=300; amount/salinan keluar input, risk ditahan tanpa bukti waktu (25)",
           "Unit sumber, horizon tidak diketahui dan batas keputusan nyata tepat (30)",
           "Kartu individu menunjuk bukti dan peninjau; angka hipotetis dipisahkan dari UCI (15)"
         ],
-        "probe": "Mahasiswa berkata: A aman karena risk dihapus. Tanyakan: dihapus dari input saja atau dari seluruh pelatihan? Minta ia menunjuk target, menghitung 4/0 versus 5/1, lalu menyebut bukti waktu yang masih belum ada. Pada transfer amount, apakah risk otomatis boleh jadi fitur? Tidak tanpa bukti ketersediaan waktu."
+        "probe": "Mahasiswa berkata: C aman karena header risk tidak ada. Minta balikkan kode 1 dan 3 menjadi risk 0 dan 1. Nama berbeda tidak mengubah asal informasi. Transfer amount: P amount=100/salinan=210 dan Q amount=300/salinan=610 memenuhi salinan=2×amount+10; (salinan−10)/2 mengembalikan 100/300. Keluarkan amount dan salinan dari input; risk tetap belum sah tanpa bukti waktu. Dosen membedakan salah membalik rumus, salah menelusuri asal kolom, dan klaim waktu tanpa bukti."
       },
       "financeLab": {
         "caseTitle": "Empat fitur, satu target: ke mana kolom risk mengalir?",
@@ -124,27 +128,27 @@
         "guidedMinutes": 35,
         "steps": [
           {
-            "action": "Prediksi jalur lima kolom sebelum mengubah kontrol",
+            "action": "Prediksi input A/B/C dan asal kodeArsip sebelum mengubah kontrol",
             "why": "Membedakan input model dan jawaban historis tanpa menebak skor",
-            "expectedEvidence": "Prediksi A=4 input/0 target bocor, B=5/1 dan alasan awal",
+            "expectedEvidence": "Prediksi A=4/0, B=5/1, C=5/1; C tanpa header risk masih mengirim turunan target",
             "minutes": 6
           },
           {
-            "action": "Bandingkan A/B dan telusuri tabel baris pertama sumber",
+            "action": "Bandingkan A/B/C, buka audit asal dan balikkan kode 1/3",
             "why": "Menghubungkan perubahan batang dengan kolom yang benar-benar dialihkan",
-            "expectedEvidence": "Dua hasil kontrol, jalur risk dan satuan duration/amount; model tidak fit ulang",
+            "expectedEvidence": "Tiga hasil kontrol; kode 1/3 kembali menjadi risk 0/1; turunan sintetis terpisah dari kolom sumber",
             "minutes": 9
           },
           {
-            "action": "Perbaiki B dan uji alasan benar maupun keliru",
+            "action": "Perbaiki B/C dan uji alasan benar maupun keliru",
             "why": "Menghapus target dari seluruh dataset bukan perbaikan supervised learning",
-            "expectedEvidence": "Risk dikeluarkan dari input, disimpan sebagai target; audit waktu belum terpenuhi",
+            "expectedEvidence": "Risk dan kodeArsip keluar input/pipeline fitur, risk tetap target; audit waktu belum terpenuhi",
             "minutes": 10
           },
           {
             "action": "Transfer individu: target berubah dari risk menjadi amount",
             "why": "Menguji pemahaman peran kolom, bukan hafalan nama risk",
-            "expectedEvidence": "Kartu amount sebagai target, tiga fitur kandidat, risk ditahan tanpa bukti waktu dan satu batas penggunaan",
+            "expectedEvidence": "P/Q: balikkan salinan 210/610 menjadi amount 100/300; amount dan salinan keluar input, tiga fitur kandidat dan batas waktu",
             "minutes": 10
           }
         ],
@@ -154,14 +158,14 @@
             "s01-catatan-notebook.ipynb"
           ],
           "rubric": [
-            "Jejak A=4 input/0 target bocor, B=5/1 dan koreksi mempertahankan target (30)",
-            "Transfer amount tidak memasukkan target ke fitur dan tidak menganggap risk tersedia (25)",
+            "Jejak A=4/0, B=5/1, C=5/1; asal dan rumus turunan, koreksi mempertahankan target (30)",
+            "Transfer P/Q membalik salinan, mengecualikan amount/turunannya dan menahan risk tanpa bukti waktu (25)",
             "Satuan, asal historis dan bukti waktu yang belum ada dijelaskan (30)",
             "Kartu memisahkan contoh hipotetis dari sumber nyata dan menyebut peninjau (15)"
           ]
         },
         "notebookSection": "Sesi 01: kartu masalah dan asal data",
-        "coreTask": "Telusuri risk pada dua rancangan input, perbaiki kebocoran tanpa membuang target, lalu buat kartu individual untuk target amount. Rancangan A/B adalah suplemen pedagogis, bukan kutipan RPS atau hasil eksperimen backend.",
+        "coreTask": "Audit A/B/C, bukan hanya nama header. C memisahkan risk tetapi mengirim kodeArsip=2×risk+1. Buktikan kode 1/3 mengembalikan risk 0/1. Transfer individu s01-kartu-kasus.md: target amount; P amount=100, salinan=210, Q amount=300, salinan=610 (sintetis, unit latihan). Uji salinan=2×amount+10 dan balikkan rumus; keluarkan target dan turunannya dari input. Calonkan duration/installmentRate/existingCredits, tahan risk tanpa bukti waktu. Catat per kolom: asal, rumus, jalur, satuan, bukti waktu yang belum ada dan peninjau penggunaan. Jangan klaim model bocor dilatih. Notebook rumah tetap terpisah. Semua rancangan adalah suplemen, bukan kutipan RPS atau transaksi nyata.",
         "extension": "Cari metadata tambahan tentang waktu; jika tidak ditemukan, laporkan pencarian dan tetap tulis tidak diketahui.",
         "dataUse": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi.",
         "limitations": "Arsip bukan sampel representatif Indonesia. Tidak ada nasihat keuangan, keputusan kredit, atau persetujuan resmi regulator."

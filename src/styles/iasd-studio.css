@@ -25,3 +25,7 @@
 [data-iasd-s4-evidence-controls]>label{display:block;margin-top:12px}
 [data-iasd-s4-evidence] table{min-width:0;width:100%;table-layout:fixed}
 [data-iasd-s4-evidence] th,[data-iasd-s4-evidence] td{white-space:normal;overflow-wrap:anywhere}
+#sim-controls:has([data-iasd-s5-result-controls]) select{min-height:44px}
+[data-iasd-s5-result-controls]>label{display:block;margin-top:12px}
+[data-iasd-s5-result-evidence] table{min-width:0;width:100%;table-layout:fixed}
+[data-iasd-s5-result-evidence] th,[data-iasd-s5-result-evidence] td{white-space:normal;overflow-wrap:anywhere}

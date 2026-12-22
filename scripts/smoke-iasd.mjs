@@ -5,6 +5,7 @@ import { checkStockEvidence } from './test-iasd-stock-evidence.mjs';
 import { checkElicitationEvidence } from './test-iasd-elicitation-evidence.mjs';
 import { checkTaskEvidence } from './test-iasd-task-evidence.mjs';
 import { checkUsecaseEvidence } from './test-iasd-usecase-evidence.mjs';
+import { checkActivityResults } from './test-iasd-activity-results.mjs';
 
 const course = JSON.parse(await fs.readFile('src/data/iasd-course.json', 'utf8'));
 const key = `hicall-iasd-studio-${course.version}`;
@@ -263,20 +264,21 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
             for (const text of ['Join tidak membaca isi hasil validasi', 'Kartu E tertulis', 'FR-KIRIM-v1', 'actual belum diuji', 'bukan rollback']) await feedback(text);
           }
         }
+        assert.equal((await checkActivityResults(page)).answers, 18);
         await select('join', 'merge'); await check('address', true); await check('label', false);
         await select('s5Outcome', 'dini'); await action('s5review'); await feedback('Prediksi dan alasan cocok.');
         await check('label', true); assert.ok(await page.locator('[data-iasd-s5-prediction]').isVisible(), 'Task change must invalidate S05 prediction');
         await check('label', false); await action('s5review');
         await page.reload({ waitUntil: 'networkidle' }); await feedback('Prediksi dan alasan cocok.');
         const example5 = page.locator('[data-iasd-supplement="5"] summary'); await example5.press('Enter');
-        for (const text of ['bypass', 'Kartu lawan E', 'FR-KIRIM-v1', 'AC-E', 'alamat tidak valid', 'actual belum diuji']) assert.ok((await page.locator('[data-iasd-supplement="5"]').innerText()).includes(text), `S05 example lacks ${text}`);
+        for (const text of ['bypass', 'Kartu lawan E', 'FR-KIRIM-v1', 'AC-E', 'AC-F', 'alamat tidak valid', 'F bukan pengamatan alamat gagal', 'actual belum diuji']) assert.ok((await page.locator('[data-iasd-supplement="5"]').innerText()).includes(text), `S05 example lacks ${text}`);
         await example5.press('Escape'); assert.equal(await page.locator('[data-iasd-supplement="5"]').getAttribute('open'), null); await example5.press('Enter');
         await tab('reflect');
-        for (const text of ['sertifikat', 'Q:', 'R:', 'tidak cocok', 'refund', 'actual belum diuji']) assert.ok((await page.locator('[data-iasd-transfer="5"]').innerText()).includes(text), `S05 transfer lacks ${text}`);
+        for (const text of ['sertifikat', 'Q:', 'R:', 'S:', 'tidak boleh direlabel', 'tidak cocok', 'refund', 'actual belum diuji']) assert.ok((await page.locator('[data-iasd-transfer="5"]').innerText()).includes(text), `S05 transfer lacks ${text}`);
         await page.locator('[data-note="2"]').fill('Transfer sertifikat: pembayaran dan identitas wajib; bypass menghasilkan token selesai tanpa validasi ulang.');
         await page.reload({ waitUntil: 'networkidle' }); await tab('reflect'); assert.ok((await page.locator('[data-note="2"]').inputValue()).includes('Transfer sertifikat'));
         await tab('teach'); await page.locator('[data-iasd-facilitation="5"] summary').press('Enter');
-        for (const text of ['Rubrik diagnostik', 'AC-Q', 'FR-KIRIM-v1', 'efek tetap nol']) assert.ok((await page.locator('[data-iasd-facilitation="5"]').innerText()).includes(text), `S05 instructor lacks ${text}`); await tab('concept');
+        for (const text of ['Rubrik diagnostik', 'AC-Q', 'AC-F', '35 menit', 'FR-KIRIM-v1', 'efek tetap nol']) assert.ok((await page.locator('[data-iasd-facilitation="5"]').innerText()).includes(text), `S05 instructor lacks ${text}`); await tab('concept');
         for (const dark of [false, true]) {
           if ((await page.locator('html').evaluate(el => el.classList.contains('dark'))) !== dark) await page.locator('[data-act="theme"]').click();
           await page.locator('[data-iasd-supplement="5"]').evaluate(el => { el.open = true; });

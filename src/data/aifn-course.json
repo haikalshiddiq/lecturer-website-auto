@@ -193,7 +193,11 @@
           ],
           [
             "error",
-            "Nilai amount tidak numerik"
+            "C: sel amount kosong"
+          ],
+          [
+            "zero",
+            "D: nol tercatat pada sumber sintetis"
           ]
         ]
       },
@@ -203,8 +207,8 @@
         "Kernel adalah ruang kerja Python yang menyimpan variabel selama notebook berjalan. Restart lalu Run All menguji apakah seluruh instruksi sudah lengkap. Hasil yang tampak benar di layar belum cukup bila hanya berjalan karena ada variabel sisa dari percobaan sebelumnya."
       ],
       "assumptions": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi. CSV turunan berisi duration, amount, installmentRate, existingCredits, age, dan risk; nomor baris turunan bukan identitas orang.",
-      "worked": "Suplemen sintetis, bukan hasil UCI: amount dalam unit latihan berisi 100, 200, 900. Kontrak mewajibkan setiap baris berisi angka. SUM=1200, COUNT=3, mean=400. Jika sel kedua kosong, kontrak menolak baris 2 dan menahan mean. Mengganti kosong dengan nol memberi 1000/3 ≈ 333,333; mengabaikannya memberi 1000/2=500. Kedua hasil mengubah asumsi, bukan memperbaiki sumber. CSV hanya header memiliki 0 observasi, sehingga mean tidak terdefinisi. Diagram menghitung hasil pemeriksaan fixture, bukan distribusi atau model UCI. Lulus tiga sel tidak membuktikan seluruh kontrak enam kolom atau kelayakan kredit.",
-      "practice": "Prediksi hasil tiga fixture sebelum memilih kontrol. Catat sel mentah, baris ditolak, pembilang, denominator dan status mean. Transfer individu ke duration sintetis 6, kosong, 18 bulan: tahan mean, lalu minta bukti sumber. Jika bukti mengisi nilai hilang menjadi 12, hitung ulang; bandingkan dengan kebijakan mengabaikan kosong yang kebetulan menghasilkan mean sama tetapi denominator berbeda. Lengkapi kamus enam kolom dan jalankan notebook UCI dari kernel baru secara terpisah.",
+      "worked": "Suplemen sintetis, unit latihan tanpa mata uang, bukan hasil UCI: A mencatat amount 100, 200, 900, sehingga SUM=1200, COUNT=3, mean=400. B hanya header: mean tidak terdefinisi. C mencatat 100, kosong, 900: dua angka valid tetapi kontrak mewajibkan semua tiga baris numerik, maka tahan mean. D secara terpisah mengasumsikan sumber mencatat 100, 0, 900: nol adalah angka, SUM=1000, COUNT=3, mean=1000/3 ≈ 333,333. Mengganti C dengan nol tanpa bukti menghasilkan angka sama dengan D tetapi tetap melanggar kontrak. Mengabaikan kosong memberi 1000/2=500, bukan prosedur kontrak ini. Memilih D bukan memperbaiki sumber C. Lulus angka tidak memverifikasi aturan bisnis amount kredit nyata, enam kolom, atau kesiapan keputusan.",
+      "practice": "Prediksi A/B/C/D sebelum memilih kontrol. Bandingkan asal nilai, sel mentah, baris ditolak, SUM/COUNT dan status mean. D memiliki nol tercatat; C yang diganti nol tanpa bukti bukan D walau hasil aritmetiknya sama. Transfer individu sintetis ke biaya administrasi unit latihan: P mencatat 6, 0, 18; Q mencatat 6, kosong, 18. P memberi SUM 24, COUNT 3, mean 8; Q harus menahan mean. Penggantian Q diam-diam menjadi nol juga memberi 8 tetapi tidak sah; pengabaian memberi 24/2=12. Jangan membawa aturan biaya ini ke duration atau kredit nyata. Lengkapi kamus enam kolom dan jalankan notebook UCI dari kernel baru secara terpisah.",
       "misconception": "Excel AVERAGE yang mengabaikan sel kosong dapat tetap menampilkan angka; itu bukan bukti kontrak lengkap. Kosong bukan nol. Dua prosedur bahkan dapat menghasilkan mean sama dengan jumlah observasi berbeda. Catat aturan dan denominator, jangan menilai kualitas hanya dari angka akhir.",
       "quiz": {
         "question": "Kolom amount berisi teks kosong pada salinan uji. Apa langkah pertama?",
@@ -221,18 +225,18 @@
         ]
       },
       "teacher": {
-        "flow": "35 menit: 6 menit prediksi mean dan status pada tiga fixture tanpa membuka hasil; 9 menit demonstrasi kontrol valid/header/kosong dan minta mahasiswa menjelaskan setiap batang; 10 menit bandingkan perbaikan sumber dengan penggantian nol atau pengabaian; 10 menit transfer individual duration 6, kosong, 18 bulan. Perbaikan terverifikasi menjadi 12 menghasilkan SUM=36, COUNT=3, mean=12 bulan; mengabaikan kosong juga memberi 12 tetapi SUM=24, COUNT=2. Minta pembelaan denominator, bukan hafalan mean. Tugas rumah terpisah: Restart/Run All notebook UCI, catat enam kolom, jumlah baris dan satuan. Browser tidak menjalankan Python atau mengubah CSV asli.",
+        "flow": "35 menit: 6 menit prediksi A/B/C/D; 9 menit telusuri batang, sel mentah dan audit asal nol; 10 menit jelaskan mengapa 1000/3 pada D dan C yang diisi tanpa bukti tidak memiliki status sama; 10 menit transfer individu biaya administrasi sintetis P 6/0/18 versus Q 6/kosong/18 unit latihan. Kunci P: SUM 24, COUNT 3, mean 8; Q: tahan mean. Jika dipaksakan nol, Q juga 8 tetapi tidak sah; pengabaian memberi 24/2=12. Minta bukti asal sebelum menyetujui perbaikan, bukan tebakan. Nol hanya lolos numerik, belum domain kredit. Tugas rumah terpisah: Restart/Run All notebook UCI, enam kolom, jumlah baris dan satuan. Browser tidak menjalankan Python atau mengubah CSV asli.",
         "rubric": [
-          "Jejak tiga fixture: baris valid/ditolak dan status mean sesuai kontrak (30)",
-          "SUM, COUNT dan dampak nol/pengabaian dijelaskan, bukan hanya mean (25)",
-          "Transfer duration membedakan dua denominator walau mean sama (25)",
+          "Jejak empat fixture: baris valid/ditolak dan status mean sesuai kontrak (30)",
+          "SUM, COUNT dan asal nol dibedakan dari pengisian tanpa bukti (25)",
+          "Transfer biaya P/Q: 8 sah secara angka versus 8 dipaksakan, dan 12 jika diabaikan (25)",
           "Kamus enam kolom dan Restart/Run All notebook UCI dicatat terpisah (20)"
         ],
-        "probe": "Dua mahasiswa sama-sama memperoleh 12 bulan. Yang pertama memakai 6, 12, 18; yang kedua hanya 6, 18. Apakah bukti datanya sama? Minta SUM, COUNT, alasan perbaikan dan satu klaim yang belum boleh dibuat."
+        "probe": "Dua mahasiswa memperoleh 8 unit latihan dari biaya P/Q. P memang mencatat 0, Q memiliki sel kosong yang diganti tanpa bukti. Apakah angka sama membuktikan prosedur sama? Minta SUM/COUNT, status kontrak, bukti yang masih dibutuhkan dan batas domain."
       },
       "financeLab": {
-        "caseTitle": "Mean 400, 333,333 atau 500: siapa mengubah kontrak?",
-        "financeQuestion": "Kapan rata-rata amount boleh dilaporkan jika satu sel kosong?",
+        "caseTitle": "Nol tercatat bukan sel kosong yang diganti nol",
+        "financeQuestion": "Mean sama: apakah asal nilai dan izin menghitungnya juga sama?",
         "decision": "Terima data untuk analisis hanya setelah kolom, tipe, jumlah baris, dan arti nilai lolos pemeriksaan.",
         "excelBridge": [
           "Pada fixture 100, 200, 900, cocokkan SUM=1200 dan COUNT=3 dengan mean=400; header tidak ikut hitungan.",
@@ -263,27 +267,27 @@
         "guidedMinutes": 35,
         "steps": [
           {
-            "action": "Prediksi tiga fixture sebelum membuka hasil",
+            "action": "Prediksi empat fixture A/B/C/D sebelum membuka hasil",
             "why": "Membedakan angka nol, sel kosong dan tidak ada observasi",
-            "expectedEvidence": "Prediksi valid: mean 400; header/kosong: tahan mean; unit latihan",
+            "expectedEvidence": "A mean 400; B/C tahan mean; D mean 1000/3 dengan nol tercatat; unit latihan",
             "minutes": 6
           },
           {
             "action": "Ubah kontrol dan telusuri batang ke sel mentah",
             "why": "Hasil pemeriksaan harus dapat ditelusuri ke baris yang ditolak",
-            "expectedEvidence": "Valid 3/3/0, header 0/0/0, kosong 3/2/1 untuk baris/valid/ditolak; uji dua pilihan alasan",
+            "expectedEvidence": "A dan D 3/3/0, B 0/0/0, C 3/2/1 untuk baris/valid/ditolak; telusuri sel baris 2 dan uji dua alasan",
             "minutes": 9
           },
           {
-            "action": "Jelaskan tiga kebijakan tanpa mengubah sumber",
+            "action": "Bandingkan asal nol D dengan pengisian C tanpa bukti",
             "why": "Mean 333,333 atau 500 dapat menyembunyikan asumsi yang tidak disetujui",
-            "expectedEvidence": "Kontrak menahan mean; nol memberi 1000/3; pengabaian memberi 1000/2; usulan perbaikan membutuhkan bukti",
+            "expectedEvidence": "D 1000/3 lolos angka; C tetap ditahan walau pemaksaan nol memberi angka sama; pengabaian 1000/2 mengubah denominator; nol belum lolos domain kredit",
             "minutes": 10
           },
           {
-            "action": "Transfer individu: duration 6, kosong, 18 bulan",
+            "action": "Transfer individu biaya sintetis: P 6/0/18, Q 6/kosong/18",
             "why": "Mean sama tidak menjamin kelengkapan atau prosedur sama",
-            "expectedEvidence": "Tahan mean; bila sumber mengonfirmasi 12: SUM 36/COUNT 3; mengabaikan: SUM 24/COUNT 2; keduanya mean 12 dengan bukti berbeda",
+            "expectedEvidence": "P SUM 24/COUNT 3 = 8; Q tahan mean; pengisian tanpa bukti juga 8 tetapi tidak sah; pengabaian 24/2 = 12; tulis bukti sumber yang diperlukan",
             "minutes": 10
           }
         ],
@@ -294,14 +298,14 @@
             "s02-run-all.ipynb"
           ],
           "rubric": [
-            "Jejak tiga fixture dan status mean (30)",
-            "Pembilang, denominator dan asumsi nol/pengabaian (25)",
-            "Transfer duration: mean sama, bukti berbeda (25)",
+            "Jejak empat fixture dan status mean (30)",
+            "Pembilang, denominator dan asal nol tercatat versus pengisian (25)",
+            "Transfer biaya P/Q: hitungan, status dan permintaan bukti (25)",
             "Kamus dan notebook UCI dari awal, terpisah dari fixture (20)"
           ]
         },
         "notebookSection": "Sesi 02: membaca CSV dan kamus data",
-        "coreTask": "Buat s02-pemeriksaan-data.md berisi tabel tiga fixture, diagnosis baris 2, SUM/COUNT dan satu usulan perbaikan bersyarat. Tambahkan kartu transfer duration dengan dua denominator dan batas klaim. Suplemen pedagogis ini bukan kutipan RPS, data nasabah atau eksekusi Python browser.",
+        "coreTask": "Buat s02-pemeriksaan-data.md: tabel A/B/C/D dengan sel mentah, asal nilai, baris/valid/ditolak, SUM/COUNT yang diizinkan atau tidak tersedia, serta status mean. Jelaskan mengapa C yang dipaksa nol bukan D walau sama-sama 1000/3. Transfer individu biaya sintetis P 6/0/18 dan Q 6/kosong/18: hitung P, tahan Q, bandingkan pemaksaan nol dan pengabaian, tulis bukti perbaikan yang dibutuhkan dan batas domain. Sertakan kamus serta notebook UCI dari kernel baru sebagai tugas rumah terpisah. Ini suplemen pedagogis, bukan kutipan RPS, data nasabah atau Python browser.",
         "extension": "Tambahkan pemeriksaan nama kolom salah pada salinan berkas, bukan pada sumber asli.",
         "dataUse": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi. installmentRate tetap kode ordinal 1–4; arti persentase rinci belum dipastikan.",
         "limitations": "Tidak memerlukan dasar pemrograman. Hindari data identitas atau berkas nasabah pribadi; latihan kesalahan hanya memakai salinan."

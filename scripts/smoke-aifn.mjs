@@ -52,12 +52,20 @@ export async function runAifnSmoke(browser,baseUrl,profile={name:'desktop',viewp
      const contract=await page.locator('#af-viz [data-aifn-contract]').evaluate(el=>({...el.dataset}));
      const counts=value==='empty'?[0,0,0]:value==='error'?[3,2,1]:[3,3,0];
      assert.deepEqual([Number(contract.rows),Number(contract.valid),Number(contract.invalid)],counts);
-     assert.equal(contract.mean,value==='valid'?'400':'unavailable');
+     assert.equal(contract.mean,value==='valid'?'400':value==='zero'?String(1000/3):'unavailable');
      assert.match(text,/Fixture sintetis/);assert.match(text,/model tetap tidak berubah/);
      const max=Math.max(1,...counts);
      assert.deepEqual(await page.locator('#af-viz [data-course-visual] rect').evaluateAll(xs=>xs.map(x=>Number(x.getAttribute('width')))),counts.map(x=>x/max*250));
-     if(value==='error')assert.match((await page.locator('#af-viz tbody tr').allTextContents())[1],/2\[kosong\]DITOLAK/);
-     if(value==='empty')assert.match(await page.locator('#af-viz tbody').innerText(),/Mean tidak terdefinisi/);
+     const rawRows=page.locator('#af-viz > [data-aifn-data-state] > .af-table-wrap tbody');
+     if(value==='error')assert.match((await rawRows.locator('tr').allTextContents())[1],/2\[kosong\]DITOLAK/);
+     if(value==='zero')assert.match((await rawRows.locator('tr').allTextContents())[1],/20Angka 0/);
+     if(value==='empty')assert.match(await rawRows.innerText(),/Mean tidak terdefinisi/);
+     const audit=page.locator('#af-viz [data-aifn-zero-audit]');await audit.evaluate(el=>el.open=true);
+     const trace=await audit.locator('[data-aifn-zero-trace]').evaluate(el=>({...el.dataset}));
+     assert.equal(trace.case,value);assert.equal(trace.sum,value==='valid'?'1200':value==='zero'?'1000':'unavailable');
+     assert.equal(trace.count,['valid','zero'].includes(value)?'3':'unavailable');
+     assert.equal(trace.origin,value==='zero'?'recorded-zero':value==='error'?'missing':value==='empty'?'no-rows':'recorded-number');
+     await page.locator('#af-setting').evaluate(el=>el.dispatchEvent(new Event('input',{bubbles:true})));assert.ok(await audit.evaluate(el=>el.open));
      assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
     }
     const feedback=[];for(const answer of ['safe','revise']){await page.locator('#af-prediction').selectOption(answer);await page.locator('#af-reason').click();feedback.push(await page.locator('#af-reason-result').innerText());}
@@ -105,8 +113,8 @@ export async function runAifnSmoke(browser,baseUrl,profile={name:'desktop',viewp
      await page.locator('#af-setting').evaluate(el=>el.dispatchEvent(new Event('input',{bubbles:true})));assert.ok(await audit.evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
     }
     if(l.kind==='data'){
-     assert.ok(feedback[value==='valid'?0:1].startsWith('Alasan pilihan tepat.'));
-     assert.match(feedback[0],value==='valid'?/400 unit latihan/:value==='empty'?/COUNT = 0/:/1000 \/ 3/);
+     assert.ok(feedback[['valid','zero'].includes(value)?0:1].startsWith('Alasan pilihan tepat.'));
+     assert.match(feedback[0],value==='valid'?/400 unit latihan/:value==='zero'?/SUM 1000 \/ COUNT 3/:value==='empty'?/COUNT = 0/:/1000 \/ 3/);
     }
     if(l.kind==='evaluation'){
      const m=metricsAt(expected.classification.scores,Number(value)),audit=page.locator('#af-viz [data-aifn-denominator-audit]');

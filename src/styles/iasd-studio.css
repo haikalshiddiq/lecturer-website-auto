@@ -6,6 +6,8 @@
 [data-iasd-s1-audit] th,[data-iasd-s1-audit] td{white-space:normal;overflow-wrap:anywhere}
 #control-s5Outcome,#sim-controls:has(#control-s5Outcome) #control-join,#sim-controls:has(#control-s5Outcome) .check{min-height:44px}
 #sim-controls:has([data-iasd-recovery]) select{min-height:44px}
+[data-iasd-s6-proof] table{min-width:0;width:100%;table-layout:fixed}
+[data-iasd-s6-proof] th,[data-iasd-s6-proof] td{white-space:normal;overflow-wrap:anywhere}
 #sim-controls:has([data-iasd-object-contract]) select,#sim-controls:has([data-iasd-object-contract]) .check,#sim-controls:has([data-iasd-object-contract]) input[type=range]{min-height:44px}
 #sim-controls:has([data-iasd-slot-contract]) select,#sim-controls:has([data-iasd-slot-contract]) input[type=range]{min-height:44px}
 #sim-controls:has([data-iasd-price-contract]) select,#sim-controls:has([data-iasd-price-contract]) .check,#sim-controls:has([data-iasd-price-contract]) input[type=range]{min-height:44px}

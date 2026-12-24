@@ -304,19 +304,23 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
       case 6:
         await action('pay'); await action('pay'); await select('mode', 'baru'); await feedback('efek ganda');
         await page.locator('[data-iasd-recovery] summary').press('Enter');
-        for (const status of ['unknown', 'paid', 'rejected']) for (const identity of ['match', 'mismatch']) {
+        for (const status of ['unknown', 'paid', 'rejected']) for (const identity of ['match', 'mismatch', 'payload', 'missing']) {
           await select('s6Status', status); await select('s6Identity', identity);
-          const expected = identity === 'mismatch' ? 'review' : status === 'unknown' ? 'query' : status === 'paid' ? 'record' : 'review';
-          const proof6 = page.locator('[data-iasd-s6-proof] tbody tr');
-          assert.equal(await proof6.count(), 3);
-          assert.equal(await proof6.nth(0).locator('td').nth(1).innerText(), 'O-AR1 / K-AR1');
-          assert.equal(await proof6.nth(1).locator('td').nth(1).innerText(), identity === 'match' ? 'O-AR1 / K-AR1' : 'O-AR2 / K-AR2');
-          assert.equal(await proof6.nth(2).locator('td').nth(2).innerText(), identity === 'mismatch' || status === 'unknown' ? 'Belum pasti' : status === 'paid' ? 'Berhasil terkonfirmasi' : 'Penolakan terkonfirmasi');
+          const expected = identity !== 'match' ? 'review' : status === 'unknown' ? 'query' : status === 'paid' ? 'record' : 'review';
+          const proof6 = page.locator('[data-iasd-s6-proof] tbody tr td:nth-child(2)');
+          const rows6 = ['O-AR1 / K-AR1; produk A; 2 unit', identity === 'mismatch' ? 'O-AR2 / K-AR2' : 'O-AR1 / K-AR1', identity === 'missing' ? 'Belum dicatat, bukan 0' : identity === 'payload' ? '3 unit' : '2 unit', identity === 'missing' ? 'Belum dapat dihitung' : identity === 'payload' ? '1 unit' : '0 unit', status === 'unknown' ? 'Belum ada hasil akhir diterima' : status, identity !== 'match' || status === 'unknown' ? 'Belum pasti' : status === 'paid' ? 'Berhasil terkonfirmasi' : 'Penolakan terkonfirmasi'];
+          assert.deepEqual(await proof6.allTextContents(), rows6);
           for (const decision of ['query', 'record', 'review']) {
             await select('s6Decision', decision); await page.locator('[data-simact="s6review"]').press('Enter');
             await feedback(decision === expected ? 'Keputusan sesuai bukti.' : 'Revisi tindakan, bukan riwayat.');
-            await feedback(identity === 'mismatch' ? 'Identitas tidak cocok' : status === 'unknown' ? 'Belum ada hasil otoritatif' : status === 'paid' ? 'Tercatat berhasil untuk O-AR1/K-AR1' : 'Penolakan terkonfirmasi untuk O-AR1/K-AR1');
+            await feedback(identity === 'payload' ? 'Payload berbeda' : identity === 'missing' ? 'Jumlah belum dicatat' : identity === 'mismatch' ? 'Identitas tidak cocok' : status === 'unknown' ? 'Belum ada hasil otoritatif' : status === 'paid' ? 'Tercatat berhasil untuk O-AR1/K-AR1' : 'Penolakan terkonfirmasi untuk O-AR1/K-AR1');
             if (identity === 'mismatch') await feedback('hasil target tetap belum pasti');
+            assert.deepEqual(await proof6.allTextContents(), rows6, 'Decision cannot rewrite message evidence');
+            for (const mode of ['idempotent', 'baru']) {
+              await select('mode', mode);
+              assert.deepEqual(await proof6.allTextContents(), rows6, 'Retry strategy cannot rewrite independent evidence');
+              assert.ok(await page.locator('[data-iasd-s6-feedback]').isVisible());
+            }
           }
         }
         await select('s6Status', 'paid'); await select('s6Identity', 'match'); await select('s6Decision', 'record'); await action('s6review');
@@ -1087,6 +1091,11 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
     await page.screenshot({ path: `output/playwright/iasd-s05-${profile.name}.png`, fullPage: true });
     await session(6); if (await page.locator('[data-iasd-recovery]').getAttribute('open') === null) await page.locator('[data-iasd-recovery] summary').press('Enter');
     await select('s6Status', 'unknown'); await select('s6Identity', 'match'); await select('s6Decision', 'query'); await action('s6review'); await feedback('Keputusan sesuai bukti.');
+    await select('s6Status', 'paid');
+    for (const identity of ['payload', 'missing']) {
+      await select('s6Identity', identity); await select('s6Decision', 'review'); await action('s6review'); await feedback('Keputusan sesuai bukti.');
+      await feedback(identity === 'payload' ? 'Payload berbeda' : 'Jumlah belum dicatat');
+    }
     await page.locator('[data-iasd-supplement="6"] summary').press('Enter');
     assert.ok((await page.locator('[data-iasd-supplement="6"]').innerText()).includes('K-AR1'));
     await page.screenshot({ path: `output/playwright/iasd-s06-${profile.name}.png`, fullPage: true });

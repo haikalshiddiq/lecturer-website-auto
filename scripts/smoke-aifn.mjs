@@ -140,16 +140,16 @@ export async function runAifnSmoke(browser,baseUrl,profile={name:'desktop',viewp
      assert.ok(feedback[value==='negative'?0:1].startsWith('Alasan pilihan tepat.'));assert.match(text,/Tidak ada panggilan Claude otomatis/);
     }
     if(l.kind==='split'){
-     const pooled=value==='all',median=pooled?600:200;
+     const pooled=value!=='train',same=value==='same',median=value==='all'?600:200;
      const trace=await page.locator('#af-viz [data-aifn-imputation]').evaluate(el=>({...el.dataset}));
      assert.equal(Number(trace.median),median);assert.equal(Number(trace.fitCount),pooled?4:2);assert.equal(Number(trace.testFit),pooled?2:0);
      assert.match(text,/Fixture sintetis/);assert.match(text,/Model nyata tetap fit train/);
      const rows=await page.locator('#af-viz tbody tr').allTextContents();assert.equal(rows.length,5);
      assert.match(rows[1],new RegExp(`T2 / train\\[kosong\\]Tidak: nilai hilang${median}$`));
-     assert.match(rows[3],pooled?/YA: bocor dari test900$/:/Tidak: test ditahan900$/);
-     assert.match(rows[4],pooled?/YA: bocor dari test1100$/:/Tidak: test ditahan1100$/);
-     assert.deepEqual(await page.locator('#af-viz [data-course-visual] rect').evaluateAll(xs=>xs.map(x=>Number(x.getAttribute('width')))),[200/median*250,250]);
-     assert.ok(feedback[pooled?1:0].startsWith('Alasan pilihan tepat.'));assert.match(feedback[0],pooled?/600.*Dua nilai test/:/200.*transform train dan test/);
+     assert.match(rows[3],new RegExp((pooled?'YA: bocor dari test':'Tidak: test ditahan')+(same?100:900)+'$'));
+     assert.match(rows[4],new RegExp((pooled?'YA: bocor dari test':'Tidak: test ditahan')+(same?300:1100)+'$'));
+     assert.deepEqual(await page.locator('#af-viz [data-course-visual] rect').evaluateAll(xs=>xs.map(x=>Number(x.getAttribute('width')))),[200/median*250,250,250,pooled?250:0]);
+     assert.ok(feedback[pooled?1:0].startsWith('Alasan pilihan tepat.'));assert.match(feedback[0],same?/Median tetap 200.*E1\/E2/:pooled?/600.*Dua nilai test/:/200.*transform train dan test/);
     }
     if(l.kind==='target'){
      const amount=value==='amount',reg=expected.regression,metric=metricsAt(expected.classification.scores,.5);

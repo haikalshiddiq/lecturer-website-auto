@@ -331,6 +331,10 @@
           [
             "all",
             "Seluruh data termasuk uji"
+          ],
+          [
+            "same",
+            "C: test 100/300 ikut fit, median tetap 200"
           ]
         ]
       },
@@ -340,8 +344,8 @@
         "Pisahkan data sebelum menghitung parameter yang dipelajari, seperti rerata, simpangan baku, atau median imputasi. Praktikum menggunakan split acak berstrata 80/20 dengan aturan tetap karena tidak ada tanggal. Ini bukan evaluasi masa depan; semua transformasi model dipelajari dari train saja."
       ],
       "assumptions": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi. Dataset sumber dinyatakan tanpa missing pada tabel UCI; notebook tetap memeriksa. Contoh nilai hilang tambahan, jika dipakai, adalah salinan latihan berlabel sintetis.",
-      "worked": "Suplemen sintetis, unit latihan tanpa mata uang: T1/T2/T3 adalah train dengan amount 100/kosong/300; E1/E2 adalah test 900/1100. Fit median hanya pada nilai teramati train: (100 + 300) / 2 = 200. Transform mengisi T2 dengan 200 dan mempertahankan semua nilai teramati. Jika test ikut fit, urutan 100,300,900,1100 memberi (300 + 900) / 2 = 600: isian T2 berubah meski label risk tidak dibaca. Kontrol menghitung fixture dan diagram, bukan melatih ulang model UCI atau mengukur perubahan akurasi. Di notebook rumah, periksa histogram dan missing sumber apa adanya; jangan menghapus nilai ekstrem agar grafik rapi.",
-      "practice": "Transfer individu: fixture durasi sintetis train 6/kosong/18 bulan, test 60/84 bulan. Tuliskan nilai terurut, median train dan gabungan, isian tiap baris setelah transform, serta dua ID test yang dilarang ikut fit. Serahkan s03-eda.md dengan alasan asal parameter, bukan hanya nilai median. Di rumah, buat s03-histogram.png dari UCI beserta tabel missing dan satu pemeriksaan pencilan; jalankan s03-praproses.ipynb dengan split tetap dan parameter train saja. Tanpa tanggal, jangan menyebutnya evaluasi temporal.",
+      "worked": "Suplemen sintetis, unit latihan tanpa mata uang: T1/T2/T3 adalah train dengan amount 100/kosong/300; E1/E2 adalah test 900/1100. Fit median hanya pada nilai teramati train: (100 + 300) / 2 = 200. Transform mengisi T2 dengan 200 dan mempertahankan semua nilai teramati. Jika test ikut fit, urutan 100,300,900,1100 memberi (300 + 900) / 2 = 600: isian T2 berubah meski label risk tidak dibaca. Kartu C mengganti test sintetis menjadi 100/300 dan memasukkannya ke fit: urutan 100,100,300,300 memberi median (100+300)/2=200, sama dengan train-only. T2 tetap 200, tetapi E1/E2 tetap bocor. Kesamaan parameter tidak membuktikan proses benar. Kontrol menghitung fixture dan diagram, bukan melatih ulang model UCI atau mengukur perubahan akurasi. Di notebook rumah, periksa histogram dan missing sumber apa adanya; jangan menghapus nilai ekstrem agar grafik rapi.",
+      "practice": "Transfer individu revisit: train D1/D2/D3=6/kosong/18 bulan, test H1/H2=6/18 bulan. Tuliskan nilai terurut, median train dan gabungan, ID penyusun parameter, jumlah test ikut fit dan transform tiap baris. Serahkan s03-eda.md: apakah dua median yang sama membuktikan asal fit benar? Di rumah, buat s03-histogram.png dari UCI beserta tabel missing dan pemeriksaan pencilan; jalankan s03-praproses.ipynb dengan split tetap dan parameter train saja. Tanpa tanggal, jangan menyebutnya evaluasi temporal.",
       "misconception": "Tidak memakai label test belum berarti bebas kebocoran: amount test juga tidak boleh menentukan median imputasi. Fit mempelajari parameter; transform menerapkannya tanpa belajar ulang. Nilai kosong bukan 0. Acak berstrata bukan urutan waktu; jangan mengarang tanggal atau mengklaim arah perubahan akurasi dari dua median saja.",
       "quiz": {
         "question": "Dari mana rerata dan skala untuk model harus dihitung?",
@@ -358,14 +362,14 @@
         ]
       },
       "teacher": {
-        "flow": "35 menit. 7 menit: prediksi median dari kartu train 100/kosong/300 tanpa membuka test. 10 menit: ubah sumber statistik di browser, baca dua batang dan telusuri setiap baris pada tabel. 10 menit: mahasiswa menjelaskan mengapa 600 memakai test walau tidak melihat risk; bedakan fit dengan transform dan tegaskan tidak ada uji akurasi model bocor. 8 menit: transfer individu durasi train 6/kosong/18, test 60/84. Kunci fasilitasi: median train 12 bulan, gabungan 39 bulan; hanya sel kosong diganti, test tetap 60/84. Tugas rumah terpisah: histogram, missing, pencilan dan parameter train pada notebook UCI, tanpa tanggal rekaan.",
+        "flow": "35 menit untuk revisit: 7 menit prediksi kartu C sebelum membuka jejak; 10 menit bandingkan median 200/600/200, batang asal 0/2/2 test dan setiap ID; 10 menit kerjakan transfer D1/D2/D3=6/kosong/18, H1/H2=6/18 bulan; 8 menit diagnosis bukti dan batas. Kunci: kedua median transfer 12, D2 diisi 12, H1/H2 tetap terlarang ikut fit dan nilai teramati tidak berubah. Contoh lama test 60/84 memberi median gabungan 39, boleh dipakai sebagai pembanding terpisah, bukan data transfer baru. Tugas rumah histogram/missing/pencilan UCI tetap terpisah; jangan mengarang tanggal atau akurasi pipeline bocor.",
         "rubric": [
           "Histogram dan satuan terbaca (25)",
           "Missing dan pencilan diperiksa tanpa asumsi nol (25)",
           "Split berstrata dan fit train-only benar (35)",
           "Batas tanpa tanggal dinyatakan (15)"
         ],
-        "probe": "Jika risk test disembunyikan tetapi amount test ikut median, apakah audit lolos? Minta ID dan hitungan, bukan slogan. Rubrik diagnosis: 25 poin histogram/satuan sumber; 25 poin missing bukan nol dan pencilan ditinjau; 35 poin asal fit serta transfer (12 versus 39 bulan, test tidak berubah); 15 poin batas tanpa tanggal, tanpa klaim akurasi baru. Skor ini rubrik latihan, bukan perubahan bobot resmi."
+        "probe": "Fasilitasi revisit 35 menit: 7 prediksi C, 10 telusuri kedua grafik dan lima ID, 10 transfer individu D1/D2/D3 dan H1/H2, 8 diagnosis. Kunci transfer baru: train 6/18 memberi 12; gabungan 6,6,18,18 juga 12; H1/H2 tetap terlarang ikut fit, D2 diisi 12, nilai teramati tetap. Rubrik diagnostik baru: urutan dan satuan benar, daftar ID membuktikan asal, jumlah test 0 versus 2, simpulan tidak mengklaim akurasi; gunakan bobot latihan yang sama. Jika risk test disembunyikan tetapi amount test ikut median, apakah audit lolos? Minta ID dan hitungan, bukan slogan. Rubrik diagnosis: 25 poin histogram/satuan sumber; 25 poin missing bukan nol dan pencilan ditinjau; 35 poin asal fit serta transfer baru (12 dan 12 bulan; H1/H2 tidak boleh ikut fit); 15 poin batas tanpa tanggal, tanpa klaim akurasi baru. Skor ini rubrik latihan, bukan perubahan bobot resmi."
       },
       "financeLab": {
         "caseTitle": "Siapa yang mengajari isian amount kosong?",
@@ -418,7 +422,7 @@
           {
             "action": "Ubah sumber median dan baca batang bersama tabel",
             "why": "Melihat isian berubah karena dua nilai test ikut fit",
-            "expectedEvidence": "Dua mode: median 200/600, jumlah nilai fit 2/4, ID E1/E2 bocor hanya pada gabungan",
+            "expectedEvidence": "Tiga kartu: median 200/600/200; fit 2/4/4; jumlah test ikut fit 0/2/2. Median kartu C sama dengan train-only, asalnya tidak sama",
             "minutes": 10
           },
           {
@@ -430,7 +434,7 @@
           {
             "action": "Transfer individu ke durasi lalu rencanakan notebook rumah",
             "why": "Memastikan aturan asal parameter berpindah ke contoh baru",
-            "expectedEvidence": "s03-eda.md: train 6/kosong/18, test 60/84 bulan; dua median, tabel transform, ID terlarang dan batas kesimpulan",
+            "expectedEvidence": "s03-eda.md: D1/D2/D3=6/kosong/18, H1/H2=6/18 bulan. Dua median sama, daftar asal berbeda; tabel transform, ID terlarang dan batas kesimpulan",
             "minutes": 8
           }
         ],
@@ -448,7 +452,7 @@
           ]
         },
         "notebookSection": "Sesi 03: EDA dan split tanpa kebocoran",
-        "coreTask": "Hitung median fixture, telusuri baris penyusunnya dan lakukan transfer durasi secara individu. Histogram dan notebook UCI adalah tugas rumah terpisah.",
+        "coreTask": "Audit tiga kartu: train-only, gabungan 900/1100, dan C dengan test 100/300 ikut fit meski median tetap 200. Serahkan s03-eda.md secara individu: ID train D1/D2/D3=6/kosong/18 bulan; test H1/H2=6/18 bulan. Bandingkan fit train-only dengan gabungan, tulis urutan, median, ID penyusun, jumlah test ikut fit dan hasil transform tiap baris. Jelaskan mengapa angka sama bukan bukti proses benar; tidak ada klaim akurasi. Histogram dan notebook UCI tetap tugas rumah terpisah.",
         "extension": "Opsional: ubah hanya test sintetis menjadi 24/30 bulan; median train harus tetap 12. Jika parameter ikut berubah, tunjukkan rentang fit yang salah. Jangan mengubah arsip sumber.",
         "dataUse": "Data publik historis German Credit dari UCI, 1.000 baris sumber. duration dalam bulan; amount memakai satuan asli sumber, bukan rupiah. risk=1 memetakan kelas Bad sumber (2), risk=0 kelas Good (1). Tidak tersedia tanggal keputusan atau horizon kejadian yang terverifikasi.",
         "limitations": "Split acak tidak membuktikan kinerja masa depan atau bebas pengulangan orang. Jika tidak ada missing, laporkan nol sesuai output, bukan menciptakan masalah."

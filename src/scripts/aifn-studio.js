@@ -87,8 +87,9 @@ function visual(l,value){
   break;
  }
  case 'split':{
-  const fixture=[{id:'T1',part:'train',amount:100},{id:'T2',part:'train',amount:null},{id:'T3',part:'train',amount:300},{id:'E1',part:'test',amount:900},{id:'E2',part:'test',amount:1100}];
-  const fitRows=fixture.filter(r=>r.amount!==null&&(value==='all'||r.part==='train'));
+  const same=value==='same';
+  const fixture=[{id:'T1',part:'train',amount:100},{id:'T2',part:'train',amount:null},{id:'T3',part:'train',amount:300},{id:'E1',part:'test',amount:same?100:900},{id:'E2',part:'test',amount:same?300:1100}];
+  const fitRows=fixture.filter(r=>r.amount!==null&&(value==='all'||same||r.part==='train'));
   const sorted=fitRows.map(r=>r.amount).sort((x,y)=>x-y),mid=Math.floor(sorted.length/2);
   const median=sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;
   const trainSorted=fixture.filter(r=>r.part==='train'&&r.amount!==null).map(r=>r.amount).sort((x,y)=>x-y);
@@ -97,11 +98,12 @@ function visual(l,value){
   v.html+=`<p data-aifn-imputation="${value}" data-median="${median}" data-fit-count="${fitRows.length}" data-test-fit="${leaked}">Nilai terurut untuk fit: ${sorted.join(', ')}. Median = (${sorted[mid-1]} + ${sorted[mid]}) / 2 = ${median}. T2 kosong diisi ${median}; nilai teramati tidak diubah.</p><p>Rujukan metode: <a href="https://scikit-learn.org/stable/common_pitfalls.html#data-leakage" target="_blank" rel="noopener">scikit-learn: pisahkan sebelum fit praproses</a>.</p>`;
   v.headers=['ID sintetis / split','amount mentah','Dipakai fit median?','Setelah transform'];
   v.rows=fixture.map(r=>[`${r.id} / ${r.part}`,r.amount===null?'[kosong]':r.amount,r.amount===null?'Tidak: nilai hilang':fitRows.includes(r)?r.part==='test'?'YA: bocor dari test':'Ya: train':'Tidak: test ditahan',r.amount===null?median:r.amount]);
-  v.equivalent=`Fixture sintetis: train 100, kosong, 300; test 900, 1100. Fit ${fitRows.length} nilai teramati, termasuk ${leaked} dari test. Median ${median}; T2 menjadi ${median} unit latihan. Arsip nyata: train ${a.split.trainCount}, test ${a.split.testCount}, seed ${a.split.seed}. Model nyata tetap fit train; kontrol tidak melatih pipeline bocor.`;
+  v.html+=`<p data-aifn-median-origin data-case="${esc(value)}" data-train-fit="${fitRows.length-leaked}" data-test-fit="${leaked}">Audit asal: ${fitRows.length-leaked} nilai train dan ${leaked} nilai test ikut fit. ${same?'Kartu C: test sengaja diganti menjadi 100/300. Urutan gabungan 100,100,300,300 tetap memberi median 200, tetapi E1/E2 tetap terlarang ikut fit. Angka sama tidak membuktikan proses benar.':'Batang berikut menghitung asal nilai fit, bukan besar median.'}</p>${bars('Asal nilai yang mengajari median',['Train ikut fit','Test ikut fit'],[fitRows.length-leaked,leaked],'jumlah nilai teramati sintetis; test harus 0')}`;
+  v.equivalent=`Fixture sintetis: train 100, kosong, 300; test ${same?'100, 300':'900, 1100'}. Fit ${fitRows.length} nilai teramati, termasuk ${leaked} dari test. Median ${median}; T2 menjadi ${median} unit latihan. Arsip nyata: train ${a.split.trainCount}, test ${a.split.testCount}, seed ${a.split.seed}. Model nyata tetap fit train; kontrol tidak melatih pipeline bocor.`;
   v.claim='Median yang dipilih berasal hanya dari nilai train, tanpa informasi test.';
   v.expected=leaked===0?'safe':'revise';
-  v.reason=leaked===0?'Benar. Fit memakai T1=100 dan T3=300: median (100 + 300) / 2 = 200. Simpan 200, lalu transform train dan test tanpa fit ulang. T2 bukan 0; test 900 dan 1100 tetap utuh. Lulus batas asal parameter tidak membuktikan akurasi atau kesiapan kredit.':'Tidak benar. Urutan gabungan 100, 300, 900, 1100 menghasilkan median (300 + 900) / 2 = 600. Dua nilai test ikut mengajari isian T2 walau label risk tidak dibaca. Kembali fit hanya train; jangan menyimpulkan arah perubahan akurasi tanpa eksperimen terpisah.';
-  v.notice='Suplemen pedagogis sintetis, bukan baris UCI, bukan split 80/20 arsip. Dua batang membandingkan median train dengan isian T2 terpilih; sumbu mendatar adalah besar amount, bukan jumlah baris. Tabel melacak semua lima baris dan asal parameter. Arsip UCI tanpa missing tidak diberi lubang buatan.';
+  v.reason=leaked===0?'Benar. Fit memakai T1=100 dan T3=300: median (100 + 300) / 2 = 200. Simpan 200, lalu transform train dan test tanpa fit ulang. T2 bukan 0; test 900 dan 1100 tetap utuh. Lulus batas asal parameter tidak membuktikan akurasi atau kesiapan kredit.':same?'Tidak benar. Median tetap 200, tetapi fit memakai T1/T3 serta E1/E2: urutan 100,100,300,300. Dua nilai test tetap mengajari parameter. Kesamaan hasil bukan bukti batas fit benar. Kembali fit T1/T3 saja; jangan mengarang perubahan akurasi.':'Tidak benar. Urutan gabungan 100, 300, 900, 1100 menghasilkan median (300 + 900) / 2 = 600. Dua nilai test ikut mengajari isian T2 walau label risk tidak dibaca. Kembali fit hanya train; jangan menyimpulkan arah perubahan akurasi tanpa eksperimen terpisah.';
+  v.notice='Suplemen pedagogis sintetis, bukan baris UCI, bukan split 80/20 arsip. Grafik pertama membandingkan median train dengan isian T2 dalam unit latihan. Grafik kedua menghitung nilai train/test yang ikut fit. Kartu C mengubah test dan sumber fit, bukan memperbaiki kartu B; median sama tidak membuktikan asal benar. Tabel melacak semua lima baris dan asal parameter. Arsip UCI tanpa missing tidak diberi lubang buatan.';
   break;
  }
  case 'target':{

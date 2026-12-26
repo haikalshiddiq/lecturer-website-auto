@@ -85,12 +85,13 @@ try {
   const resourceSlug = await representativeSlug('resources');
   const blogSlug = await representativeSlug('blog');
   browser = await chromium.launch({ headless: true });
-  const results = [];
-
-  for (const profile of [
+  // Profiles own separate browser contexts and artifact paths; settle both before closing the shared browser.
+  const profileChecks = await Promise.allSettled([
     { name: 'desktop', viewport: { width: 1440, height: 1000 } },
     { name: 'mobile', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }
-  ]) {
+  ].map(async (profile) => {
+    const started = performance.now();
+    const results = [];
     const context = await browser.newContext({ viewport: profile.viewport, isMobile: profile.isMobile, hasTouch: profile.hasTouch });
     const page = await context.newPage();
     const errors = [];
@@ -204,7 +205,12 @@ try {
     const aifnResult = await runAifnSmoke(browser, baseUrl, profile);
     assert(aifnResult.sessions.length === 16 && aifnResult.errors.length === 0, `${profile.name}: AiFn session coverage incomplete`);
     results.push(`${profile.name}: AiFn ${aifnResult.sessions.length} sessions, controls, quizzes, teacher, storage, keyboard, downloads; ${aifnResult.offline}`);
-  }
+    console.log(`${profile.name}: browser profile completed in ${((performance.now() - started) / 1000).toFixed(2)}s`);
+    return results;
+  }));
+  const failures = profileChecks.filter((check) => check.status === 'rejected');
+  if (failures.length) throw new AggregateError(failures.map((check) => check.reason), 'Browser profile gates failed');
+  const results = profileChecks.flatMap((check) => check.value);
 
   const offlineContext = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'allow' });
   const offlinePage = await offlineContext.newPage();

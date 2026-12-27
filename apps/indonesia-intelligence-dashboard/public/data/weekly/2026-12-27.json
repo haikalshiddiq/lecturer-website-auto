@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T07:01:14+07:00",
+  "generatedAt": "2026-12-27T09:56:32+07:00",
   "period": {
     "start": "2026-12-21",
     "end": "2026-12-27",
@@ -8,7 +8,7 @@
   "status": {
     "level": "monitor",
     "label": "Pantau",
-    "conditionIndex": 51,
+    "conditionIndex": 52,
     "confidence": "Low",
     "dataSufficiency": "Insufficient",
     "dataQualifier": "Data belum cukup",
@@ -26,28 +26,33 @@
       },
       {
         "kind": "support",
+        "topic": "Markets",
+        "score": 0.107
+      },
+      {
+        "kind": "support",
         "topic": "Automotive & EV",
-        "score": 0.08
+        "score": 0.053
       }
     ],
     "caveat": "Data bidang kritis belum lengkap: Economy & Jobs, Health & Family, Public Safety. Status ini adalah sinyal risiko berita berbasis judul dan sumber, bukan penilaian keselamatan pribadi atau rekomendasi pindah negara."
   },
   "metrics": {
-    "articles": 9,
-    "sources": 7,
+    "articles": 12,
+    "sources": 10,
     "categoriesCovered": 7,
     "categoriesTracked": 13,
-    "positive": 2,
-    "neutral": 7,
+    "positive": 4,
+    "neutral": 8,
     "negative": 0,
-    "averageScore": 0.03,
+    "averageScore": 0.049,
     "criticalNegativeSignals": 0
   },
   "dailyTrend": [
     {
       "date": "2026-12-21",
-      "score": 0.036,
-      "articles": 4
+      "score": 0.059,
+      "articles": 5
     },
     {
       "date": "2026-12-22",
@@ -56,8 +61,8 @@
     },
     {
       "date": "2026-12-23",
-      "score": 0.0,
-      "articles": 1
+      "score": 0.078,
+      "articles": 2
     },
     {
       "date": "2026-12-24",
@@ -76,8 +81,8 @@
     },
     {
       "date": "2026-12-27",
-      "score": null,
-      "articles": 0
+      "score": 0.0,
+      "articles": 1
     }
   ],
   "topicScores": [
@@ -152,16 +157,6 @@
       "highlightId": "2026-12-26-8a0527658d"
     },
     {
-      "topic": "Markets",
-      "count": 1,
-      "score": 0.0,
-      "sentiment": "Neutral",
-      "positive": 0,
-      "neutral": 1,
-      "negative": 0,
-      "highlightId": "2026-12-21-531757792305"
-    },
-    {
       "topic": "Climate & Disaster",
       "count": 1,
       "score": 0.0,
@@ -193,13 +188,23 @@
     },
     {
       "topic": "Automotive & EV",
-      "count": 2,
-      "score": 0.08,
+      "count": 3,
+      "score": 0.053,
       "sentiment": "Neutral",
       "positive": 1,
-      "neutral": 1,
+      "neutral": 2,
       "negative": 0,
       "highlightId": "2026-12-22-6732b9b913ba"
+    },
+    {
+      "topic": "Markets",
+      "count": 3,
+      "score": 0.107,
+      "sentiment": "Neutral",
+      "positive": 2,
+      "neutral": 1,
+      "negative": 0,
+      "highlightId": "2026-12-23-2b2ddf4caf2f"
     },
     {
       "topic": "Tech & AI",
@@ -222,6 +227,17 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMimgJBVV95cUxOckZwei1FY1VEWXd2OFhVUDcxNExxY0ttd21SVzZSVkJvdUdoa2lndVl0dERGNkZzWDJRVF9DSWE3SENJUi1QNldMek9faWZHbVViY1dZemFXZ1hTVFFQbEZ2blp2bzVmbEdGU0VjZ1VPYzkxbXRtTG8zdHpoel94UjMtaExKNXllZC03dG95VVk2TlBhTDg5QjBTYzFsVnZsNlR5dzI0OHJUbHJUNWNmQldHcUVzRFU1eXNZQ3o0QVVwZUZBemtyNjdVT1lFVW9wUHQyd2Q4c2NGY3Zzb2VyTW1VeEFGdGRvQUhudmpyNEFraTBWc1JoeENhajRWOGpVQ2xNczI3U0d6MVMtbGxFNlJaTV9lYkZYcGc?oc=5",
       "sentiment": "Neutral",
       "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-12-23-2b2ddf4caf2f",
+      "date": "2026-12-23",
+      "topic": "Markets",
+      "title": "Rupiah Menguat di Hari Terakhir Jelang Libur Natal - Market",
+      "source": "Bloomberg Technoz",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNYzVIdHhFVU4yd3U4OTlrczloWlZDLXhpVnZVVGxOZ2NhTUFIaEg1a2RFZ3lEVGxBNVBlZV96bS1oaV84QXdJMHJoUV80MGtXbUtzRjhwTmhWWlZVUGhPWW5rYnFYaG9ES0I5YlM3WnRibjlrSThNU2FvSE5mRWFhNmREaHQ5Wm1CQzJETDJnWFJQMUROQkkwOFFjODF3b1BETzhadDRVWQ?oc=5",
+      "sentiment": "Positive",
+      "score": 0.16,
       "confidence": 0.68
     },
     {
@@ -269,17 +285,6 @@
       "confidence": 0.35
     },
     {
-      "id": "2026-12-21-531757792305",
-      "date": "2026-12-21",
-      "topic": "Markets",
-      "title": "Bursa RI Menunggu Keajaiban Natal, Kabar AS-China Bikin Investor Cemas",
-      "source": "CNBC Indonesia",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQc0tqMm9wQ3YtRksxNTZkLWZKdndRQnJuQ21wQ3JMM2xoVGdpeHoyblBLU196ZmtxelNaekplVlRRUHZaWXhlNVZqN2NKVGJnN2lmWl9XMWM3UGJtNkZienRlQjQ4dV95YVo2Tmd3TFdLXzhiQ3dlZDEyUHZqMU9Zd2Z0WG5kdDd2WGwzQW1pcmk3b0FsQlVzbXZ4aGJHbVJVTjhsdE5fNTF0N200OVhUcDdRWk5ydGZTVnBYQVV0ME9yZzJZM1ZLN3BhSV9uWVk?oc=5",
-      "sentiment": "Neutral",
-      "score": 0.0,
-      "confidence": 0.68
-    },
-    {
       "id": "2026-12-21-568ae40793ad",
       "date": "2026-12-21",
       "topic": "Telecom",
@@ -291,12 +296,45 @@
       "confidence": 0.68
     },
     {
+      "id": "2026-12-21-c8a8935db1ba",
+      "date": "2026-12-21",
+      "topic": "Markets",
+      "title": "BI Rate Berpotensi Naik ke 6,75%, Dunia Usaha Bersiap Hadapi Bunga Tinggi",
+      "source": "kontan.co.id",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPMmNlYWlGRjlrNWp6QzlNaHJrXy1SU1Q0XzZJS3JDUzdjSWNGd2pIbTgxTl9EMmlJU1NCc3pOM2ZuUXdjU0dTclVLTWdxTUxsdDVVQzJKUU1aRG1uZVJBNWFvNzJ1RFpqeGptYXBOMHBLcG9OYmFkZDdYTF8wZ2tycHVwYmxwMmhIb3h2aXZxSkJxMVpHSldVNlRUay1rZHNaYnhLddIBogFBVV95cUxQaXZ5ZENLa28yUUQ0cDZJQWtqbmtzSU9nazBzdXdvUGcyVnRoTmFZblpTQzdSVTF4RV9uN3NsRVEtX0NabHR1ajcwMUFSMUs4WXFBdDlmOXZLRlJGR0VRc055aThxaVNGZFlsOFMxOHJiZzlTd0xFZzJrN1FQbUdMYldVb1ZrWjM2QjhDY3hOZVhrS3dxUlJmOEVfVEhHM1BDUGc?oc=5",
+      "sentiment": "Positive",
+      "score": 0.16,
+      "confidence": 0.68
+    },
+    {
       "id": "2026-12-23-519eea7a7a1b",
       "date": "2026-12-23",
       "topic": "Business & Investment",
       "title": "Living Lab Ventures dan Impactto Perkuat Akses Perusahaan Teknologi Global ke Pasar Indonesia",
       "source": "Media Indonesia",
       "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbVFYb0ZuZFQ4TG15aDB5Z3JsYjNPX0RNSnRwN1lsZlFxMkpFd3NtN3poVVdlV0VNd2RyYjFGRWhxdDlBQlVYNWwyelhlcmc2ZGlwcV9MOG1HRUdlQ2dmUGpocDdldk4xcTRucGJMc0UxSlBJUFJrWFFwMkhjU0hySUh2S2NlVFVUa3JOTF9GRmYzaXQ1dGVlT0ZiY19HYjZoSnVVWV9feWhLSlJjbWRPTy1rdlNHWlNXbi1JUHhUSEhFQTEySWJaNUpsVTVQcHpL?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-12-21-531757792305",
+      "date": "2026-12-21",
+      "topic": "Markets",
+      "title": "Bursa RI Menunggu Keajaiban Natal, Kabar AS-China Bikin Investor Cemas",
+      "source": "CNBC Indonesia",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQc0tqMm9wQ3YtRksxNTZkLWZKdndRQnJuQ21wQ3JMM2xoVGdpeHoyblBLU196ZmtxelNaekplVlRRUHZaWXhlNVZqN2NKVGJnN2lmWl9XMWM3UGJtNkZienRlQjQ4dV95YVo2Tmd3TFdLXzhiQ3dlZDEyUHZqMU9Zd2Z0WG5kdDd2WGwzQW1pcmk3b0FsQlVzbXZ4aGJHbVJVTjhsdE5fNTF0N200OVhUcDdRWk5ydGZTVnBYQVV0ME9yZzJZM1ZLN3BhSV9uWVk?oc=5",
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "confidence": 0.68
+    },
+    {
+      "id": "2026-12-27-2a39b1e3bee3",
+      "date": "2026-12-27",
+      "topic": "Automotive & EV",
+      "title": "SPKLU Terdekat, Cara Cari Lokasi Cas Mobil Listrik lewat PLN Mobile",
+      "source": "zonamerdeka.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbnh0S3JmOVVGTzUxMGJOQkVyazlFeUItQmFjSHVrZkhjMHMxUUI4MXNQZ2JtSTdXVTE3Tkk0Y0VnQXZSNHhzQXJCUHk4TTZhUWNxWklCT3JPWEFjQ0JId0RqR1F0ZXFzNUtIUjF5WDVWLU1hTy1wZmx1azdoa1Jnc0g3dEc3V3F3b3VXYzI0eXdrYVdk?oc=5",
       "sentiment": "Neutral",
       "score": 0.0,
       "confidence": 0.68
@@ -365,10 +403,6 @@
     "sentiment": "Penilaian kata kunci pada judul berbahasa Indonesia dari -1 sampai +1. Netral berarti tidak ada kata yang memberi arah kuat.",
     "status": "Indeks kondisi berjalan dari 0 (tekanan negatif lebih kuat) sampai 100 (judul lebih suportif). Perhitungan menggabungkan sentimen berbobot dan porsi sinyal negatif. Level tertinggi juga memerlukan konfirmasi lintas bidang kritis dan sumber independen.",
     "limitations": "Pemilihan berita, ketersediaan penerbit, pembingkaian berulang, dan bahasa judul dapat menimbulkan bias. Keamanan lokal, akses kesehatan, keuangan, kelayakan visa, dan pilihan keluarga harus diverifikasi terpisah.",
-    "queryErrors": [
-      "Public Safety: HTTP Error 429: Too Many Requests",
-      "Economy & Jobs: HTTP Error 429: Too Many Requests",
-      "Infrastructure: HTTP Error 429: Too Many Requests"
-    ]
+    "queryErrors": []
   }
 }

@@ -1,6 +1,13 @@
 {
-  "generatedAt": "2026-12-20T09:28:32+07:00",
+  "generatedAt": "2026-12-27T07:01:14+07:00",
   "reports": [
+    {
+      "periodEnd": "2026-12-27",
+      "periodLabel": "21 Dec - 27 Dec 2026",
+      "status": "Pantau",
+      "conditionIndex": 51,
+      "url": "/data/weekly/2026-12-27.json"
+    },
     {
       "periodEnd": "2026-12-20",
       "periodLabel": "14 Dec - 20 Dec 2026",

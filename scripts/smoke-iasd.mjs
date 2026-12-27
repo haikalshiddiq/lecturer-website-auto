@@ -6,6 +6,7 @@ import { checkElicitationEvidence } from './test-iasd-elicitation-evidence.mjs';
 import { checkTaskEvidence } from './test-iasd-task-evidence.mjs';
 import { checkUsecaseEvidence } from './test-iasd-usecase-evidence.mjs';
 import { checkActivityResults } from './test-iasd-activity-results.mjs';
+import { checkQuantityEvidence } from './test-iasd-quantity-evidence.mjs';
 
 const course = JSON.parse(await fs.readFile('src/data/iasd-course.json', 'utf8'));
 const key = `hicall-iasd-studio-${course.version}`;
@@ -363,6 +364,7 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
       case 7:
         await range('qty', 0); await feedback('melanggar'); await check('draft'); await feedback('Draft boleh kosong');
         await page.locator('[data-iasd-object-contract] summary').press('Enter');
+        await checkQuantityEvidence(page);
         for (const draft of [false, true]) for (const qty of [0, 1, 4]) for (const event of ['save', 'submit']) {
           await check('draft', draft); await range('qty', qty); await select('s7Event', event);
           const expected = qty > 0 || (draft && event === 'save') ? 'allow' : 'reject';

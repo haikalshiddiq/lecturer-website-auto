@@ -128,6 +128,13 @@ function s6Scenario(s){
   const expected=identity!=='match'?'review':status==='unknown'?'query':status==='paid'?'record':'review';
   return {status,identity,decision,expected,signature:[status,identity,decision].join(':')};
 }
+function s7QuantityEvidence(s){
+  const card=pick(s,'s7QuantityCard','G',['G','H','I']),decision=pick(s,'s7QuantityDecision','allow',['allow','reject','unknown']);
+  const quantities=card==='G'?[1,5]:card==='H'?[0,6]:[null,6];
+  const total=quantities.some(q=>q===null)?null:quantities.reduce((sum,q)=>sum+q,0);
+  const expected=card==='G'?'allow':card==='H'?'reject':'unknown';
+  return {card,decision,quantities,total,expected,signature:[card,decision].join(':')};
+}
 function s7Scenario(s){
   const qty=val(s,'qty',1,0,4),draft=!!s.draft,event=pick(s,'s7Event','submit',['save','submit']);
   const decision=pick(s,'s7Decision','allow',['allow','reject']),owner=pick(s,'s7Owner','UI',['Order','UI']);
@@ -453,6 +460,14 @@ if(type==='exam'&&view===8&&supplements[8]){
   viz+=s.s8Reviewed===x.signature?`<section data-iasd-s8-feedback>${feedback(`<b>${correct?'Jejak dan keputusan cocok.':'Revisi keputusan dari invariant.'}</b><p>${reason}</p><p>Jumlah aktif: ${x.booked} → ${x.after}. Slot menjaga kapasitas melalui reserve()/cancel() bersama status Reservation. Jejak FR-SLOT → guard BPMN → postcondition use case → operasi class → acceptance test harus konsisten; multiplicity histori saja tidak cukup.</p><p>Ini prediksi satu snapshot, bukan mutasi reservasi, validator model atau uji konkurensi. Checklist kesiapan bukan skor ujian; ujian resmi memakai variasi terpisah.</p>`,correct?'':'warn')}</section>`:'<p data-iasd-s8-prediction>Prediksi jejak belum diperiksa. Buka latihan, tentukan operasi dan keputusan, lalu periksa alasan.</p>';
 }
 if(type==='class'&&view===7&&supplements[7]){
+  const q=s7QuantityEvidence(s);
+  controls+=`<details data-iasd-s7-quantity-controls ${$('#sim-controls [data-iasd-s7-quantity-controls]')?.open||Object.hasOwn(s,'s7QuantityCard')?'open':''}><summary>Audit qty setiap objek</summary><p class="small">Kartu sintetis independen: O-AR7 Draft dengan dua OrderItem, Product dan induk diasumsikan sah. Usulan kontrak submit memerlukan minimal satu baris DAN qty integer positif pada setiap baris. Bukan transaksi hasil klik.</p>`
+    +selectControl('s7QuantityCard','Kartu qty per baris',[['G','G: satu dan lima unit'],['H','H: nol dan enam unit'],['I','I: belum dicatat dan enam unit']],q.card)
+    +selectControl('s7QuantityDecision','Prediksi dari bukti qty',[['allow','Lolos syarat baris dan qty saja'],['reject','Tolak: ada qty yang melanggar'],['unknown','Belum cukup bukti qty']],q.decision)
+    +simButton('s7quantityreview','Periksa qty setiap objek')+'</details>';
+  viz+=`<section data-iasd-s7-quantity-evidence><h3>Dua objek sama, jumlah unit tidak cukup</h3><p class="small">Baca setiap baris, bukan hanya count atau total. G/H sama-sama enam unit, tetapi constraint setiap qty berbeda. I tidak boleh diisi nol atau disalin dari kartu lain.</p>${table(['Bukti / aturan kelas','Nilai snapshot'],[['Objek OrderItem','2'],['OI-71 qty',q.quantities[0]===null?'Belum dicatat, bukan 0':q.quantities[0]+' unit'],['OI-72 qty',q.quantities[1]+' unit'],['Total unit',q.total===null?'Belum dapat dihitung':q.total+' unit'],['Guard count >= 1','Lolos'],['Setiap qty integer positif',q.expected==='allow'?'Terpenuhi':q.expected==='reject'?'Dilanggar oleh OI-71':'Belum dapat dipastikan']])}<p class="small">OrderItem menjaga qty melalui operasi domain; Order memeriksa seluruh koleksi saat submit. Actual backend belum diuji. Lolos dua syarat ini bukan Submitted, stok cukup atau pembayaran berhasil.</p></section>`;
+  const why=q.card==='G'?'G: 1 + 5 = 6, kedua qty integer positif. Lolos syarat baris dan qty saja; validasi lain masih diperlukan.':q.card==='H'?'H: 0 + 6 = 6, tetapi OI-71 qty=0 melanggar constraint. Tolak submit, tetap Draft tanpa permintaan pembayaran baru pada expected kontrak. Jangan memindah unit OI-72 ke OI-71 agar tampak sah.':'I: qty OI-71 belum dicatat. Total belum dapat dihitung, bukan enam atau nol; minta rekaman qty sebelum memutuskan. Belum terbukti melanggar seperti H dan belum terbukti sah seperti G.';
+  viz+=s.s7QuantityReviewed===q.signature?`<section data-iasd-s7-quantity-feedback>${feedback(`<b>${q.decision===q.expected?'Audit qty tepat.':'Revisi alasan qty.'}</b><p>${why}</p><p>AC-QTY: bedakan G/H walau count=2 dan total=6; I memerlukan bukti tambahan. Expected bukan actual; actual backend belum diuji. Tidak memutasi Order, membuktikan validasi database atau menjamin serah-terima.</p>`,q.decision===q.expected?'':'warn')}</section>`:'<p data-iasd-s7-quantity-prediction>Prediksi qty belum diperiksa. Pilih kartu dan alasan sebelum Periksa.</p>';
   const x=s7Scenario(s),correct=x.decision===x.expected&&x.owner==='Order';
   controls+=`<details data-iasd-object-contract ${$('#sim-controls [data-iasd-object-contract]')?.open||Object.keys(s).some(k=>k.startsWith('s7'))?'open':''}><summary>Latihan kontrak draft dan submit</summary><p class="small">Asumsi kelas: objek masih Draft, setiap baris merujuk satu Product. Slider menghitung objek OrderItem, bukan unit pada satu baris. Prediksi izin operasi dari jumlah baris saja; tidak mengubah status atau memeriksa stok/pembayaran.</p>`
     +selectControl('s7Event','Operasi yang diminta',[['save','saveDraft(): simpan draft'],['submit','submit(): ajukan pesanan']],x.event)
@@ -578,6 +593,7 @@ if(action==='s2review'&&view===2)s.s2Reviewed=s2Scenario(s).signature;
 if(action==='s2evidencereview'&&view===2)s.s2EvidenceReviewed=s2Evidence(s).signature;
 if(action==='s6review'&&view===6)s.s6Reviewed=s6Scenario(s).signature;
 if(action==='s7review'&&view===7)s.s7Reviewed=s7Scenario(s).signature;
+if(action==='s7quantityreview'&&view===7)s.s7QuantityReviewed=s7QuantityEvidence(s).signature;
 if(action==='s8review'&&view===8)s.s8Reviewed=s8Scenario(s).signature;
 if(action==='s12review'&&view===12)s.s12Reviewed=s12Scenario(s).signature;
 if(action==='s11review'&&view===11)s.s11Reviewed=s11Scenario(s).signature;

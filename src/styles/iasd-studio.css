@@ -31,3 +31,6 @@
 [data-iasd-s5-result-controls]>label{display:block;margin-top:12px}
 [data-iasd-s5-result-evidence] table{min-width:0;width:100%;table-layout:fixed}
 [data-iasd-s5-result-evidence] th,[data-iasd-s5-result-evidence] td{white-space:normal;overflow-wrap:anywhere}
+[data-iasd-s7-quantity-controls]>label{display:block;margin-top:12px}
+[data-iasd-s7-quantity-evidence] table{min-width:0;width:100%;table-layout:fixed}
+[data-iasd-s7-quantity-evidence] th,[data-iasd-s7-quantity-evidence] td{white-space:normal;overflow-wrap:anywhere}

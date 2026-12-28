@@ -158,8 +158,17 @@ export async function runAifnSmoke(browser,baseUrl,profile={name:'desktop',viewp
      const counts=amount?[reg.mae,reg.baselineMae]:[metric.TP,metric.FP,metric.TN,metric.FN],max=Math.max(...counts);
      assert.deepEqual(await page.locator('#af-viz [data-course-visual] rect').evaluateAll(xs=>xs.map(x=>Number(x.getAttribute('width')))),counts.map(x=>x/max*250));
      await page.locator('#af-viz summary').filter({hasText:'Telusuri tiga baris'}).click();
-     const rows=await page.locator('#af-viz .af-diagram-surface tbody tr').allTextContents();assert.equal(rows.length,3);
+     const rows=await page.locator('#af-viz .af-diagram-surface details').first().locator('tbody tr').allTextContents();assert.equal(rows.length,3);
      for(let i=0;i<3;i++){assert.ok(rows[i].startsWith(String(expected.split.testRows[i])));assert.ok(rows[i].includes((amount?reg.rows[i].predicted:expected.classification.scores[i].score).toLocaleString('id-ID',{maximumFractionDigits:3})));}
+     const audit=page.locator('#af-viz [data-aifn-role-audit]');if(!await audit.evaluate(el=>el.open))await audit.locator('summary').click();
+     const role=await audit.locator('[data-aifn-role-trace]').evaluate(el=>({...el.dataset}));
+     const sourceRow=source.records.find(r=>r.sourceRow===expected.split.testRows[0]),values=amount?[3,2,1]:[4,1,1];
+     assert.deepEqual([role.target,+role.sourceRow,+role.features,+role.forbidden,+role.unused,+role.amount,+role.logAmount],[amount?'amount':'risk',sourceRow.sourceRow,...values,sourceRow.amount,Math.log1p(sourceRow.amount)]);
+     assert.deepEqual(await audit.locator('[data-aifn-role-bars] rect').evaluateAll(xs=>xs.map(x=>Number(x.getAttribute('width')))),values.map(x=>x/Math.max(...values)*250));
+     const roleRows=await audit.locator('tbody tr').evaluateAll(xs=>xs.map(r=>[...r.querySelectorAll('td')].map(x=>x.textContent)));
+     assert.deepEqual(roleRows.map(r=>r[0]),['duration','amount','log1p(amount)','installmentRate','existingCredits','risk']);
+     assert.deepEqual(roleRows.map(r=>r[2]),amount?['X: kandidat model','DILARANG di X: target / turunannya','DILARANG di X: target / turunannya','X: kandidat model','X: kandidat model','Tidak dipakai oleh model ini']:['X: kandidat model','Tidak dipakai oleh model ini','X: kandidat model','X: kandidat model','X: kandidat model','DILARANG di X: target / turunannya']);
+     await page.locator('#af-setting').evaluate(el=>el.dispatchEvent(new Event('input',{bubbles:true})));assert.ok(await audit.evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
      assert.ok(feedback[amount?0:1].startsWith('Alasan pilihan tepat.'));assert.match(feedback[0],amount?/MAE tidak dapat dibandingkan langsung/:/waktu ketersediaannya belum terverifikasi/);
     }
     if(l.kind==='regression'){

@@ -141,6 +141,14 @@ function s7Scenario(s){
   const expected=qty>0||(draft&&event==='save')?'allow':'reject';
   return {qty,draft,event,decision,owner,expected,signature:[qty,draft,event,decision,owner].join(':')};
 }
+function s8CancellationEvidence(s){
+  const card=pick(s,'s8CancelCard','F',['F','G','H']),decision=pick(s,'s8CancelDecision','valid',['valid','violation','unknown']);
+  const target=card==='F'?'R-A':card==='G'?'R-X':null;
+  const expected=target===null?'unknown':target==='R-A'?'valid':'violation';
+  const rows=[['Permintaan / slot / kapasitas','K-A / T-08 / 2'],['Target yang diminta / aktif awal','R-A / R-A, R-B (2 aktif)'],['Target pada bukti hasil',target??'Belum dicatat'],['Keterangan target pada bukti',target===null?'Belum dapat dikorelasikan':target==='R-A'?'T-08; aktif sebelum pembatalan':'T-09; sudah batal sebelum permintaan'],['Ledger T-08 sesudah pada kartu','R-B (1 aktif); histori R-A tetap'],['Selisih jumlah aktif','1 - 2 = -1; sama pada F/G/H']];
+  const reason=expected==='valid'?'F: target hasil R-A cocok dengan permintaan K-A dan ledger T-08. R-A berubah menjadi Cancelled, R-B tetap aktif dan histori dipertahankan. Bukti korelasi pada snapshot memenuhi AC-BATAL-ID menurut asumsi, bukan bukti seluruh backend aman.':expected==='violation'?'G: hasil menyebut R-X milik T-09 yang sudah batal, tetapi ledger T-08 kehilangan R-A dari daftar aktif. Jumlah turun satu tidak membenarkan perubahan reservasi lain. Tahan penerimaan hasil dan audit owner Slot/Reservation; jangan relabel R-X menjadi R-A atau membatalkan R-B untuk membetulkan angka.':'H: target pada hasil belum dicatat, sehingga penurunan dua menjadi satu belum dapat dikaitkan dengan R-A. Minta bukti berkorelasi K-A/slot/target dan perubahan status; jangan mengisi R-A secara tebakan atau menyebut konflik sudah terbukti.';
+  return {card,decision,rows,expected,reason,signature:[card,decision].join(':')};
+}
 function s8Scenario(s){
   const capacity=val(s,'slotCapacity',1,1,2),booked=val(s,'booked',1,0,3),event=pick(s,'s8Event','reserve',['reserve','cancelActive','cancelClosed']),decision=pick(s,'s8Decision','allow',['allow','reject','audit']);
   const expected=booked>capacity?'audit':event==='reserve'?(booked<capacity?'allow':'reject'):event==='cancelActive'&&booked>0?'allow':'reject';
@@ -437,6 +445,13 @@ if(type==='dfd'&&view===9&&supplements[9]){
   viz+=s.s9Reviewed===x.signature?`<section data-iasd-s9-feedback>${feedback(`<b>${correct?'Dua audit tepat.':'Pisahkan dua audit.'}</b><p>${boundaryReason}</p><p>${routingReason}</p><p>Retur dengan Permintaan/Hasil eksternal baru perlu revisi context dan dekomposisi bersama; store audit internal saja belum tentu mengubah context. Panah menyatakan data, bukan urutan waktu. Tidak ada reservasi/refund nyata atau validasi seluruh diagram.</p>`,correct?'':'warn')}</section>`:'<p data-iasd-s9-prediction>Prediksi dua audit belum diperiksa. Bedakan kontrak eksternal dari legalitas jalur store sebelum memeriksa alasan.</p>';
 }
 if(type==='exam'&&view===8&&supplements[8]){
+  const audit=s8CancellationEvidence(s);
+  controls+=`<details data-iasd-s8-cancel-controls ${$('#sim-controls [data-iasd-s8-cancel-controls]')?.open||Object.hasOwn(s,'s8CancelCard')?'open':''}><summary>Audit identitas pembatalan</summary><p class="small">Tiga snapshot sintetis independen: K-A meminta pembatalan R-A pada T-08, kapasitas dua, aktif awal R-A/R-B. Identitas pemohon dan otorisasi diasumsikan sah; yang diaudit adalah korelasi target hasil dan ledger. Tidak terhubung dengan slider/operasi dasar atau tabel dua pemohon.</p>`
+    +selectControl('s8CancelCard','Bukti hasil pembatalan',[['F','F: target sesuai'],['G','G: target reservasi lain'],['H','H: target hasil belum dicatat']],audit.card)
+    +selectControl('s8CancelDecision','Prediksi audit korelasi',[['valid','Sesuai kontrak korelasi'],['violation','Ada pelanggaran yang tercatat'],['unknown','Bukti belum cukup untuk audit']],audit.decision)
+    +simButton('s8cancelreview','Periksa identitas pembatalan')+'</details>';
+  viz+=`<details data-iasd-s8-cancel-evidence ${$('#sim-viz [data-iasd-s8-cancel-evidence]')?.open?'open':''}><summary>Telusuri target, ledger dan selisih jumlah</summary><p class="small">Baca target sebelum menyimpulkan dari angka. Semua kartu menunjukkan dua menjadi satu, tetapi isi bukti hasil berbeda. Tabel adalah input latihan, bukan log transaksi hasil klik.</p>`+table(['Bukti / unit reservasi aktif','Isi kartu'],audit.rows)+`<p class="small">AC-BATAL-ID: hasil harus mengikat K-A/T-08/R-A, mempertahankan R-B aktif serta histori R-A. Pengulangan pembatalan R-A tidak mengurangi aktif lagi. Expected kelas; actual backend belum diuji.</p></details>`;
+  viz+=s.s8CancelReviewed===audit.signature?`<section data-iasd-s8-cancel-feedback>${feedback(`<b>${audit.decision===audit.expected?'Audit identitas tepat.':'Revisi audit identitas.'}</b><p>${esc(audit.reason)}</p><p>Jejak FR-SLOT → cabang pembatalan BPMN → postcondition use case → Slot.cancel(reservation_id) → AC-BATAL-ID. Belum membuktikan otorisasi, pencatatan atomik, sumber konflik atau actual backend. Tahan penerimaan hasil bukan rollback reservasi nyata.</p>`,audit.decision===audit.expected?'':'warn')}</section>`:'<p data-iasd-s8-cancel-prediction>Audit identitas belum diperiksa. Bedakan bukti sesuai, konflik tercatat dan bukti belum lengkap.</p>';
   const x=s8Scenario(s),correct=x.decision===x.expected;
   controls+=`<details data-iasd-slot-contract ${$('#sim-controls [data-iasd-slot-contract]')?.open||Object.keys(s).some(k=>k.startsWith('s8'))?'open':''}><summary>Latihan jejak kapasitas dan pembatalan</summary><p class="small">Asumsi kelas: slider reservasi menghitung yang aktif saja; satu operasi per snapshot, bukan transaksi berurutan. Pembatalan aktif mengasumsikan identitas milik slot dan pemohon berwenang. Jumlah nol berarti target aktif tidak ditemukan. Data awal invalid ditahan untuk audit, bukan diperbaiki otomatis.</p>`
     +selectControl('s8Event','Operasi pada snapshot',[['reserve','Permintaan reservasi baru'],['cancelActive','Batalkan target yang masih aktif'],['cancelClosed','Ulangi pembatalan target sudah batal'] ],x.event)
@@ -594,6 +609,7 @@ if(action==='s2evidencereview'&&view===2)s.s2EvidenceReviewed=s2Evidence(s).sign
 if(action==='s6review'&&view===6)s.s6Reviewed=s6Scenario(s).signature;
 if(action==='s7review'&&view===7)s.s7Reviewed=s7Scenario(s).signature;
 if(action==='s7quantityreview'&&view===7)s.s7QuantityReviewed=s7QuantityEvidence(s).signature;
+if(action==='s8cancelreview'&&view===8)s.s8CancelReviewed=s8CancellationEvidence(s).signature;
 if(action==='s8review'&&view===8)s.s8Reviewed=s8Scenario(s).signature;
 if(action==='s12review'&&view===12)s.s12Reviewed=s12Scenario(s).signature;
 if(action==='s11review'&&view===11)s.s11Reviewed=s11Scenario(s).signature;

@@ -7,6 +7,7 @@ import { checkTaskEvidence } from './test-iasd-task-evidence.mjs';
 import { checkUsecaseEvidence } from './test-iasd-usecase-evidence.mjs';
 import { checkActivityResults } from './test-iasd-activity-results.mjs';
 import { checkQuantityEvidence } from './test-iasd-quantity-evidence.mjs';
+import { checkCancellationEvidence } from './test-iasd-cancellation-evidence.mjs';
 
 const course = JSON.parse(await fs.readFile('src/data/iasd-course.json', 'utf8'));
 const key = `hicall-iasd-studio-${course.version}`;
@@ -446,6 +447,7 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
             await feedback('Slot menjaga kapasitas');
           }
         }
+        assert.equal((await checkCancellationEvidence(page)).answers, 18);
         await range('slotCapacity', 2); await range('booked', 1); await select('s8Event', 'reserve'); await select('s8Decision', 'allow'); await action('s8review');
         await range('booked', 2); assert.ok(await page.locator('[data-iasd-s8-prediction]').isVisible()); await range('booked', 1); await action('s8review');
         await range('slotCapacity', 1); assert.ok(await page.locator('[data-iasd-s8-prediction]').isVisible()); await range('slotCapacity', 2); await action('s8review');

@@ -186,6 +186,13 @@ export async function runAifnSmoke(browser,baseUrl,profile={name:'desktop',viewp
      assert.ok(feedback[mae<expected.regression.baselineMae?0:1].startsWith('Alasan pilihan tepat.'));assert.match(feedback[0],/bertanda dapat saling meniadakan/);
      await page.locator('#af-setting').evaluate(el=>el.dispatchEvent(new Event('input',{bubbles:true})));
      assert.ok(await page.locator('#af-viz [data-aifn-residual-audit]').evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
+    const tail=page.locator('#af-viz [data-aifn-tail-audit]');if(!await tail.evaluate(el=>el.open))await tail.locator('summary').click();
+    const paired=expected.regression.rows.map((r,i)=>({id:expected.split.testRows[i],error:Math.abs(r.actual-r.predicted*Number(value)),base:Math.abs(r.actual-expected.regression.baseline)}));
+    const wins=paired.filter(r=>r.error<r.base).length,ties=paired.filter(r=>r.error===r.base).length,worst=[...paired].sort((x,y)=>y.error-x.error||x.id-y.id).slice(0,3),maxError=Math.max(...paired.map(r=>r.error)),baselineMax=Math.max(...paired.map(r=>r.base));
+    const tailTrace=await tail.locator('[data-aifn-tail-trace]').evaluate(el=>({...el.dataset}));assert.deepEqual([+tailTrace.count,+tailTrace.wins,+tailTrace.ties,+tailTrace.losses,tailTrace.worst],[count,wins,ties,count-wins-ties,worst.map(r=>r.id).join(',')]);near(tailTrace.max,maxError);near(tailTrace.baselineMax,baselineMax);
+    const tailWidths=await tail.locator('[data-aifn-tail-bars] rect').evaluateAll(xs=>xs.map(x=>+x.getAttribute('width')));assert.equal(tailWidths.length,2);tailWidths.forEach((x,i)=>near(x,[maxError,baselineMax][i]/Math.max(1,maxError,baselineMax)*250));
+    assert.deepEqual(await tail.locator('tbody tr').evaluateAll(xs=>xs.map(r=>[...r.querySelectorAll('td')].map(x=>x.textContent))),worst.map(r=>[String(r.id),r.error.toLocaleString('id-ID',{maximumFractionDigits:3}),r.base.toLocaleString('id-ID',{maximumFractionDigits:3}),(r.error-r.base).toLocaleString('id-ID',{maximumFractionDigits:3})]));
+    await page.locator('#af-setting').evaluate(el=>el.dispatchEvent(new Event('input',{bubbles:true})));assert.ok(await tail.evaluate(el=>el.open));assert.match(feedback[0],/MAE lebih kecil bukan setiap baris lebih baik/);
     }
     if(l.kind==='classification'){
      const threshold=Number(value),scores=expected.classification.scores,m=metricsAt(scores,threshold),reference=metricsAt(scores,.5);

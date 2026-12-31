@@ -35,6 +35,17 @@
 
 ## Verification
 
+### Explicit checkpoint reconciliation, no publication replay
+
+An interrupted command can publish successfully before the rotation file is persisted. An unchanged normal rerun compares against the now-live payload and correctly remains no-change; it cannot infer the missing historical transition. An authorized deployment-recovery operator may use the canonical maintainer's separate reconciliation mode, never bootstrap, manual authoring, a new lesson, or a hand-edited rotation file.
+
+1. Preserve the exact failed-run evidence. Establish the full original publishing commit, its pre-release checkpoint byte SHA-256, current clean main ancestry and canonical live payload. If any write remains uncertain, stop. A commit message alone is insufficient evidence of a published course.
+2. Run `python3 /home/ubuntu/.hermes/scripts/hicall_courses_maintainer.py --course COURSE --reconcile-published FULL_ORIGINAL_COMMIT --expected-checkpoint ORIGINAL_ROTATION_SHA256 --reconcile-check-only`. This verifies full source/manifest equality, unchanged sibling, original changed-path scope, the parent manifest against the prior checkpoint, and exact canonical live content/downloads. It never changes rotation or publishes.
+3. Only for authorized recovery, remove `--reconcile-check-only`. The command retains the release lock and every original unit/governance/content/link/type/build/browser/PWA/focus gate, then rechecks source, remote, checkpoint and live content. Native cron locking plus the fleet authorization command immediately before the atomic write protects pauses/claims and registered publishing contracts. Failed checks preserve the checkpoint. No source commit, push or deploy exists in this mode.
+4. Read back the new checkpoint and repeat the same command to verify an idempotent no-op. The original publication is accounted for once, with its commit and prior checkpoint digest retained; later or unrelated checkpoints fail closed. The next course is a release turn, not learner completion. Preserve historical failed-run status and evidence; do not enqueue another lesson to clear the scheduler error.
+
+Reconciliation is not part of routine daily authoring or an automatic guardian retry. It requires explicit recovery authority, an exact already-published release, and a matching prior checkpoint. It does not change schedules, destinations, baseline hashes, paused jobs or learner storage.
+
 - `python3 scripts/test-teaching-guardian.py` uses isolated fixtures: healthy/paused/busy/missed/HTTP400/gate/auth/quota/ambiguous publication, cooldown/budget, atomic pause race, check-only and rotation preservation. It never fires a real job.
 - `hicall_teaching_guardian.py --check` reads real job/checkpoint state without queuing work or changing recovery budget.
 - For the real scheduled watchdog path, use its generated quality launcher and inspect both receipt and `cache/teaching-guardian/state.json`; a zero exit alone does not certify lesson content.

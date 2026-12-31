@@ -3,16 +3,21 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import fcntl
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
 
 import importlib.util
 
@@ -162,13 +167,14 @@ def live_json(path: str) -> object | None:
         return None
 
 
-def verify_live(payload: dict) -> None:
-    code, body = shared.fetch_live('https://hicall.web.id/course-release.json', required_markers=(payload['revision'],))
+def verify_live(payload: dict, *, fetch=None, exact_downloads: bool = False) -> None:
+    fetch = fetch or shared.fetch_live
+    code, body = fetch('https://hicall.web.id/course-release.json', required_markers=(payload['revision'],))
     if code != 200 or json.loads(body) != payload:
         raise RuntimeError('Production course manifest differs from the validated release')
     for course in COURSES:
         key = course.lower()
-        code, body = shared.fetch_live(f'https://hicall.web.id/{key}/studio', required_markers=(f'data-{key}-studio',))
+        code, body = fetch(f'https://hicall.web.id/{key}/studio', required_markers=(f'data-{key}-studio',))
         if code != 200 or f'data-{key}-studio' not in body:
             raise RuntimeError('Course studio is not live: ' + course)
         data_path = REPO / f'src/data/{key}-course.json'
@@ -183,18 +189,20 @@ def verify_live(payload: dict) -> None:
                 continue
         if expected not in embedded:
             raise RuntimeError('Live embedded course data is not identical: ' + course)
-        code, overview = shared.fetch_live(f'https://hicall.web.id/{key}', required_markers=(f'data-{key}-overview',))
+        code, overview = fetch(f'https://hicall.web.id/{key}', required_markers=(f'data-{key}-overview',))
         if code != 200 or f'data-{key}-overview' not in overview:
             raise RuntimeError('Course overview is not live: ' + course)
     # The HTML manifest alone cannot establish that the downloadable dataset/notebook actually shipped.
     for path in ('aifn/manifest.webmanifest', 'aifn/data/credit.json', 'aifn/aifn-labs.ipynb'):
         expected = json.loads((REPO / 'public' / path).read_text())
-        code, body = shared.fetch_live('https://hicall.web.id/' + path, attempts=3, delay=3)
+        code, body = fetch('https://hicall.web.id/' + path, attempts=3, delay=3)
         if code != 200 or json.loads(body) != expected:
             raise RuntimeError('Live AiFn learning artifact differs: ' + path)
     for path in ('aifn/aifn-finance.csv', 'aifn/aifn-labs.py', 'aifn/README.txt'):
-        code, body = shared.fetch_live('https://hicall.web.id/' + path, attempts=3, delay=3)
-        if code != 200 or body != (REPO / 'public' / path).read_text():
+        code, body = fetch('https://hicall.web.id/' + path, attempts=3, delay=3)
+        source = REPO / 'public' / path
+        expected = source.read_bytes().decode('utf-8') if exact_downloads else source.read_text()
+        if code != 200 or body != expected:
             raise RuntimeError('Live AiFn download bytes differ: ' + path)
 
 
@@ -308,13 +316,129 @@ def release(course: str, bootstrap: bool = False, manual: bool = False) -> int:
     return 0
 
 
+@contextmanager
+def reconciliation_write_guard():
+    # The native lock closes the pause/claim race; authorization never replaces the release lock.
+    sys.path.insert(0, str(Path.home() / '.hermes/hermes-agent'))
+    import hermes_bootstrap
+    from cron import jobs
+    with jobs._jobs_lock():
+        subprocess.run([sys.executable, str(Path.home() / '.hermes/scripts/github_deploy_guardian.py'),
+                        '--authorize'], check=True, timeout=60)
+        yield
+
+
+def canonical_fetch(url: str, **_options) -> tuple[int, str]:
+    # Already-live reconciliation must prove the ordinary URL, not a cache-busted variant.
+    request = Request(url, headers={'Cache-Control': 'no-cache', 'User-Agent': 'Hermes teaching recovery'})
+    with urlopen(request, timeout=20) as response:
+        actual = urlsplit(response.geturl())
+        expected = urlsplit(url)
+        if (actual.scheme, actual.netloc, actual.path.rstrip('/'), actual.query) != (
+                expected.scheme, expected.netloc, expected.path.rstrip('/'), expected.query):
+            raise RuntimeError('Canonical course probe redirected away from its intended endpoint')
+        return response.status, response.read().decode('utf-8')
+
+
+def reconciliation_plan(course: str, commit: str, expected_checkpoint: str) -> tuple[dict, dict, bool]:
+    if not re.fullmatch(r'[0-9a-f]{40}', commit) or not re.fullmatch(r'[0-9a-f]{64}', expected_checkpoint):
+        raise RuntimeError('Reconciliation requires the full original commit and checkpoint SHA-256')
+    verify_governance()
+    if changed_paths():
+        raise RuntimeError('Reconciliation requires clean source; drafts remain untouched')
+    head = shared.run('git rev-parse HEAD').stdout.strip()
+    if remote_head() != head:
+        raise RuntimeError('Reconciliation source must equal current GitHub main')
+    if shared.run(f'git merge-base --is-ancestor {commit} HEAD', check=False).returncode:
+        raise RuntimeError('Original publication is not an ancestor of current source')
+    parents = shared.run(f'git rev-list --parents -n 1 {commit}').stdout.split()
+    subject = shared.run(f'git show -s --format=%s {commit}').stdout.strip()
+    if len(parents) != 2 or subject != f'feat(teaching): publish verified {course} course update':
+        raise RuntimeError('Original commit is not a single-parent canonical selected-course release')
+    paths = shared.run(f'git diff --no-renames --name-only -z {parents[1]} {commit}').stdout
+    original_paths = [p for p in paths.split('\0') if p]
+    assert_scope(original_paths, course)
+    if set(original_paths) & {'src/data/iasd-course.json', 'automation/aifn-rps-baseline.json'}:
+        raise RuntimeError('Original release touched a protected course baseline')
+    before = json.loads(shared.run(f'git show {parents[1]}:{MANIFEST}').stdout)
+    published = json.loads(shared.run(f'git show {commit}:{MANIFEST}').stdout)
+    payload = release_payload()
+    if published != payload or json.loads((REPO / MANIFEST).read_text()) != payload:
+        raise RuntimeError('Current source/manifest superseded or differs from original published payload')
+    sibling = 'IASD' if course == 'AiFn' else 'AiFn'
+    if (before.get('courses', {}).get(course) == payload['courses'][course]
+            or before.get('courses', {}).get(sibling) != payload['courses'][sibling]
+            or {k: v for k, v in before.items() if k not in ('courses', 'revision')}
+            != {k: v for k, v in payload.items() if k not in ('courses', 'revision')}):
+        raise RuntimeError('Original release must change only the selected course, not its sibling or manifest contract')
+    state_bytes = STATE.read_bytes()
+    state = json.loads(state_bytes)
+    last = state.get('lastRelease') or {}
+    already = (last.get('reconciledCommit') == commit and last.get('revision') == payload['revision']
+               and last.get('course') == course and next_course(state) == sibling
+               and last.get('previousCheckpointSha256') == expected_checkpoint)
+    if not already:
+        if hashlib.sha256(state_bytes).hexdigest() != expected_checkpoint:
+            raise RuntimeError('Checkpoint changed; refuse a stale recovery plan')
+        if (next_course(state) != course or last.get('course') != sibling
+                or last.get('revision') != before.get('revision')):
+            raise RuntimeError('Checkpoint does not match the original pre-publication course turn')
+    return state, payload, already
+
+
+def reconcile_published(course: str, commit: str, expected_checkpoint: str, *, check_only: bool = False) -> int:
+    state, payload, already = reconciliation_plan(course, commit, expected_checkpoint)
+    verify_live(payload, fetch=canonical_fetch, exact_downloads=True)
+    if check_only or already:
+        print(json.dumps({'reconciliation': 'already-recorded' if already else 'verified-read-only',
+                          'commit': commit, 'revision': payload['revision'], 'nextCourse': next_course(state),
+                          'newPublication': False}, sort_keys=True))
+        return 0
+    # Reconciliation has no commit, push or deploy path; retain all original validation gates.
+    shared.run('python3 scripts/test-teaching-release.py', timeout=60)
+    shared.run('python3 scripts/test-teaching-guardian.py', timeout=60)
+    gates = shared.run_release_gates()
+    shared.run('node scripts/test-iasd-focus.mjs', timeout=120)
+    shared.run_impeccable_pwa_gate()
+    verify_live(payload, fetch=canonical_fetch, exact_downloads=True)
+    with reconciliation_write_guard():
+        current, observed, recorded = reconciliation_plan(course, commit, expected_checkpoint)
+        if current != state or observed != payload or recorded:
+            raise RuntimeError('Reconciliation inputs changed during validation; no checkpoint write')
+        updated = advance_state(state, course, payload['revision'], True)
+        updated['lastRelease'].update(reconciledCommit=commit, previousCheckpointSha256=expected_checkpoint)
+        # Unique same-directory temporary files keep interrupted writes atomic without touching drafts.
+        with tempfile.NamedTemporaryFile(mode='w', dir=STATE.parent, prefix=STATE.name + '.', delete=False) as stream:
+            temporary = Path(stream.name)
+            try:
+                stream.write(json.dumps(updated, indent=2) + '\n')
+                stream.flush()
+                os.fsync(stream.fileno())
+                temporary.replace(STATE)
+            finally:
+                temporary.unlink(missing_ok=True)
+        if json.loads(STATE.read_text()) != updated:
+            raise RuntimeError('Checkpoint write read-back failed; inspect before any retry')
+    print(json.dumps({'reconciliation': 'recorded-once', 'commit': commit, 'revision': payload['revision'],
+                      'nextCourse': next_course(updated), 'newPublication': False, 'gates': gates}, sort_keys=True))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--next-course', action='store_true')
     parser.add_argument('--course', choices=COURSES)
     parser.add_argument('--bootstrap', action='store_true', help='Only for the explicitly authorized initial two-course integration')
     parser.add_argument('--manual', action='store_true', help='Explicit user-requested course refinement; preserve the scheduled rotation exactly. Never use in cron.')
+    parser.add_argument('--reconcile-published', metavar='COMMIT', help='Authorized recovery only: account for an exact already-live release without publishing')
+    parser.add_argument('--expected-checkpoint', metavar='SHA256', help='Original rotation file byte digest; required for reconciliation')
+    parser.add_argument('--reconcile-check-only', action='store_true', help='Verify the reconciliation identities/live content without gates or state changes')
     args = parser.parse_args(argv)
+    if args.reconcile_published:
+        if not args.course or not args.expected_checkpoint or args.bootstrap or args.manual or args.next_course:
+            parser.error('reconciliation requires --course and --expected-checkpoint, without other release modes')
+    elif args.expected_checkpoint or args.reconcile_check_only:
+        parser.error('reconciliation options require --reconcile-published')
     if args.manual and (not args.course or args.next_course):
         parser.error('--manual requires an explicit --course and cannot be used for scheduled selection')
     if args.next_course:
@@ -322,6 +446,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     with (Path.home() / '.hermes/cache/hicall-teaching-release.lock').open('w') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if args.reconcile_published:
+            return reconcile_published(args.course, args.reconcile_published, args.expected_checkpoint,
+                                       check_only=args.reconcile_check_only)
         return release(args.course or next_course(), args.bootstrap, args.manual)
 
 

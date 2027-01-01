@@ -8,6 +8,7 @@ import { checkUsecaseEvidence } from './test-iasd-usecase-evidence.mjs';
 import { checkActivityResults } from './test-iasd-activity-results.mjs';
 import { checkQuantityEvidence } from './test-iasd-quantity-evidence.mjs';
 import { checkCancellationEvidence } from './test-iasd-cancellation-evidence.mjs';
+import { checkSourceEvidence } from './test-iasd-source-evidence.mjs';
 
 const course = JSON.parse(await fs.readFile('src/data/iasd-course.json', 'utf8'));
 const key = `hicall-iasd-studio-${course.version}`;
@@ -505,24 +506,12 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
         await check('bypass', true); assert.ok(await page.locator('[data-iasd-s9-prediction]').isVisible()); await check('bypass', false); await action('s9review');
         await page.locator('[data-iasd-record-contract] summary').press('Enter');
         await page.locator('[data-iasd-s9-record] summary').press('Enter');
-        for (const stock of ['1','2','3']) for (const sample of ['match','wrongId','wrongStatus']) {
-          await select('s9Stock', stock); await select('s9Sample', sample);
-          assert.ok(await page.locator('[data-iasd-record-contract]').evaluate(el => el.open));
-          assert.ok(await page.locator('[data-iasd-s9-record]').evaluate(el => el.open));
-          const expected = Number(stock) >= 2 ? 'diterima' : 'ditolak_stok';
-          const output = sample === 'wrongStatus' ? (expected === 'diterima' ? 'ditolak_stok' : 'diterima') : expected;
-          const rows = await page.locator('[data-iasd-s9-record] tbody tr').allTextContents();
-          assert.equal(rows.length, 4); assert.ok(rows[1].includes(stock+' unit')); assert.ok(rows[2].includes('Hasil yang diharapkan: '+expected));
-          assert.ok(rows[3].includes((sample === 'wrongId' ? 'R-10' : 'R-09')+'; '+output));
-          for (const decision of ['trace','hold']) {
-            await select('s9RecordDecision', decision); await page.locator('[data-simact="s9recordreview"]').press('Enter');
-            const message = await page.locator('[data-iasd-s9-record-feedback]').innerText();
-            assert.ok(message.includes(decision === (sample === 'match' ? 'trace' : 'hold') ? 'Jejak rekaman tepat.' : 'Tinjau bukti rekaman.'));
-            assert.ok(message.includes(sample === 'wrongId' ? 'request_id R-10 bukan R-09' : sample === 'wrongStatus' ? 'status berlawanan' : 'ID R-09 dipertahankan'));
-          }
-        }
+        assert.equal((await checkSourceEvidence(page)).answers, 72);
+        await page.locator('[data-iasd-record-contract] summary').press('Enter');
+        await page.locator('[data-iasd-s9-record] summary').press('Enter');
         await select('s9Stock','1'); assert.ok(await page.locator('[data-iasd-s9-record-prediction]').isVisible());
-        await action('s9recordreview'); await select('s9Sample','match'); assert.ok(await page.locator('[data-iasd-s9-record-prediction]').isVisible());
+        await select('s9Sample','wrongStatus'); await action('s9recordreview');
+        await select('s9Sample','match'); assert.ok(await page.locator('[data-iasd-s9-record-prediction]').isVisible());
         await select('s9RecordDecision','trace'); await action('s9recordreview');
         const recordBefore = await page.locator('[data-iasd-s9-record] tbody').innerText();
         await check('missing',true); assert.equal(await page.locator('[data-iasd-s9-record] tbody').innerText(),recordBefore);
@@ -532,10 +521,12 @@ export async function runIasdSmoke(browser, baseUrl, profile) {
         await page.locator('[data-iasd-record-contract] summary').press('Enter');
         await page.locator('[data-iasd-s9-record] summary').press('Enter');
         await page.locator('[data-iasd-supplement="9"] summary').press('Enter');
-        assert.ok((await page.locator('[data-iasd-supplement="9"]').innerText()).includes('status_hasil'));
+        const example9 = await page.locator('[data-iasd-supplement="9"]').innerText();
+        for (const text of ['status_hasil', 'Jejak F', 'AC-SUMBER', 'bukan membekukan klaim', 'actual backend belum diuji']) assert.ok(example9.includes(text));
         await page.keyboard.press('Escape'); assert.equal(await page.locator('[data-iasd-supplement="9"]').getAttribute('open'), null);
         await page.locator('[data-iasd-supplement="9"] summary').press('Enter');
-        await tab('reflect'); assert.ok((await page.locator('[data-iasd-transfer="9"]').innerText()).includes('peminjaman alat'));
+        await tab('reflect');
+        for (const text of ['peminjaman alat', 'P/Q/R', 'available_qty belum tersedia']) assert.ok((await page.locator('[data-iasd-transfer="9"]').innerText()).includes(text));
         await page.locator('[data-note="2"]').fill('Transfer peminjaman alat: kontrak, dua audit, perubahan retur dan batas bukti.');
         await page.reload({ waitUntil: 'networkidle' }); await tab('reflect'); assert.ok((await page.locator('[data-note="2"]').inputValue()).includes('Transfer peminjaman alat'));
         await tab('teach'); await page.locator('[data-iasd-facilitation="9"] summary').press('Enter'); assert.ok((await page.locator('[data-iasd-facilitation="9"]').innerText()).includes('Rubrik diagnostik'));

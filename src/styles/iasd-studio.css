@@ -37,3 +37,6 @@
 [data-iasd-s8-cancel-controls]>label{display:block;margin-top:12px}
 [data-iasd-s8-cancel-evidence] table{min-width:0;width:100%;table-layout:fixed}
 [data-iasd-s8-cancel-evidence] th,[data-iasd-s8-cancel-evidence] td{white-space:normal;overflow-wrap:anywhere}
+[data-iasd-record-contract]>label{display:block;margin-top:12px}
+[data-iasd-s9-record] table{min-width:0;width:100%;table-layout:fixed}
+[data-iasd-s9-record] th,[data-iasd-s9-record] td{white-space:normal;overflow-wrap:anywhere}

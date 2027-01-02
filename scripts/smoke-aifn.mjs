@@ -205,7 +205,16 @@ export async function runAifnSmoke(browser,baseUrl,profile={name:'desktop',viewp
      const rows=await audit.locator('tbody tr').allTextContents();assert.equal(rows.length,crossings.length?Math.min(3,crossings.length):1);
      const outcome=(r,t)=>r.score>=t?r.actual?'TP':'FP':r.actual?'FN':'TN';
      if(crossings.length)rows.forEach((row,i)=>{const r=crossings[i];assert.ok(row.startsWith(String(r.sourceRow)));assert.ok(row.endsWith(outcome(r,.5)+outcome(r,threshold)));});else assert.match(rows[0],/Tidak ada perpindahan/);
-     assert.ok(feedback[m.FN===0?0:1].startsWith('Alasan pilihan tepat.'));assert.match(feedback[0],/Skor, label dan AUC tetap/);
+     const roundedScores=scores.map(r=>({...r,score:Math.round(r.score*10)/10})),rounded=metricsAt(roundedScores,threshold),flipped=scores.filter((r,i)=>(r.score>=threshold)!==(roundedScores[i].score>=threshold));
+     const precision=page.locator('#af-viz [data-aifn-rounding-audit]');if(!await precision.evaluate(el=>el.open))await precision.locator('summary').click();
+     const rounding=await precision.locator('[data-aifn-rounding-trace]').evaluate(el=>({...el.dataset}));
+     assert.deepEqual([+rounding.threshold,+rounding.count,+rounding.changed,+rounding.fullReview,+rounding.roundedReview,+rounding.fullFn,+rounding.roundedFn],[threshold,scores.length,flipped.length,m.TP+m.FP,rounded.TP+rounded.FP,m.FN,rounded.FN]);
+     assert.equal(rounding.changedIds,flipped.map(r=>r.sourceRow).join(','));
+     const barValues=[m.TP+m.FP,rounded.TP+rounded.FP,m.FN,rounded.FN];
+     assert.deepEqual(await precision.locator('[data-aifn-rounding-bars] rect').evaluateAll(xs=>xs.map(x=>Number(x.getAttribute('width')))),barValues.map(x=>x/Math.max(1,...barValues)*250));
+     const precisionRows=await precision.locator('tbody tr').evaluateAll(xs=>xs.map(r=>[...r.querySelectorAll('td')].map(td=>td.textContent)));
+     if(flipped.length)assert.deepEqual(precisionRows,flipped.slice(0,3).map(r=>[String(r.sourceRow),r.actual?'bad':'good',r.score.toLocaleString('id-ID',{maximumFractionDigits:9}),(Math.round(r.score*10)/10).toLocaleString('id-ID',{maximumFractionDigits:1}),outcome(r,threshold),outcome({...r,score:Math.round(r.score*10)/10},threshold)]));else assert.match(precisionRows[0][0],/Tidak ada perubahan/);
+     assert.ok(feedback[flipped.length===0?0:1].startsWith('Alasan pilihan tepat.'));assert.match(feedback[0],/Skor, label dan AUC tetap/);
      await page.locator('#af-setting').evaluate(el=>el.dispatchEvent(new Event('input',{bubbles:true})));
      assert.ok(await page.locator('#af-viz [data-aifn-queue-audit]').evaluate(el=>el.open));assert.match(await page.locator('#af-reason-result').innerText(),/Pilih benar atau tidak/);
     }
